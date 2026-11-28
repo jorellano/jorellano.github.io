@@ -1,0 +1,294 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jorge Arellano · Data Scientist · Researcher</title>
+<meta name="description" content="Jorge Arellano, data scientist and researcher based in San Diego, California.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05060c;--fg:#f4f1ea;--mut:#9a98a6;--line:rgba(255,255,255,.12);--sun1:#ff4d7d;--sun2:#ff9a3c;--sun3:#ffd36e;--tea:#2de2c8;--acc:#ff9a3c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--fg)}
+body{font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.R{font-family:Rajdhani,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.A{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.88}
+.k{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:6px;border:1px solid rgba(255,255,255,.35);font:700 12px Rajdhani;margin-right:8px;background:rgba(255,255,255,.06)}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+/* world */
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.world{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(90% 55% at 50% 112%,rgba(255,154,60,.55),rgba(255,77,125,.28) 40%,transparent 72%),radial-gradient(60% 40% at 80% 0%,rgba(45,226,200,.10),transparent 70%)}
+.horizon{position:fixed;left:-5%;right:-5%;bottom:0;height:34vh;z-index:0;pointer-events:none;transform:translate3d(var(--hx,0),0,0)}
+.horizon svg{width:100%;height:100%}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.7))}
+.content{position:relative;z-index:2}
+/* ===== page mode (no JS / ?page): everything stacked ===== */
+.scr{padding:110px 0 90px;min-height:100vh}
+.title,.menu{display:none}
+.skip{position:fixed;top:14px;right:16px;z-index:60;font:700 12px Rajdhani;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:rgba(5,6,12,.6);backdrop-filter:blur(8px)}
+.skip:hover{color:#fff}
+/* ===== game mode ===== */
+.game body,body.game{overflow:hidden}
+.game .scr{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:0;visibility:hidden;transform:scale(1.02);transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .45s;padding:96px 0 110px;min-height:0}
+.game .scr.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.game .title,.game .menu{display:block}
+/* title */
+.title{display:grid!important;place-items:center;text-align:center}
+.game .title{display:grid!important}
+.title .eyebrow{font:600 13px Rajdhani;letter-spacing:.5em;text-transform:uppercase;color:#e8dccb;margin-bottom:18px}
+.title h1{font-size:clamp(76px,13.5vw,220px);background:linear-gradient(180deg,#fff 0%,#ffe9c7 45%,#ff9a3c 78%,#ff4d7d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35)) drop-shadow(0 0 40px rgba(255,120,80,.35))}
+.title h1 span{display:block}
+.title .sub{margin-top:22px;font:600 clamp(15px,1.4vw,19px) Rajdhani;letter-spacing:.42em;text-transform:uppercase;color:#d9d4cc}
+.start{margin-top:9vh;font:700 clamp(16px,1.5vw,20px) Rajdhani;letter-spacing:.5em;text-transform:uppercase;color:#fff;animation:pulse 2.2s ease-in-out infinite;padding:12px 24px}
+.start i{display:block;width:120px;height:1px;margin:12px auto 0;background:linear-gradient(90deg,transparent,#fff,transparent)}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+.hud{position:fixed;left:0;right:0;bottom:22px;z-index:5;pointer-events:none}
+.hud .wrap{display:flex;justify-content:space-between;align-items:center;font:600 12px Rajdhani;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.hud .hints span{margin-left:22px}
+/* menu */
+.menu .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center;min-height:calc(100vh - 210px)}
+.who{font:600 12px Rajdhani;letter-spacing:.34em;text-transform:uppercase;color:var(--mut);margin-bottom:26px;display:flex;align-items:center;gap:14px}
+.who b{font:400 22px Anton;letter-spacing:.04em;color:#fff}
+.mlist{list-style:none;display:grid;gap:4px}
+.mi{position:relative;display:flex;align-items:baseline;gap:18px;width:100%;text-align:left;padding:10px 22px 8px;border-radius:4px;font:400 clamp(44px,5vw,72px)/1 Anton;text-transform:uppercase;color:rgba(244,241,234,.38);transition:color .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.mi:focus{outline:none}.mi:focus-visible::before{box-shadow:0 0 0 2px rgba(255,211,110,.5)}
+.mi small{font:700 13px Rajdhani;letter-spacing:.2em;color:inherit;opacity:.8}
+.mi::before{content:"";position:absolute;inset:0;border-radius:4px;background:linear-gradient(90deg,rgba(255,154,60,.22),rgba(255,77,125,.06) 70%,transparent);border-left:3px solid var(--acc);opacity:0;transform:scaleX(.6);transform-origin:left;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.mi.sel{color:#fff;transform:translateX(10px)}
+.mi.sel::before{opacity:1;transform:none}
+.mi.sel small{color:var(--sun3)}
+.pv{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#0c0d16;box-shadow:0 0 0 1px var(--line),0 40px 90px -30px rgba(0,0,0,.9)}
+.pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .45s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.pv img.on{opacity:1;transform:none}
+.pv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(5,6,12,.92))}
+.pv .cap{position:absolute;left:28px;right:28px;bottom:24px;z-index:2}
+.pv .cap b{display:block;font:400 34px Anton;text-transform:uppercase;letter-spacing:.02em}
+.pv .cap span{color:#d6d1c8;font-size:15px}
+/* screen headers */
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:40px}
+.sh h2{font-size:clamp(56px,7vw,104px)}
+.sh .tag{font:700 13px Rajdhani;letter-spacing:.3em;text-transform:uppercase;color:var(--acc)}
+.back{display:none;font:700 13px Rajdhani;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);padding:8px 0}
+.back:hover{color:#fff}
+.game .back{display:inline-flex;align-items:center}
+/* missions */
+.ms{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.m{position:relative;border-radius:14px;overflow:hidden;background:#0c0d16;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.m:hover,.m:focus-within{transform:translateY(-6px);box-shadow:0 0 0 2px var(--acc),0 30px 60px -20px rgba(255,120,60,.35)}
+.m .art{aspect-ratio:16/10;overflow:hidden;position:relative;background:#111}
+.m .art img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.m:hover .art img{transform:scale(1.05)}
+.m .art .lv{position:absolute;left:14px;top:14px;font:700 12px Rajdhani;letter-spacing:.2em;text-transform:uppercase;background:rgba(5,6,12,.75);padding:5px 10px;border-radius:4px;backdrop-filter:blur(6px)}
+.m .bd{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.m h3{font:400 34px/1 Anton;text-transform:uppercase;letter-spacing:.01em}
+.m p{color:#c9c5bd;font-size:15px;flex:1}
+.play{align-self:flex-start;margin-top:8px;display:inline-flex;align-items:center;gap:10px;padding:11px 20px 10px;border-radius:6px;background:var(--fg);color:#0a0a0f;font:700 15px Rajdhani;letter-spacing:.2em;text-transform:uppercase;transition:background .2s,transform .2s}
+.play::before{content:"";width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.play:hover,.play:focus-visible{background:var(--sun3);outline:none;transform:scale(1.04)}
+/* research */
+.rs{display:grid;grid-template-columns:7fr 5fr;gap:44px;align-items:center}
+.rs .art{border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line)}
+.rs .art img{width:100%;filter:invert(1) hue-rotate(180deg) contrast(1.15);mix-blend-mode:screen}
+.rs h3{font:400 clamp(40px,4vw,60px)/.95 Anton;text-transform:uppercase}
+.rs p{color:#c9c5bd;margin:16px 0 22px}
+.obj{list-style:none;display:grid;gap:10px;margin:8px 0 26px}
+.obj li{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;border-radius:8px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line)}
+.obj b{font:400 22px Anton;letter-spacing:.02em;color:var(--sun3)}
+.obj span{color:#c9c5bd;font-size:14px;align-self:center;text-align:right}
+/* about profile */
+.pf{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
+.card{border-radius:14px;padding:30px;background:linear-gradient(160deg,rgba(255,154,60,.14),rgba(255,77,125,.06) 50%,rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px var(--line)}
+.card .cls{font:700 13px Rajdhani;letter-spacing:.3em;text-transform:uppercase;color:var(--acc)}
+.card h3{font:400 54px/.95 Anton;text-transform:uppercase;margin:10px 0 22px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:15px}
+.card dt{font:700 12px Rajdhani;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);padding-top:3px}
+.bio{font:500 clamp(22px,2.1vw,30px)/1.3 Inter;letter-spacing:-.01em;margin-bottom:34px}
+.bio em{font-style:normal;color:var(--mut)}
+.stats{display:grid;gap:18px}
+.st{display:grid;grid-template-columns:200px 1fr 40px;gap:16px;align-items:center}
+.st span{font:700 14px Rajdhani;letter-spacing:.16em;text-transform:uppercase}
+.st i{position:relative;height:8px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
+.st i::after{content:"";position:absolute;inset:0;width:var(--v);background:linear-gradient(90deg,var(--sun1),var(--sun2),var(--sun3));transform-origin:left;transform:scaleX(var(--go,1));transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.st b{font:400 20px Anton;text-align:right;color:var(--sun3)}
+.ph{margin-top:14px;font:600 12px Rajdhani;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.perks{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.perks span{padding:7px 12px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line);font:600 13px Rajdhani;letter-spacing:.12em;text-transform:uppercase;color:#d6d1c8}
+/* contact */
+.party{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start}
+.slots{display:grid;gap:10px;margin-top:26px}
+.slot{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line);background:rgba(255,255,255,.03)}
+.slot .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--sun1),var(--sun2));display:grid;place-items:center;font:400 16px Anton}
+.slot.open .av{background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);color:var(--mut);animation:pulse 2.2s infinite}
+.slot b{font:700 16px Rajdhani;letter-spacing:.12em;text-transform:uppercase;display:block}
+.slot small{color:var(--mut)}
+.soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.soc a{padding:9px 14px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line);font:700 13px Rajdhani;letter-spacing:.16em;text-transform:uppercase;transition:all .2s}.soc a:hover{background:#fff;color:#000}
+.f{display:grid;gap:14px;padding:30px;border-radius:14px;background:rgba(12,13,22,.75);box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:blur(10px)}
+.f label{font:700 12px Rajdhani;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:-6px}
+.f input,.f textarea{width:100%;font:inherit;color:#fff;background:rgba(0,0,0,.35);border:0;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line);padding:14px 16px;outline:none;transition:box-shadow .2s;resize:vertical}
+.f input:focus,.f textarea:focus{box-shadow:inset 0 0 0 2px var(--acc),0 0 24px -6px rgba(255,154,60,.6)}
+.f textarea{min-height:130px}
+.f .play{justify-self:start;margin-top:6px}
+footer{position:relative;z-index:2;padding:30px 0 40px;font:600 12px Rajdhani;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.game footer{display:none}
+@media (max-width:900px){
+ .menu .wrap,.rs,.pf,.party{grid-template-columns:1fr;gap:28px}
+ .menu .wrap{align-content:center}
+ .pvw{display:none}
+ .mi{font-size:46px;padding:8px 16px 6px}
+ .ms{grid-template-columns:1fr}
+ .hud .hints{display:none}
+ .st{grid-template-columns:120px 1fr 34px;gap:10px}
+ .st span{font-size:12px}
+ .sh{flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:28px}
+ .card h3{font-size:44px}
+ .game .scr{padding:76px 0 90px}
+ .title h1{font-size:26vw}
+ .title .eyebrow{letter-spacing:.3em;font-size:11px}
+ .title .sub{letter-spacing:.24em}
+}
+.game .hud{transition:opacity .3s}.hud.off{opacity:0}
+@media (hover:none){.back .k{display:none}.back::before{content:"←";margin-right:8px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="world" aria-hidden="true"></div>
+<div class="horizon" aria-hidden="true"><svg viewBox="0 0 1600 340" preserveAspectRatio="none"><defs><linearGradient id="hz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10091a"/><stop offset="1" stop-color="#05060c"/></linearGradient></defs><path fill="url(#hz)" d="M0 250 L60 238 L120 246 L180 210 L230 222 L290 180 L340 196 L400 170 L455 188 L520 150 L560 162 L610 120 L650 140 L700 104 L760 150 L820 136 L880 168 L940 142 L1000 176 L1060 150 L1120 190 L1180 166 L1240 200 L1300 184 L1360 214 L1420 196 L1480 226 L1540 214 L1600 232 L1600 340 L0 340Z"/><path fill="#05060c" d="M0 300 C200 270 400 292 600 280 C800 268 1000 296 1200 284 C1400 272 1500 292 1600 286 L1600 340 L0 340Z"/></svg></div>
+<div class="vig" aria-hidden="true"></div>
+<a class="skip" href="?page" id="skip">Skip intro · view as page</a>
+
+<main class="content" id="main">
+<section class="scr title" id="title" aria-label="Title screen">
+<div>
+<div class="eyebrow">Data Scientist · Researcher</div>
+<h1 class="A"><span>Jorge</span><span>Arellano</span></h1>
+<div class="sub">San Diego, California</div>
+<button class="start" id="start">Press Start<i></i></button>
+</div>
+</section>
+
+<nav class="scr menu" id="menu" aria-label="Main menu"><div class="wrap">
+<div>
+<div class="who"><b>J · A</b>Main menu</div>
+<ul class="mlist" role="menu">
+<li><button class="mi sel" role="menuitem" data-go="work" data-p="0"><small>01</small>Work</button></li>
+<li><button class="mi" role="menuitem" data-go="research" data-p="1"><small>02</small>Research</button></li>
+<li><button class="mi" role="menuitem" data-go="community" data-p="2"><small>03</small>Community</button></li>
+<li><button class="mi" role="menuitem" data-go="about" data-p="3"><small>04</small>About</button></li>
+<li><button class="mi" role="menuitem" data-go="contact" data-p="4"><small>05</small>Contact</button></li>
+</ul>
+</div>
+<div class="pvw"><div class="pv" id="pv">
+<img class="on" src="assets/roof-guide.jpg" alt=""><img src="assets/barnes-hut.jpg" alt="" style="filter:invert(1) hue-rotate(180deg)"><img src="assets/yt-SZ8o8YNgY0.jpg" alt=""><img src="assets/milky_way.gif" alt=""><img src="assets/milky_way.gif" alt="" style="object-position:30% 80%">
+<div class="cap"><b id="pvt">Work</b><span id="pvs">Roof Guide · Roof Measure · The Titanic</span></div>
+</div></div>
+</div></nav>
+
+<section class="scr" id="work" aria-labelledby="h-work"><div class="wrap">
+<div class="sh"><div><button class="back" data-back><span class="k">Esc</span>Back</button><div class="tag">Missions</div><h2 class="A" id="h-work">Work</h2></div></div>
+<div class="ms">
+<article class="m"><div class="art"><img src="assets/roof-guide.jpg" alt="Roof Guide 3D house with labeled roof parts"><span class="lv">Web app</span></div><div class="bd"><h3>Roof Guide</h3><p>Learn a roof in six short steps. An interactive 3D house. Tap a part to see what it is. Drag to turn, pinch to zoom.</p><a class="play" href="https://jorellano.github.io/roofing/">Play</a></div></article>
+<article class="m"><div class="art"><img src="assets/roof-measure-clean-m.jpg" alt="Roof Measure result: 663.0 squares" style="object-position:center 34%"><span class="lv">Web app</span></div><div class="bd"><h3>Roof Measure</h3><p>We are using magic and memes to find out how many squares you need.</p><a class="play" href="https://jorellano.github.io/roof-measure/">Play</a></div></article>
+<article class="m"><div class="art"><img src="assets/milky_way.gif" alt="Night sky over silhouetted hills" style="object-position:center"><span class="lv">Notebook · Python</span></div><div class="bd"><h3>The Titanic</h3><p>An intro to data science. A Titanic walkthrough for people from non-technical backgrounds.</p><a class="play" href="https://github.com/jorellano/jorellano.github.io/blob/master/Work_flow.ipynb">Play</a></div></article>
+</div>
+</div></section>
+
+<section class="scr" id="research" aria-labelledby="h-res"><div class="wrap">
+<div class="sh"><div><button class="back" data-back><span class="k">Esc</span>Back</button><div class="tag">Main quest</div><h2 class="A" id="h-res">Research</h2></div></div>
+<div class="rs">
+<div class="art"><img src="assets/barnes-hut.jpg" alt="Barnes-Hut quadtree diagram"></div>
+<div><h3>Fast Multipole Method</h3><p>Predicting the motion of 10²¹ stars. The n-body problem, Barnes-Hut and the Fast Multipole Method. A high-level presentation I did after researching the FMM algorithm.</p>
+<ul class="obj"><li><b>O(n²) → O(n)</b><span>Greengard &amp; Rokhlin, 1987</span></li><li><b>Top 10</b><span>algorithms of the 20th century</span></li><li><b>10M</b><span>iterations, where FMM wins</span></li></ul>
+<a class="play" href="https://docs.google.com/presentation/d/e/2PACX-1vRgnTjl923Y2BErfMdHXPLqeRUGnRufYcHga1RNEfXG-Xmm3GMviUMO2BaM56pyAxhxaok5PQV_TIGZ/pub?start=false&loop=false&delayms=3000">Play</a></div>
+</div>
+</div></section>
+
+<section class="scr" id="community" aria-labelledby="h-com"><div class="wrap">
+<div class="sh"><div><button class="back" data-back><span class="k">Esc</span>Back</button><div class="tag">Side quests</div><h2 class="A" id="h-com">Community</h2></div><p style="max-width:460px;color:#c9c5bd">In 2016, I started a Slack channel for new data scientists who use Kaggle. It grew to ~11k members.</p></div>
+<div class="ms" style="grid-template-columns:1fr 1fr">
+<article class="m"><div class="art"><img src="assets/yt-SZ8o8YNgY0.jpg" alt="Kaggle Days Paris interview" style="object-position:center"><span class="lv">Interview · YouTube</span></div><div class="bd"><h3>Kaggle Days Paris</h3><a class="play" href="https://www.youtube.com/watch?v=-SZ8o8YNgY0">Play</a></div></article>
+<article class="m"><div class="art"><img src="assets/yt-wyU9GTKSO0g.jpg" alt="Kaggle CareerCon 2019" style="object-position:center"><span class="lv">Panel · YouTube</span></div><div class="bd"><h3>Kaggle CareerCon 2019</h3><a class="play" href="https://www.youtube.com/watch?v=wyU9GTKSO0g">Play</a></div></article>
+</div>
+</div></section>
+
+<section class="scr" id="about" aria-labelledby="h-ab"><div class="wrap">
+<div class="sh"><div><button class="back" data-back><span class="k">Esc</span>Back</button><div class="tag">Character</div><h2 class="A" id="h-ab">About</h2></div></div>
+<div class="pf">
+<div class="card"><div class="cls">Data Scientist · Researcher</div><h3>Jorge<br>Arellano</h3>
+<dl><dt>Origin</dt><dd>San Diego, California</dd><dt>Studied</dt><dd>Economics, Political Science &amp; Math</dd></dl>
+<div class="soc"><a href="https://github.com/jorellano">GitHub</a><a href="https://www.linkedin.com/in/jorgearellano619/">LinkedIn</a><a href="https://www.instagram.com/jorgearellanoo/">Instagram</a></div></div>
+<div><p class="bio">Born and raised in San Diego, California. <em>I found my true passion for data when I studied Economics, Political Science &amp; Math.</em></p>
+<div class="stats">
+<div class="st"><span>Machine learning</span><i style="--v:90%"></i><b>90</b></div>
+<div class="st"><span>High-perf. computing</span><i style="--v:80%"></i><b>80</b></div>
+<div class="st"><span>NLP</span><i style="--v:75%"></i><b>75</b></div>
+<div class="st"><span>Data visualization</span><i style="--v:85%"></i><b>85</b></div>
+<div class="st"><span>Cryptography</span><i style="--v:65%"></i><b>65</b></div>
+</div>
+<p class="ph">* Stat values are placeholders</p>
+<div class="perks"><span>Blockchain</span><span>Math</span><span>Physics</span><span>Political economy</span><span>Psychology</span><span>Philosophy</span></div>
+</div></div>
+</div></section>
+
+<section class="scr" id="contact" aria-labelledby="h-ct"><div class="wrap">
+<div class="sh"><div><button class="back" data-back><span class="k">Esc</span>Back</button><div class="tag">Multiplayer</div><h2 class="A" id="h-ct">Join party</h2></div></div>
+<div class="party">
+<div><p style="font-size:19px;color:#d6d1c8">Questions, collaborations or just a hello. The form goes straight to my inbox.</p>
+<div class="slots"><div class="slot"><span class="av">J</span><div><b>Jorge Arellano</b><small>Host · San Diego, California</small></div></div><div class="slot open"><span class="av">+</span><div><b>Player 2</b><small>Open slot</small></div></div></div></div>
+<form class="f" data-fs action="https://formspree.io/xdqdwrlm" method="post" accept-charset="utf-8">
+<label for="fn">Full name</label><input id="fn" type="text" name="name" autocomplete="name" required>
+<label for="fe">Email address</label><input id="fe" type="email" name="_replyto" autocomplete="email" required>
+<label for="fm">Message</label><textarea id="fm" name="message" rows="4" required></textarea>
+<input type="hidden" name="_subject" value="Contact Form Submission">
+<button class="play" type="submit"><span class="bt">Send message</span></button>
+</form>
+</div>
+</div></section>
+</main>
+<div class="hud" id="hud" hidden><div class="wrap"><span>© <span data-year></span> Jorge Arellano</span><span class="hints" id="hints"><span><span class="k">↑↓</span>Navigate</span><span><span class="k">Enter</span>Select</span><span><span class="k">Esc</span>Back</span></span></div></div>
+<footer><div class="wrap">© <span data-year></span> Jorge Arellano · San Diego, California</div></footer>
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,root=document.documentElement;
+const pageMode=/[?&]page/.test(location.search);
+/* sky: n-body-ish stars orbiting a far core + mouse parallax */
+const c=document.getElementById('sky'),x=c.getContext('2d');let W,H,S=[],mx=0,my=0,tx=0,ty=0;
+function rs(){const D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);
+ const n=Math.round(Math.min(900,W*H/1600));S=Array.from({length:n},()=>{const r=Math.pow(Math.random(),.6)*Math.max(W,H)*.9,a=Math.random()*6.283;return{r,a,w:(.02+Math.random()*.03)*(300/(r+300)),z:Math.random(),s:Math.random()<.06?1.8:1}})}
+rs();addEventListener('resize',rs);
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
+let last=0;function sky(t){const dt=Math.min(50,t-last)/1000;last=t;mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+ x.clearRect(0,0,W,H);const cx=W*.5,cy=H*1.15;
+ for(const p of S){p.a+=p.w*dt*.25;const px=cx+Math.cos(p.a)*p.r-mx*30*p.z,py=cy+Math.sin(p.a)*p.r*.55-my*20*p.z;if(py>H||py<0||px<0||px>W)continue;
+  x.fillStyle=`rgba(255,${235-p.z*40|0},${215-p.z*60|0},${.25+.65*p.z})`;x.fillRect(px,py,p.s,p.s)}
+ document.querySelector('.horizon').style.setProperty('--hx',(-mx*24)+'px');
+ if(!RM)requestAnimationFrame(sky)}
+requestAnimationFrame(sky);
+document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
+document.querySelectorAll('form[data-fs]').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('.bt'),btn=f.querySelector('button'),t=b.textContent;btn.disabled=true;b.textContent='Sending…';try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});b.textContent=r.ok?'Sent. Thank you!':'Something went wrong. Try again';if(r.ok)f.reset()}catch(_){b.textContent='Something went wrong. Try again'}setTimeout(()=>{btn.disabled=false;b.textContent=t},3500)}));
+if(pageMode){document.getElementById('skip').href='./';document.getElementById('skip').textContent='Play the intro';return}
+/* ---- game mode ---- */
+root.classList.add('game');document.getElementById('hud').hidden=false;
+const scr=id=>document.getElementById(id);let cur='title',stack=[];
+function show(id,push=true){if(push&&cur!==id)stack.push(cur);document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));cur=id;
+ const s=scr(id);s.scrollTop=0;if(id!=='title'&&id!=='menu'){history.replaceState(null,'','#'+id);const b=s.querySelector('.back');b&&b.focus({preventScroll:true})}
+ else history.replaceState(null,'',location.pathname+location.search);
+ if(id==='menu')items[sel].focus({preventScroll:true});
+ if(id==='about')s.querySelectorAll('.st i').forEach((i,k)=>{i.style.setProperty('--go',0);requestAnimationFrame(()=>setTimeout(()=>i.style.setProperty('--go',1),80+k*90))});
+ document.getElementById('hints').style.visibility=id==='title'?'hidden':'visible';document.getElementById('hud').classList.toggle('off',id!=='title'&&id!=='menu'&&innerWidth<900)}
+const items=[...document.querySelectorAll('.mi')],pvi=[...document.querySelectorAll('#pv img')];
+const caps=[['Work','Roof Guide · Roof Measure · The Titanic'],['Research','Fast Multipole Method'],['Community','Kaggle Days Paris · Kaggle CareerCon 2019'],['About','Born and raised in San Diego, California.'],['Contact','Questions, collaborations or just a hello.']];
+let sel=0;function pick(i){sel=(i+items.length)%items.length;items.forEach((m,k)=>m.classList.toggle('sel',k===sel));pvi.forEach((im,k)=>im.classList.toggle('on',k===sel));pvt.textContent=caps[sel][0];pvs.textContent=caps[sel][1];items[sel].focus({preventScroll:true})}
+items.forEach((m,i)=>{m.addEventListener('pointerenter',()=>pick(i));m.addEventListener('focus',()=>{if(sel!==i)pick(i)});m.addEventListener('click',()=>show(m.dataset.go))});
+document.getElementById('start').addEventListener('click',()=>show('menu'));
+scr('title').addEventListener('click',e=>{if(cur==='title')show('menu')});
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show('menu',false)));
+addEventListener('keydown',e=>{const tag=e.target.tagName;if(tag==='INPUT'||tag==='TEXTAREA'){if(e.key==='Escape')e.target.blur();return}
+ if(cur==='title'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show('menu')}
+ else if(cur==='menu'){if(e.key==='ArrowDown'){e.preventDefault();pick(sel+1)}else if(e.key==='ArrowUp'){e.preventDefault();pick(sel-1)}}
+ else if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();show('menu',false)}
+ if(e.key==='Escape'&&cur==='menu')show('title',false)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&scr(h)&&h!==cur)show(h,false)});
+const h=location.hash.slice(1);if(h&&scr(h)&&scr(h).classList.contains('scr'))show(h,false);else show('title',false);
+})();
+</script>
+</body></html>
