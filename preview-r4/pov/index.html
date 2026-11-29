@@ -463,17 +463,31 @@ const lerp = (a,b,t) => a+(b-a)*t;
 const rand = (a,b) => a + Math.random()*(b-a);
 
 function resize(){
-  W = innerWidth; H = innerHeight;
+  // Use the displayed CSS box so iPhone DPR / visualViewport / 100% sizing
+  // cannot desync logical W,H from what the player sees.
+  canvas.style.width='100%';
+  canvas.style.height='100%';
+  const box=canvas.getBoundingClientRect();
+  const vv=window.visualViewport;
+  W = (box.width>1?box.width:(vv&&vv.width)||innerWidth);
+  H = (box.height>1?box.height:(vv&&vv.height)||innerHeight);
   dpr = Math.min(devicePixelRatio||1, 2);
-  canvas.width = Math.floor(W*dpr);
-  canvas.height = Math.floor(H*dpr);
-  canvas.style.width = W+'px';
-  canvas.style.height = H+'px';
+  canvas.width = Math.max(1, Math.round(W*dpr));
+  canvas.height = Math.max(1, Math.round(H*dpr));
   ctx.setTransform(dpr,0,0,dpr,0,0);
   baseFOC = Math.min(W,H) * 0.95;
   FOC = baseFOC * (1 + 0.5*(typeof ads==='number'?ads:0));
 }
 addEventListener('resize', resize);
+if (window.visualViewport){
+  visualViewport.addEventListener('resize', resize);
+  visualViewport.addEventListener('scroll', resize);
+}
+function eventToCanvas(e){
+  const r=canvas.getBoundingClientRect();
+  const rw=r.width||W, rh=r.height||H;
+  return { x:(e.clientX-r.left)*(W/rw), y:(e.clientY-r.top)*(H/rh) };
+}
 
 function isTouchUI(){
   return (matchMedia('(hover:none)').matches && innerWidth<=1100) || (('ontouchstart' in window) && innerWidth<=900);
@@ -530,6 +544,16 @@ function project(x,y,z){
 /* ---------------- input ---------------- */
 const mouse = { x:W/2, y:H/2, down:false };
 let locked=false, shootQ=false, clickX=null, clickY=null, dragging=false, dragId=null, lastPX=0, lastPY=0;
+let lastShot=null;
+function applyLookDelta(dyaw, dpitch){
+  // Move the look target and the live camera by the same delta so aim has
+  // no eased lag. Leftover recoil offset on cam.yaw/pitch is preserved.
+  const ny=clamp(cam.tyaw+dyaw, -MAX_YAW, MAX_YAW);
+  const np=clamp(cam.tpitch+dpitch, -MAX_PITCH, MAX_PITCH);
+  cam.yaw=clamp(cam.yaw+(ny-cam.tyaw), -MAX_YAW, MAX_YAW);
+  cam.pitch=clamp(cam.pitch+(np-cam.tpitch), -MAX_PITCH, MAX_PITCH);
+  cam.tyaw=ny; cam.tpitch=np;
+}
 
 function isTyping(el){ const t=(el&&el.tagName)||''; return t==='INPUT'||t==='TEXTAREA'||t==='SELECT'||(el&&el.isContentEditable); }
 
@@ -539,23 +563,21 @@ addEventListener('keydown', e => {
   if (mode==='title' && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); startPlay(); return; }
   if (e.key==='Escape' && panelOpen){ closePanel(); e.preventDefault(); }
   if (mode!=='play' || panelOpen || frogOpen) return;
-  if (e.key===' '||e.key==='f'||e.key==='F'||e.key==='j'||e.key==='J'){ e.preventDefault(); shootQ=(ads>=0.7||adsT>0.5)?'ads':'center'; }
+  if (e.key===' '||e.key==='f'||e.key==='F'||e.key==='j'||e.key==='J'){ e.preventDefault(); tryShoot((ads>=0.7||adsT>0.5)?'ads':'center'); }
   if (e.key==='r'||e.key==='R'){ e.preventDefault(); startReload(); }
   const step=0.06;
-  if (e.key==='ArrowLeft'||e.key==='a'||e.key==='A') cam.tyaw -= step;
-  if (e.key==='ArrowRight'||e.key==='d'||e.key==='D') cam.tyaw += step;
-  if (e.key==='ArrowUp'||e.key==='w'||e.key==='W') cam.tpitch += step;
-  if (e.key==='ArrowDown'||e.key==='s'||e.key==='S') cam.tpitch -= step;
-  cam.tyaw=clamp(cam.tyaw,-MAX_YAW,MAX_YAW);
-  cam.tpitch=clamp(cam.tpitch,-MAX_PITCH,MAX_PITCH);
+  if (e.key==='ArrowLeft'||e.key==='a'||e.key==='A') applyLookDelta(-step,0);
+  if (e.key==='ArrowRight'||e.key==='d'||e.key==='D') applyLookDelta(step,0);
+  if (e.key==='ArrowUp'||e.key==='w'||e.key==='W') applyLookDelta(0,step);
+  if (e.key==='ArrowDown'||e.key==='s'||e.key==='S') applyLookDelta(0,-step);
 });
 
 addEventListener('mousemove', e => {
   mouse.x=e.clientX; mouse.y=e.clientY;
   if (mode!=='play' || panelOpen) return;
   if (locked){
-    cam.tyaw = clamp(cam.tyaw + e.movementX*SENS, -MAX_YAW, MAX_YAW);
-    cam.tpitch = clamp(cam.tpitch - e.movementY*SENS, -MAX_PITCH, MAX_PITCH);
+    const lookK=SENS*(1-0.25*ads);
+    applyLookDelta(e.movementX*lookK, -e.movementY*lookK);
   }
 });
 
@@ -591,12 +613,8 @@ function endHoldAim(pointerId, fire){
     inUserGesture++;
     try{
       resumeAudioSync();
-      let kind;
-      if (wasAds) kind='ads';
-      else if (from==='btn' || isTouchUI()) kind='assist';
-      else kind = locked ? 'center' : 'click';
-      if (kind==='click') tryShoot('click', clickX, clickY);
-      else tryShoot(kind);
+      const kind=wasAds?'ads':'center';
+      tryShoot(kind);
     } finally { inUserGesture--; }
   }
 }
@@ -612,7 +630,7 @@ aimlock.addEventListener('pointerdown', e => {
   if (e.button===2){ e.preventDefault(); return; }
   if (e.button!==0 && e.pointerType==='mouse') return;
   dragging=true; dragId=e.pointerId; dragDist=0; lastPX=e.clientX; lastPY=e.clientY;
-  clickX=e.clientX; clickY=e.clientY;
+  const p0=eventToCanvas(e); clickX=p0.x; clickY=p0.y;
   try { e.target.setPointerCapture && e.target.setPointerCapture(e.pointerId); } catch(err){}
   // Mobile: drag on the canvas only aims. The single button holds to ADS / releases to fire.
   if (e.pointerType==='touch' || isTouchUI()) return;
@@ -624,9 +642,10 @@ aimlock.addEventListener('pointermove', e => {
   const dx=e.clientX-lastPX, dy=e.clientY-lastPY;
   lastPX=e.clientX; lastPY=e.clientY;
   dragDist += Math.hypot(dx,dy);
-  const k = 0.0038 * (W<700?1.15:1);
-  cam.tyaw = clamp(cam.tyaw + dx*k, -MAX_YAW, MAX_YAW);
-  cam.tpitch = clamp(cam.tpitch - dy*k, -MAX_PITCH, MAX_PITCH);
+  // Was 0.0038 (×1.15 on narrow screens): a short swipe could swing past a
+  // target, and with look easing the view kept drifting after release.
+  const k = (isTouchUI()||W<700?0.00235:0.0022) * (1-0.25*ads);
+  applyLookDelta(dx*k, -dy*k);
 });
 function endAimPointer(e){
   if (e.button===2){ if (e.pointerId===dragId){ dragging=false; dragId=null; } return; }
@@ -1138,7 +1157,7 @@ function spawnTargetImpact(t, p, pr, sx, sy){
   if (!t.holes) t.holes=[];
   const u=(sx-pr.sx)/Math.max(pr.sc,0.001);
   const v=(pr.sy-sy)/Math.max(pr.sc,0.001);
-  const ru=Math.hypot(u,v), cap=t.r*0.82;
+  const ru=Math.hypot(u,v), cap=t.r*0.98;
   const ku=ru>cap?u*cap/ru:u, kv=ru>cap?v*cap/ru:v;
   t.holes.push({u:ku, v:kv, r:0.08+rand()*0.04});
   t.jolt=1;
@@ -1177,6 +1196,21 @@ function shatter(t, time){
   else spawnImpactPuff({x:p.x,y:p.y,z:p.z,kind:'dirt'});
 }
 
+function boardHitAt(u,v){
+  // Exact visible disc, plus 1.5 CSS px for subpixel/DPR rounding. No assist.
+  let best=null, bd=Infinity;
+  for (const t of TGT){
+    if (t.hit) continue;
+    const p=tgtPos(t, lastT);
+    const pr=project(p.x,p.y,p.z);
+    if (!pr) continue;
+    const d=Math.hypot(pr.sx-u, pr.sy-v);
+    const rr=t.r*pr.sc + 1.5;
+    if (d<=rr && d<bd){ bd=d; best={t,p,pr,d,rr}; }
+  }
+  return best;
+}
+
 function tryShoot(kind, sx, sy){
   if (mode!=='play' || panelOpen || fireCD>0 || poseLock || reloading>0) return false;
   if (mag<=0){ startReload(); return false; }
@@ -1185,53 +1219,16 @@ function tryShoot(kind, sx, sy){
   setMascot('off'); mascotTime=0;
   ejectBrass();
   if (mag<=0) startReload();
-  let hit=null, hitP=null;
 
-  const testScreen = (u,v, pad) => {
-    let best=null, bd=Infinity;
-    for (const t of TGT){
-      if (t.hit) continue;
-      const p=tgtPos(t, lastT);
-      const pr=project(p.x,p.y,p.z);
-      if (!pr) continue;
-      const d=Math.hypot(pr.sx-u, pr.sy-v);
-      const rr = t.r*pr.sc + (pad||16) + (t.r*pr.sc<16 ? 18 : 0);
-      if (d<=rr && d<bd){ bd=d; best={t,p,pr}; }
-    }
-    return best;
-  };
-
+  // Always fire along the live reticle (screen center / lookDir) using the
+  // exact camera already drawn. Hip and ADS share that point; no click offset,
+  // no assist magnet, no spread.
+  const aimX=W/2, aimY=H/2;
   const scoped = kind==='ads' || ads>=0.7;
-  if (scoped){
-    // ADS: exact red-dot, no hip-fire assist/offset
-    hit = testScreen(W/2, H/2, 1);
-  } else if (kind==='click' && sx!=null){
-    hit = testScreen(sx,sy, 22);
-  }
-  if (!hit && !scoped){
-    // center crosshair + assist
-    const assist = (kind==='assist' || isTouchUI()) ? 52 : 28;
-    hit = testScreen(W/2, H/2, assist);
-  }
-  // gentle aim assist: if almost on a target, count it
-  if (!hit && kind==='assist' && !scoped){
-    let best=null, bd=90;
-    for (const t of TGT){
-      if (t.hit) continue;
-      const p=tgtPos(t,lastT);
-      const pr=project(p.x,p.y,p.z);
-      if (!pr) continue;
-      const d=Math.hypot(pr.sx-W/2, pr.sy-H/2);
-      if (d<bd){ bd=d; best={t,p,pr}; }
-    }
-    if (best) hit=best;
-  }
+  const hit=boardHitAt(aimX, aimY);
 
-  const aimX = (scoped||kind==='assist'||sx==null) ? W/2 : sx;
-  const aimY = (scoped||kind==='assist'||sy==null) ? H/2 : sy;
   if (hit){
-    hitP = hit.p;
-    spawnTracer(hitP.x, hitP.y, hitP.z);
+    spawnTracer(hit.p.x, hit.p.y, hit.p.z);
     hit.t.hit=true;
     spawnTargetImpact(hit.t, hit.p, hit.pr, aimX, aimY);
     pendingOpen={ t:hit.t, wait:0.52 };
@@ -1246,11 +1243,26 @@ function tryShoot(kind, sx, sy){
       spawnTracer(d.x*22, 1.62+d.y*22, d.z*22);
     }
   }
+  const hole = hit && hit.t.holes && hit.t.holes[hit.t.holes.length-1];
+  let holeX=null, holeY=null, dist=null;
+  if (hit && hole){
+    holeX=hit.pr.sx+hole.u*hit.pr.sc;
+    holeY=hit.pr.sy-hole.v*hit.pr.sc;
+    dist=Math.hypot(holeX-aimX, holeY-aimY);
+  }
+  lastShot={
+    kind:scoped?'ads':'hip', hit:!!hit, id:hit?hit.t.id:null,
+    aimX, aimY, holeX, holeY, dist,
+    boardR:hit?hit.rr:null, aimOff:hit?hit.d:null,
+    yaw:cam.yaw, pitch:cam.pitch, foc:FOC, ads, W, H, dpr
+  };
   playShot(!!hit);
-  // Recoil kick after the shot is resolved so the red-dot / crosshair stay accurate
-  const scopedShot = kind==='ads' || ads>=0.7;
-  cam.pitch = clamp(cam.pitch + (scopedShot?0.028:0.05) + rand(0,0.016), -MAX_PITCH, MAX_PITCH);
-  cam.yaw = clamp(cam.yaw + rand(-0.014,0.014)*(scopedShot?0.55:1), -MAX_YAW, MAX_YAW);
+  // Subtle camera kick after the ray is resolved, skipped when a test holds FX
+  // so the hole stays under the reticle. Viewmodel recoil still applies.
+  if (!fxHold){
+    cam.pitch = clamp(cam.pitch + (scoped?0.006:0.01) + rand(0,0.003), -MAX_PITCH, MAX_PITCH);
+    cam.yaw = clamp(cam.yaw + rand(-0.004,0.004)*(scoped?0.5:1), -MAX_YAW, MAX_YAW);
+  }
   return !!hit;
 }
 
@@ -1479,6 +1491,11 @@ function update(dt, t){
     cam.tpitch = -0.05 + Math.sin(t*0.13)*0.03;
   } else {
   }
+  // Fire any queued shot against the last drawn camera, then ease recoil.
+  if (!poseLock && shootQ){
+    const kind=shootQ; shootQ=false;
+    tryShoot(kind==='click'?'center':kind);
+  }
   const k=1-Math.exp(-(reduce?14:8)*dt);
   cam.yaw=lerp(cam.yaw, cam.tyaw, k);
   cam.pitch=lerp(cam.pitch, cam.tpitch, k);
@@ -1509,11 +1526,7 @@ function update(dt, t){
       b.vy+=980*dt; b.x+=b.vx*dt; b.y+=b.vy*dt; b.rot+=b.rv*dt; b.life-=dt*0.9;
       if (b.life<=0 || b.y>H+20) brass.splice(i,1);
     }
-    if (shootQ){
-      const kind=shootQ; shootQ=false;
-      if (kind==='click') tryShoot('click', clickX, clickY);
-      else tryShoot(kind);
-    }
+    // shootQ is processed at the top of update, before recoil easing
     for (let i=tracers.length-1;i>=0;i--){
       const tr=tracers[i];
       tr.x+=tr.vx*dt; tr.y+=tr.vy*dt; tr.z+=tr.vz*dt;
@@ -2112,11 +2125,14 @@ function drawHitMarker(){
 
 const VM_W=1280, VM_H=720;
 const vmHip=new Image(), vmAds=new Image();
-vmHip.src='assets/m4-hip.webp';
-vmAds.src='assets/m4-ads.webp';
+vmHip.src='assets/m4-hip.webp?v=8';
+vmAds.src='assets/m4-ads.webp?v=8';
 const VM={
-  hip:{ muzzle:[614/VM_W, 338/VM_H], eject:[960/VM_W, 400/VM_H], optic:[825/VM_W, 304/VM_H], top:270/VM_H },
-  ads:{ optic:[638/VM_W, 348/VM_H], muzzle:[638/VM_W, 320/VM_H] }
+  // v8 hip is a first-person over-the-gun pose: muzzle/front sight near mid-frame,
+  // stock in the lower right, barrel pointing at the image center.
+  hip:{ muzzle:[618/VM_W, 320/VM_H], eject:[800/VM_W, 545/VM_H], optic:[692/VM_W, 317/VM_H], top:277/VM_H, right:1074/VM_W, left:278/VM_W },
+  // ADS optic is the punched-lens centroid, locked to screen center.
+  ads:{ optic:[639/VM_W, 330/VM_H], muzzle:[639/VM_W, 318/VM_H] }
 };
 
 function vmMap(u,v, dx,dy,s,rot,px,py){
@@ -2138,47 +2154,57 @@ function drawGun(t){
   const bobY=(Math.cos(t*1.22)*3 + Math.sin(t*0.7)*1.8)*sway;
   const rk=recoil;
 
-  // --- hip placement: sit in the lower-right, keep the rifle below target labels ---
-  let hipS, hipDx, hipDy, hipRot;
+  // Hip: pin the barrel tip just below (and slightly right of) the screen-center
+  // crosshair, like a COD hip view. The rifle sits lower center/right and the
+  // bore points at the reticle. Scale keeps both hands on a 430px phone and
+  // the gun body under the mid-screen targets.
+  const hipMu=VM.hip.muzzle;
+  let hipS;
   if (mobile){
-    hipS = (W * 1.0) / 837;
-    const pads=128;
-    hipDx = W - VM_W*hipS + 28 + bobX + rk*12;
-    hipDy = H - pads - VM_H*hipS + 36 + bobY + rk*18;
-    const top=hipDy + VM.hip.top*VM_H*hipS;
-    if (top < H*0.58) hipDy += (H*0.58 - top);
-    hipRot = -0.04 - rk*0.18;
+    hipS = Math.min(0.82, (W*0.5 + 110) / Math.max(120, (VM.hip.right - hipMu[0])*VM_W));
+    hipS = Math.max(0.62, hipS);
   } else {
-    hipS = Math.min(0.92, (W*0.82)/VM_W) * (Math.min(W,H)/900);
-    hipS = Math.max(hipS, 0.78);
-    hipDx = W - VM_W*hipS + 56 + bobX + rk*14;
-    hipDy = H*0.63 - VM.hip.top*VM_H*hipS + bobY + rk*20;
-    const top=hipDy + VM.hip.top*VM_H*hipS;
-    if (top < H*0.60) hipDy += (H*0.60 - top);
-    hipRot = -0.06 - rk*0.18;
+    hipS = (H*0.46) / Math.max(200, (1-VM.hip.top)*VM_H);
+    hipS = Math.min(1.05, Math.max(0.82, hipS));
   }
+  const hipGap = mobile? 36 : 58;
+  const opticTopOff = (hipMu[1]-VM.hip.top)*VM_H*hipS;
+  const hipMx = (mobile? 6 : 14) + bobX + rk*8;
+  const hipMy = opticTopOff + hipGap + bobY + rk*16;
+  const hipDx = (W/2 + hipMx) - hipMu[0]*VM_W*hipS;
+  const hipDy = (H/2 + hipMy) - hipMu[1]*VM_H*hipS;
+  const hipRot = -0.015 - rk*0.08;
 
-  // --- ADS placement: put the red-dot on the crosshair ---
+  // ADS: punched optic locked to exact screen center; body fills the lower half.
   const adsReady = vmAds.complete && vmAds.naturalWidth;
-  let adsS, adsDx, adsDy, adsRot;
-  if (mobile){
-    adsS = 0.72;
-  } else {
-    adsS = H / VM_H;
-  }
+  const adsOc=VM.ads.optic;
+  let adsS = (H*0.5 - (mobile?16:8)) / Math.max(200, (1-adsOc[1])*VM_H);
+  adsS = mobile? Math.min(1.22, Math.max(0.95, adsS)) : Math.min(1.28, Math.max(1.02, adsS));
   adsS = adsS + rk*0.012;
-  // Lock the optic (and therefore the red dot) to the exact crosshair. Recoil is scale only.
-  adsDx = W/2 - VM.ads.optic[0]*VM_W*adsS;
-  adsDy = H/2 - VM.ads.optic[1]*VM_H*adsS;
-  adsRot = 0;
+  const adsDx = W/2 - adsOc[0]*VM_W*adsS;
+  const adsDy = H/2 - adsOc[1]*VM_H*adsS;
+  const adsRot = 0;
 
+  // Straight path into ADS: a blended anchor travels in a straight line from
+  // the hip muzzle (just under the reticle) to the ADS optic (exact center).
   const k=ads;
-  const s = hipS + (adsS-hipS)*k;
-  const dx = hipDx + (adsDx-hipDx)*k;
-  const dy = hipDy + (adsDy-hipDy)*k;
-  const rot = hipRot + (adsRot-hipRot)*k;
-  const px = dx + 0.78*VM_W*s; // pivot near the stock / firing hand
-  const py = dy + 0.72*VM_H*s;
+  const kE=k*k*(3-2*k);
+  const s = hipS + (adsS-hipS)*kE;
+  const au = hipMu[0] + (adsOc[0]-hipMu[0])*kE;
+  const av = hipMu[1] + (adsOc[1]-hipMu[1])*kE;
+  const tx = W/2 + hipMx*(1-kE);
+  const ty = H/2 + hipMy*(1-kE);
+  let dx = tx - au*VM_W*s;
+  let dy = ty - av*VM_H*s;
+  const rot = hipRot + (adsRot-hipRot)*kE;
+  if (kE<0.85){
+    const top=dy + VM.hip.top*VM_H*s;
+    const minTop=H*0.52;
+    if (top<minTop) dy += (minTop-top);
+  }
+
+  const px = dx + 0.72*VM_W*s;
+  const py = dy + 0.78*VM_H*s;
 
   const mz = (k>0.5) ? VM.ads.muzzle : VM.hip.muzzle;
   const ej = VM.hip.eject;
@@ -2203,12 +2229,11 @@ function drawGun(t){
     ctx.rotate(rot);
     ctx.translate(-px,-py);
   }
-  // soft contact shadow under the rifle
   ctx.save();
   ctx.globalAlpha=0.28*(1-k*0.4);
   ctx.fillStyle='#000';
-  const shx=dx+VM_W*s*0.62, shy=dy+VM_H*s*0.82;
-  ctx.beginPath(); ctx.ellipse(shx, shy, VM_W*s*0.28, 18+10*s, -0.1, 0, TAU); ctx.fill();
+  const shx=dx+VM_W*s*0.58, shy=dy+VM_H*s*0.86;
+  ctx.beginPath(); ctx.ellipse(shx, shy, VM_W*s*0.22, 16+8*s, -0.08, 0, TAU); ctx.fill();
   ctx.restore();
 
   if (k<0.97 && vmHip.naturalWidth){
@@ -2222,9 +2247,9 @@ function drawGun(t){
   ctx.globalAlpha=1;
   ctx.restore();
 
-  // Red dot sits exactly on the crosshair once ADS is up (lens is a hole in the webp).
+  // Red dot is the aim point: always screen center, matching the hit ray.
   if (k>0.2 && adsReady){
-    const oc=vmMap(VM.ads.optic[0], VM.ads.optic[1], dx,dy,s,rot,px,py);
+    const oc={x:W/2, y:H/2};
     const a=clamp((k-0.2)/0.45, 0, 1);
     const rr=Math.max(2.1, 3.15*s);
     ctx.save();
@@ -2238,7 +2263,7 @@ function drawGun(t){
     ctx.restore();
   }
 
-  // Short, directional muzzle flash — tighter in ADS, longer along the barrel from the hip.
+  // Muzzle flash at the barrel tip, aimed at the screen-center reticle.
   if (flash>0){
     const mx=M.x, my=M.y, f=flash, adsFlash=k>0.5;
     ctx.save();
@@ -2246,41 +2271,43 @@ function drawGun(t){
     if (adsFlash){
       glow(ctx, 0, 0, 26, 'rgba(255,220,160,ALP)', 0.55*f);
       glow(ctx, 0, 0, 11, 'rgba(255,255,240,ALP)', 0.95*f);
-      ctx.rotate(-Math.PI/2 + rot);
+      ctx.rotate(Math.atan2(H/2 - my, W/2 - mx));
       ctx.fillStyle=`rgba(255,248,220,${0.95*f})`;
       ctx.beginPath(); ctx.ellipse(3, 0, 7, 3.4, 0, 0, TAU); ctx.fill();
       ctx.fillStyle=`rgba(255,190,80,${0.7*f})`;
-      ctx.beginPath(); ctx.moveTo(0,-2.4); ctx.lineTo(22*f,0); ctx.lineTo(0,2.4); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(0,-2.4); ctx.lineTo(18*f,0); ctx.lineTo(0,2.4); ctx.closePath(); ctx.fill();
       ctx.fillStyle=`rgba(255,140,40,${0.4*f})`;
-      ctx.beginPath(); ctx.moveTo(0,-1.4); ctx.lineTo(30*f,0); ctx.lineTo(0,1.4); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(0,-1.4); ctx.lineTo(26*f,0); ctx.lineTo(0,1.4); ctx.closePath(); ctx.fill();
     } else {
-      ctx.rotate(Math.PI + rot);
-      glow(ctx, 6, 0, 34, 'rgba(255,190,100,ALP)', 0.5*f);
-      glow(ctx, 2, 0, 14, 'rgba(255,255,230,ALP)', 0.95*f);
+      const ang=Math.atan2(H/2 - my, W/2 - mx);
+      ctx.rotate(ang);
+      glow(ctx, 4, 0, 28, 'rgba(255,190,100,ALP)', 0.5*f);
+      glow(ctx, 1, 0, 13, 'rgba(255,255,230,ALP)', 0.95*f);
       ctx.fillStyle=`rgba(255,252,230,${0.96*f})`;
-      ctx.beginPath(); ctx.ellipse(5, 0, 8, 4.2, 0, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(4, 0, 7, 4, 0, 0, TAU); ctx.fill();
       ctx.fillStyle=`rgba(255,214,140,${0.88*f})`;
       ctx.beginPath();
-      ctx.moveTo(0,-6);
-      ctx.quadraticCurveTo(24*f, -1, 48*f, 0);
-      ctx.quadraticCurveTo(24*f, 1, 0, 6);
+      ctx.moveTo(0,-5);
+      ctx.quadraticCurveTo(14*f, -1, 26*f, 0);
+      ctx.quadraticCurveTo(14*f, 1, 0, 5);
       ctx.closePath(); ctx.fill();
       ctx.fillStyle=`rgba(255,150,50,${0.5*f})`;
       ctx.beginPath();
-      ctx.moveTo(2,-2.5);
-      ctx.lineTo(60*f, 0);
-      ctx.lineTo(2, 2.5);
+      ctx.moveTo(2,-2.2);
+      ctx.lineTo(34*f, 0);
+      ctx.lineTo(2, 2.2);
       ctx.closePath(); ctx.fill();
-      [[-0.38,30], [0.38,28], [-0.72,16], [0.72,15]].forEach(([a,len])=>{
+      [[-0.4,18], [0.4,16], [-0.75,10], [0.75,10]].forEach(([a,len])=>{
         ctx.save(); ctx.rotate(a);
         ctx.fillStyle=`rgba(255,200,110,${0.7*f})`;
-        ctx.beginPath(); ctx.moveTo(0,-1.3); ctx.lineTo(len*f,0); ctx.lineTo(0,1.3); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(0,-1.2); ctx.lineTo(len*f,0); ctx.lineTo(0,1.2); ctx.closePath(); ctx.fill();
         ctx.restore();
       });
     }
     ctx.restore();
   }
 }
+
 
 function drawCrosshair(){
   if (mode==='title' && !unlocked) return;
@@ -2291,7 +2318,7 @@ function drawCrosshair(){
     for (const tg of TGT){
       if (tg.hit) continue;
       const p=tgtPos(tg,lastT); const pr=project(p.x,p.y,p.z);
-      if (pr && Math.hypot(pr.sx-x,pr.sy-y) < tg.r*pr.sc+20){ on=true; break; }
+      if (pr && Math.hypot(pr.sx-x,pr.sy-y) <= tg.r*pr.sc+1.5){ on=true; break; }
     }
   }
   const vis=1-clamp(ads*1.3,0,0.92);
@@ -2370,7 +2397,7 @@ if (btnMute){
 }
 
 window.__pov = {
-  get state(){ return { mode, yaw:cam.yaw, pitch:cam.pitch, panel:panelOpen, panelId: panelOpen?(pbody.querySelector('#ph')?.textContent||''):null, hits:hitCount, hitIds:TGT.filter(t=>t.hit).map(t=>t.id), discovered:[...discovered], pending:!!pendingOpen, tracers:tracers.length, bits:bits.length, started:mode==='play', ads, adsT, mag, frog:!!frogOpen, mascot:false, muted:!!audioMuted, audio: actx?actx.state:null, audioUnlocked:!!audioUnlocked, foc:FOC, baseFOC, silent:!!(silentEl&&!silentEl.paused), session:(navigator.audioSession&&navigator.audioSession.type)||null, sfxFiles:{shot:!!sfxBufs.shot,hit:!!sfxBufs.hit,reload:!!sfxBufs.reload}, lastSfx:sfxLog.length?sfxLog[sfxLog.length-1]:null, flash, recoil, fxHold:!!fxHold, holes:TGT.reduce((n,t)=>n+((t.holes&&t.holes.length)||0),0), debris:bits.length }; },
+  get state(){ return { mode, yaw:cam.yaw, pitch:cam.pitch, panel:panelOpen, panelId: panelOpen?(pbody.querySelector('#ph')?.textContent||''):null, hits:hitCount, hitIds:TGT.filter(t=>t.hit).map(t=>t.id), discovered:[...discovered], pending:!!pendingOpen, tracers:tracers.length, bits:bits.length, started:mode==='play', ads, adsT, mag, frog:!!frogOpen, mascot:false, muted:!!audioMuted, audio: actx?actx.state:null, audioUnlocked:!!audioUnlocked, foc:FOC, baseFOC, silent:!!(silentEl&&!silentEl.paused), session:(navigator.audioSession&&navigator.audioSession.type)||null, sfxFiles:{shot:!!sfxBufs.shot,hit:!!sfxBufs.hit,reload:!!sfxBufs.reload}, lastSfx:sfxLog.length?sfxLog[sfxLog.length-1]:null, lastShot, flash, recoil, fxHold:!!fxHold, holes:TGT.reduce((n,t)=>n+((t.holes&&t.holes.length)||0),0), debris:bits.length, W, H, dpr }; },
   start: startPlay,
   unlockAudio,
   resumeAudio: resumeAudioSync,
@@ -2394,6 +2421,23 @@ window.__pov = {
     cam.tyaw=cam.yaw=clamp(Math.atan2(dx,dz),-MAX_YAW,MAX_YAW);
     cam.tpitch=cam.pitch=clamp(Math.atan2(dy,Math.hypot(dx,dz)),-MAX_PITCH,MAX_PITCH);
   },
+  // Put the reticle on a point ox,oy CSS pixels from the target's board center.
+  aimAt(id, ox, oy){
+    this.lookAt(id);
+    ox=ox||0; oy=oy||0;
+    for (let i=0;i<6;i++){
+      const t=TGT.find(x=>x.id===id); if(!t) return null;
+      const p=tgtPos(t,lastT); const pr=project(p.x,p.y,p.z); if(!pr) return null;
+      const ax=pr.sx+ox, ay=pr.sy+oy;
+      cam.tyaw=cam.yaw=clamp(cam.yaw+(ax-W/2)/FOC, -MAX_YAW, MAX_YAW);
+      cam.tpitch=cam.pitch=clamp(cam.pitch-(ay-H/2)/FOC, -MAX_PITCH, MAX_PITCH);
+    }
+    const t=TGT.find(x=>x.id===id); const p=tgtPos(t,lastT); const pr=project(p.x,p.y,p.z);
+    const under=boardHitAt(W/2,H/2);
+    return pr?{x:pr.sx,y:pr.sy,r:t.r*pr.sc,aimX:W/2,aimY:H/2,ox,oy, under:under&&under.t.id}:null;
+  },
+  underReticle(){ const h=boardHitAt(W/2,H/2); return h?{id:h.t.id,d:h.d,r:h.rr}:null; },
+  get lastShot(){ return lastShot; },
   targetScreen(id){
     const t=TGT.find(x=>x.id===id); if(!t) return null;
     const p=tgtPos(t,lastT); const pr=project(p.x,p.y,p.z);
@@ -2416,8 +2460,9 @@ window.__pov = {
   shoot(kind,x,y){ return tryShoot(kind||'center', x, y); },
   freezeFx(on){ fxHold=!!on; if (on) flash=Math.max(flash, 0.9); },
   shootAndHold(kind,x,y){
+    fxHold=true;
     const h=tryShoot(kind||'center', x, y);
-    fxHold=true; flash=1; recoil=Math.max(recoil, 0.85);
+    flash=1; recoil=Math.max(recoil, 0.85);
     if (pendingOpen) pendingOpen.wait=30;
     return h;
   },
@@ -2454,7 +2499,7 @@ window.__pov = {
   },
   unlockPose(){ poseLock=false; poseName=null; },
   close: closePanel,
-  reset(){ TGT.forEach(t=>{ t.hit=false; t.found=false; t.shards=[]; t.holes=[]; t.jolt=0; }); bits.length=0; tracers.length=0; pendingOpen=null; hitCount=0; hitsHud.textContent='0/'+TGT.length+' targets hit'; discovered.clear(); allToast=false; poseLock=false; poseName=null; mag=30; reserve=90; reloading=0; ads=0; adsT=0; toggleAds(false); brass.length=0; hitMark=0; flash=0; recoil=0; fxHold=false; syncAmmo(); closePanel(true); }
+  reset(){ TGT.forEach(t=>{ t.hit=false; t.found=false; t.shards=[]; t.holes=[]; t.jolt=0; }); bits.length=0; tracers.length=0; pendingOpen=null; hitCount=0; hitsHud.textContent='0/'+TGT.length+' targets hit'; discovered.clear(); allToast=false; poseLock=false; poseName=null; mag=30; reserve=90; reloading=0; ads=0; adsT=0; toggleAds(false); brass.length=0; hitMark=0; flash=0; recoil=0; fxHold=false; fireCD=0; lastShot=null; syncAmmo(); closePanel(true); }
 };
 })();
 </script>
