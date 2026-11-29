@@ -202,6 +202,19 @@ html.play #page{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect
 .sh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:40px}
 .sh h2{font-size:clamp(56px,7vw,104px)}
 .sh .tag{font:700 13px Rajdhani;letter-spacing:.3em;text-transform:uppercase;color:var(--acc)}
+/* Projects, newest first */
+.proj-index{list-style:none;display:flex;flex-direction:column;gap:0;margin:0 0 36px;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:rgba(8,9,16,.45)}
+.proj-index li{border-top:1px solid var(--line)}
+.proj-index li:first-child{border-top:0}
+.proj-index a{display:flex;align-items:baseline;gap:16px;padding:12px 16px;color:#f4f1ea;text-decoration:none}
+.proj-index a:hover{background:rgba(255,211,110,.08);color:#ffe9c7}
+.proj-index .py{flex:0 0 6.5em;font:700 13px Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.proj-index .pn{font:500 16px/1.35 Inter,system-ui,sans-serif}
+.proj-index .pt{margin-left:auto;font:700 11px Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.m .bd .yr,.p-year{font:700 12px/1 Rajdhani,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#c4a27a;margin:0 0 6px}
+.draft-flag{display:inline-block;font:700 11px Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#1a120c;background:rgba(255,211,110,.85);padding:3px 8px;border-radius:4px;margin:0 0 8px}
+.ecom-art{display:flex;align-items:flex-end;justify-content:flex-start;padding:18px;background:linear-gradient(160deg,#1a1614,#0e1016 60%);min-height:140px}
+.ecom-art .lv{position:static}
 .ms{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .m{position:relative;border-radius:14px;overflow:hidden;background:#0c0d16;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
 .m:hover,.m:focus-within{transform:translateY(-6px);box-shadow:0 0 0 2px var(--acc),0 30px 60px -20px rgba(255,120,60,.35)}
@@ -265,7 +278,7 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
 
 <div id="hud" aria-hidden="true"><div class="bar">
   <span>© <span data-year></span> Jorge Arellano</span>
-  <span id="hits">0/10 targets hit</span>
+  <span id="hits">0/11 targets hit</span>
   <span class="hints" id="hints"><span><span class="k">Mouse</span>Aim</span><span><span class="k">Hold</span>ADS</span><span><span class="k">Release</span>Fire</span></span>
   <button type="button" id="btnMute" aria-label="Sound on" aria-pressed="false" title="Sound on">
     <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h3.2L12 19.2V4.8L7.2 9H4zm11.2 1.05a3.2 3.2 0 0 1 0 3.9l1.5 1.5a5.4 5.4 0 0 0 0-6.9l-1.5 1.5zM17.7 7.1a6.8 6.8 0 0 1 0 9.8l1.55 1.55a9 9 0 0 0 0-12.9L17.7 7.1z"/></svg>
@@ -284,7 +297,7 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
   </div>
 </div>
 
-<div id="toast" role="status"><span id="tt">All projects discovered</span><small>All 10 targets hit</small></div>
+<div id="toast" role="status"><span id="tt">All projects discovered</span><small>All 11 targets hit</small></div>
 
 
 <div id="frogpop" role="dialog" aria-modal="true" aria-labelledby="frog-say">
@@ -313,25 +326,46 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
   </header>
 
   <section class="scr" id="work" aria-labelledby="h-work"><div class="wrap">
-    <div class="sh"><div><div class="tag">Missions</div><h2 class="A" id="h-work">Work</h2></div></div>
-    <div class="ms">
-      <article class="m" id="src-guide"><div class="art"><img src="assets/roof-guide.jpg" alt="Roof Guide 3D house with labeled roof parts"><span class="lv">Web app</span></div><div class="bd"><h3>Roof Guide</h3><p>Learn a roof in six short steps. An interactive 3D house. Tap a part to see what it is. Drag to turn, pinch to zoom.</p><a class="play" href="https://jorellano.github.io/roofing/" target="_blank" rel="noopener">Play</a></div></article>
-      <article class="m" id="src-measure"><div class="art"><img src="assets/roof-measure-clean-m.jpg" alt="Roof Measure result: 663.0 squares" style="object-position:center 34%"><span class="lv">Web app</span></div><div class="bd"><h3>Roof Measure</h3><p>We are using magic and memes to find out how many squares you need.</p><a class="play" href="https://jorellano.github.io/roof-measure/" target="_blank" rel="noopener">Play</a></div></article>
-      <article class="m" id="src-titanic"><div class="art"><img src="assets/titanic-thumb.webp" alt="Charts of Titanic passenger survival rates"><span class="lv">Notebook · Python</span></div><div class="bd"><h3>The Titanic</h3><p>An intro to data science. A Titanic walkthrough for people from non-technical backgrounds. The rendered notebook is on this page.</p><a class="play" href="titanic/index.html" target="_blank" rel="noopener">Open walkthrough</a></div></article>
-    </div>
-  </div></section>
+    <div class="sh"><div><div class="tag">Missions</div><h2 class="A" id="h-work">Projects, newest first</h2></div></div>
+    <ol class="proj-index">
+      <li><a href="#src-guide"><span class="py">2026</span><span class="pn">Roof Guide</span><span class="pt">Web app</span></a></li>
+      <li><a href="#src-measure"><span class="py">2026</span><span class="pn">Roof Measure</span><span class="pt">Web app</span></a></li>
+      <li><a href="#src-ig"><span class="py">2026</span><span class="pn">AI Instagram content</span><span class="pt">Community</span></a></li>
+      <li><a href="#src-titanic"><span class="py">2019</span><span class="pn">The Titanic</span><span class="pt">Notebook · Python</span></a></li>
+      <li><a href="#src-fmm"><span class="py">2019</span><span class="pn">Fast Multipole Method</span><span class="pt">Research</span></a></li>
+      <li><a href="#src-ecom"><span class="py">2019–2020</span><span class="pn">E-commerce</span><span class="pt">Notebook · Python</span></a></li>
+      <li><a href="#src-kaggle"><span class="py">2016–2019</span><span class="pn">Kaggle videos</span><span class="pt">Community</span></a></li>
+      <li><a href="#src-house"><span class="py">2018</span><span class="pn">US House Tweets</span><span class="pt">Dataset</span></a></li>
+    </ol>
 
-  <section class="scr" id="research" aria-labelledby="h-res"><div class="wrap">
-    <div class="sh"><div><div class="tag">Main quest</div><h2 class="A" id="h-res">Research</h2></div></div>
-    <div class="rs" id="src-fmm">
+    <div class="ms">
+      <article class="m" id="src-guide"><div class="art"><img src="assets/roof-guide.jpg" alt="Roof Guide 3D house with labeled roof parts"><span class="lv">Web app</span></div><div class="bd"><div class="yr">2026</div><h3>Roof Guide</h3><p>Learn a roof in six short steps. An interactive 3D house. Tap a part to see what it is. Drag to turn, pinch to zoom.</p><a class="play" href="https://jorellano.github.io/roofing/" target="_blank" rel="noopener">Play</a></div></article>
+      <article class="m" id="src-measure"><div class="art"><img src="assets/roof-measure-clean-m.jpg" alt="Roof Measure result: 663.0 squares" style="object-position:center 34%"><span class="lv">Web app</span></div><div class="bd"><div class="yr">2026</div><h3>Roof Measure</h3><p>We are using magic and memes to find out how many squares you need.</p><a class="play" href="https://jorellano.github.io/roof-measure/" target="_blank" rel="noopener">Play</a></div></article>
+      <article class="m" id="src-ig"><div class="art ig-art" aria-hidden="true"><div class="ig-soft"><span class="ig-ai">AI</span><div class="ig-handle">@powerhouse.ray</div></div></div><div class="bd"><div class="yr">2026</div><h3>AI Instagram content</h3><div class="ig-handle">@powerhouse.ray</div><h4 class="ig-does">What it does</h4><p class="ig-blurb">@powerhouse.ray is an AI-powered Instagram channel that helps Latino families in California understand their electric bills and see whether solar makes sense for them. It uses AI to create short, friendly videos and posts in plain language, covering topics like rising utility rates, how solar savings work, and simple tips to cut energy costs.</p><a class="play" href="https://www.instagram.com/powerhouse.ray/" target="_blank" rel="noopener">View on Instagram</a></div></article>
+    </div>
+
+    <div class="ms" style="margin-top:22px">
+      <article class="m" id="src-titanic"><div class="art"><img src="assets/titanic-thumb.webp" alt="Charts of Titanic passenger survival rates"><span class="lv">Notebook · Python</span></div><div class="bd"><div class="yr">2019</div><h3>The Titanic</h3><p>An intro to data science. A Titanic walkthrough for people from non-technical backgrounds. The rendered notebook is on this page.</p><a class="play" href="titanic/index.html" target="_blank" rel="noopener">Open walkthrough</a></div></article>
+      <article class="m" id="src-ecom"><div class="art ecom-art" aria-hidden="true"><span class="lv">Notebook · Python</span></div><div class="bd"><div class="yr">2019–2020</div><span class="draft-flag">Draft copy — needs your OK</span><h3>E-commerce</h3><p>Using an open dataset to showcase skillset. Notebooks exploring the public Brazilian Olist e-commerce orders data.</p><a class="play" href="https://github.com/jorellano/E_commerce" target="_blank" rel="noopener">View on GitHub</a></div></article>
+    </div>
+
+    <div class="rs" id="src-fmm" style="margin-top:36px">
       <div class="art"><img src="assets/barnes-hut.jpg" alt="Barnes-Hut quadtree diagram"></div>
-      <div><h3 class="A">Fast Multipole Method</h3><p>Predicting the motion of 10²¹ stars. The n-body problem, Barnes-Hut and the Fast Multipole Method. A high-level presentation I did after researching the FMM algorithm.</p>
+      <div><div class="yr">2019</div><h3 class="A">Fast Multipole Method</h3><p>Predicting the motion of 10²¹ stars. The n-body problem, Barnes-Hut and the Fast Multipole Method. A high-level presentation I did after researching the FMM algorithm.</p>
         <ul class="obj"><li><b>O(n²) → O(n)</b><span>Greengard &amp; Rokhlin, 1987</span></li><li><b>Top 10</b><span>algorithms of the 20th century</span></li><li><b>10M</b><span>iterations, where FMM wins</span></li></ul>
         <a class="play" href="https://docs.google.com/presentation/d/e/2PACX-1vRgnTjl923Y2BErfMdHXPLqeRUGnRufYcHga1RNEfXG-Xmm3GMviUMO2BaM56pyAxhxaok5PQV_TIGZ/pub?start=false&loop=false&delayms=3000" target="_blank" rel="noopener">Play</a>
       </div>
     </div>
+
+    <div class="ms" id="src-kaggle" style="grid-template-columns:1fr 1fr;margin-top:36px">
+      <article class="m"><div class="art"><img src="assets/yt-SZ8o8YNgY0.jpg" alt="Kaggle Days Paris interview" style="object-position:center"><span class="lv">Interview · YouTube</span></div><div class="bd"><div class="yr">2019</div><h3>Kaggle Days Paris</h3><a class="play" href="https://www.youtube.com/watch?v=-SZ8o8YNgY0" target="_blank" rel="noopener">Play</a></div></article>
+      <article class="m"><div class="art"><img src="assets/yt-wyU9GTKSO0g.jpg" alt="Kaggle CareerCon 2019" style="object-position:center"><span class="lv">Panel · YouTube</span></div><div class="bd"><div class="yr">2019</div><h3>Kaggle CareerCon 2019</h3><a class="play" href="https://www.youtube.com/watch?v=wyU9GTKSO0g" target="_blank" rel="noopener">Play</a></div></article>
+    </div>
+    <p style="max-width:540px;color:#c9c5bd;margin:14px 0 0">In 2016, I started a Slack channel for new data scientists who use Kaggle. It grew to ~11k members.</p>
+
     <div class="rs house-rs" id="src-house">
   <div class="house-card-copy">
+    <div class="yr">2018</div>
     <h3 class="A">US House Tweets</h3>
     <p>A 2018 project that scrapes and formats US House members&rsquo; tweets into per-state, per-district CSVs. The roadmap was scrape, then CSV, a database, and a clean pass.</p>
     <p class="house-credit">In collaboration with the SDSU HDMA Center and UCSD (2018).</p>
@@ -357,17 +391,6 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
     </div>
   </figure>
 </div>
-  </div></section>
-
-  <section class="scr" id="community" aria-labelledby="h-com"><div class="wrap">
-    <div class="sh"><div><div class="tag">Side quests</div><h2 class="A" id="h-com">Community</h2></div><p style="max-width:460px;color:#c9c5bd">In 2016, I started a Slack channel for new data scientists who use Kaggle. It grew to ~11k members.</p></div>
-    <div class="ms" id="src-kaggle" style="grid-template-columns:1fr 1fr">
-      <article class="m"><div class="art"><img src="assets/yt-SZ8o8YNgY0.jpg" alt="Kaggle Days Paris interview" style="object-position:center"><span class="lv">Interview · YouTube</span></div><div class="bd"><h3>Kaggle Days Paris</h3><a class="play" href="https://www.youtube.com/watch?v=-SZ8o8YNgY0" target="_blank" rel="noopener">Play</a></div></article>
-      <article class="m"><div class="art"><img src="assets/yt-wyU9GTKSO0g.jpg" alt="Kaggle CareerCon 2019" style="object-position:center"><span class="lv">Panel · YouTube</span></div><div class="bd"><h3>Kaggle CareerCon 2019</h3><a class="play" href="https://www.youtube.com/watch?v=wyU9GTKSO0g" target="_blank" rel="noopener">Play</a></div></article>
-    </div>
-    <div class="ms" style="grid-template-columns:1fr;max-width:420px;margin-top:22px">
-      <article class="m" id="src-ig"><div class="art ig-art" aria-hidden="true"><div class="ig-soft"><span class="ig-ai">AI</span><div class="ig-handle">@powerhouse.ray</div></div></div><div class="bd"><h3>AI Instagram content</h3><div class="ig-handle">@powerhouse.ray</div><h4 class="ig-does">What it does</h4><p class="ig-blurb">@powerhouse.ray is an AI-powered Instagram channel that helps Latino families in California understand their electric bills and see whether solar makes sense for them. It uses AI to create short, friendly videos and posts in plain language, covering topics like rising utility rates, how solar savings work, and simple tips to cut energy costs.</p><a class="play" href="https://www.instagram.com/powerhouse.ray/" target="_blank" rel="noopener">View on Instagram</a></div></article>
-    </div>
   </div></section>
 
   <section class="scr" id="about" aria-labelledby="h-ab"><div class="wrap">
@@ -680,17 +703,20 @@ if (btnF){
 }
 
 /* ---------------- targets ---------------- */
+let lastLabels=[];
 const TGT = [
-  { id:'guide',   name:'Roof Guide',              tag:'Web app',           src:'src-guide',   x:-2.60, z: 6.5,  stand:0.34, r:0.64, ph:0.2, amp:0.08, spd:0.7 },
-  { id:'measure', name:'Roof Measure',            tag:'Web app',           src:'src-measure', x: 1.55, z: 7.8,  stand:0.38, r:0.60, ph:1.1, amp:0.07, spd:0.85 },
-  { id:'ig',      name:'Instagram',               tag:'Community',         src:'src-ig',      x:-6.70, z:15.6, stand:2.45, r:0.62, ph:2.3, amp:0.10, spd:0.68, lab:'L' },
-  { id:'fmm',     name:'Fast Multipole Method',   tag:'Research',          src:'src-fmm',     x:-0.85, z:16.4, stand:1.20, r:0.62, ph:2.0, amp:0.11, spd:0.6, lab:'dn' },
-  { id:'kaggle',  name:'Kaggle videos',           tag:'Community',         src:'src-kaggle',  x:-2.75, z:16.8, stand:1.00, r:0.62, ph:0.7, amp:0.10, spd:0.75, lab:'dn' },
-  { id:'house',   name:'US House Tweets',         tag:'Dataset',           src:'src-house',   x: 5.35, z:20.6, stand:2.05, r:0.66, ph:1.4, amp:0.10, spd:0.7 },
-  { id:'titanic', name:'The Titanic',             tag:'Notebook · Python', src:'src-titanic', x:-5.15, z:21.4, stand:2.05, r:0.80, ph:2.6, amp:0.08, spd:0.65 },
-  { id:'github',  name:'GitHub',                  tag:'Code',              src:null,          x: 1.25, z:24.2, stand:2.25, r:0.86, ph:1.6, amp:0.07, spd:0.7, lab:'far' },
-  { id:'about',   name:'About',                   tag:'Character',         src:'src-about',   x:-2.90, z:29.6, stand:3.00, r:0.90, ph:3.1, amp:0.07, spd:0.55, lab:'far' },
-  { id:'contact', name:'Contact',                 tag:'Multiplayer',       src:'src-contact', x: 4.20, z:27.8, stand:2.70, r:0.88, ph:0.4, amp:0.07, spd:0.7, lab:'far' }
+  // Newest closest → oldest farther. About, Contact, and GitHub are utilities on the sides.
+  { id:'guide',   name:'Roof Guide',              tag:'Web app',           src:'src-guide',   year:'2026',      x:-1.55, z: 6.6,  stand:0.34, r:0.64, ph:0.2, amp:0.08, spd:0.7 },
+  { id:'measure', name:'Roof Measure',            tag:'Web app',           src:'src-measure', year:'2026',      x: 1.70, z: 7.5,  stand:0.38, r:0.60, ph:1.1, amp:0.07, spd:0.85 },
+  { id:'ig',      name:'Instagram',               tag:'Community',         src:'src-ig',      year:'2026',      x:-5.90, z:13.6, stand:1.90, r:0.62, ph:2.3, amp:0.10, spd:0.68, lab:'L' },
+  { id:'titanic', name:'The Titanic',             tag:'Notebook · Python', src:'src-titanic', year:'2019',      x: 5.25, z:15.4, stand:1.85, r:0.68, ph:2.6, amp:0.08, spd:0.65, lab:'R' },
+  { id:'fmm',     name:'Fast Multipole Method',   tag:'Research',          src:'src-fmm',     year:'2019',      x:-0.40, z:17.0, stand:1.20, r:0.62, ph:2.0, amp:0.11, spd:0.6, lab:'dn' },
+  { id:'ecom',    name:'E-commerce',              tag:'Notebook · Python', src:'src-ecom',    year:'2019–2020', x: 1.05, z:20.2, stand:1.70, r:0.62, ph:1.0, amp:0.08, spd:0.7, lab:'R' },
+  { id:'kaggle',  name:'Kaggle videos',           tag:'Community',         src:'src-kaggle',  year:'2016–2019', x:-3.90, z:21.0, stand:1.65, r:0.62, ph:0.7, amp:0.10, spd:0.75, lab:'L' },
+  { id:'house',   name:'US House Tweets',         tag:'Dataset',           src:'src-house',   year:'2018',      x: 3.15, z:26.4, stand:2.50, r:0.66, ph:1.4, amp:0.10, spd:0.7, lab:'dn' },
+  { id:'github',  name:'GitHub',                  tag:'Code',              src:null,          year:null,        x: 8.35, z:18.2, stand:2.15, r:0.76, ph:1.6, amp:0.07, spd:0.7, lab:'R', utility:true },
+  { id:'about',   name:'About',                   tag:'Character',         src:'src-about',   year:null,        x:-6.90, z:23.2, stand:2.45, r:0.78, ph:3.1, amp:0.07, spd:0.55, lab:'L', utility:true },
+  { id:'contact', name:'Contact',                 tag:'Multiplayer',       src:'src-contact', year:null,        x:-2.55, z:29.2, stand:2.70, r:0.78, ph:0.4, amp:0.07, spd:0.7, lab:'dn', utility:true }
 ];
 TGT.forEach(t => { t.hit=false; t.found=false; t.shards=[]; t.flip=0; t.holes=[]; t.jolt=0; });
 
@@ -1316,6 +1342,10 @@ function openPanel(st){
   const tag=document.createElement('div'); tag.className='tag'; tag.textContent=st.tag;
   const h=document.createElement('h2'); h.className='A'; h.id='ph'; h.textContent=st.name;
   pbody.append(tag,h);
+  if (st.year){
+    const y=document.createElement('div'); y.className='p-year'; y.textContent=st.year;
+    pbody.append(y);
+  }
   if (st.id==='github'){
     const g=document.createElement('div');
     g.innerHTML='<p class="blurb">Code, notebooks and the rest of my work live here — including Roof Guide, Roof Measure and the Titanic walkthrough.</p><div class="links"><a class="play" href="https://github.com/jorellano" target="_blank" rel="noopener">Open GitHub</a></div>';
@@ -1363,8 +1393,12 @@ function openPanel(st){
   } else if (st.id==='ig'){
     pbody.replaceChildren();
     const wrap=document.createElement('div'); wrap.className='ig-panel';
-    wrap.innerHTML='<span class="ig-ai">AI</span><h2 class="A" id="ph">AI Instagram content</h2><div class="ig-handle">@powerhouse.ray</div><h3 class="ig-does">What it does</h3><p class="blurb">@powerhouse.ray is an AI-powered Instagram channel that helps Latino families in California understand their electric bills and see whether solar makes sense for them. It uses AI to create short, friendly videos and posts in plain language, covering topics like rising utility rates, how solar savings work, and simple tips to cut energy costs.</p>';
+    wrap.innerHTML='<span class="ig-ai">AI</span><h2 class="A" id="ph">AI Instagram content</h2><div class="p-year">2026</div><div class="ig-handle">@powerhouse.ray</div><h3 class="ig-does">What it does</h3><p class="blurb">@powerhouse.ray is an AI-powered Instagram channel that helps Latino families in California understand their electric bills and see whether solar makes sense for them. It uses AI to create short, friendly videos and posts in plain language, covering topics like rising utility rates, how solar savings work, and simple tips to cut energy costs.</p>';
     wrap.append(document.getElementById('src-ig').querySelector('a.play').cloneNode(true));
+    pbody.append(wrap);
+  } else if (st.id==='ecom'){
+    const wrap=document.createElement('div');
+    wrap.innerHTML='<span class="draft-flag">Draft copy — needs your OK</span><p class="blurb">Using an open dataset to showcase skillset. Notebooks exploring the public Brazilian Olist e-commerce orders data.</p><div class="links"><a class="play" href="https://github.com/jorellano/E_commerce" target="_blank" rel="noopener">View on GitHub</a></div>';
     pbody.append(wrap);
   } else if (st.id==='house'){
     const src=document.getElementById('src-house');
@@ -1853,9 +1887,9 @@ function drawBullseyeDisc(sx,sy,R, rot){
 
 function inGunZone(x,y,w,h){
   const mobile=W<700 || H>W*1.2;
-  const gunTop=mobile ? H*0.62 : H*0.60;
-  const gunLeft=mobile ? W*0.42 : W*0.52;
-  return !(x+w < gunLeft || y+h < gunTop);
+  // v8 hip gun sits lower center; keep labels out of the lower third.
+  const gunTop=mobile ? H*0.64 : H*0.62;
+  return y+h >= gunTop;
 }
 function labelLines(name){
   const raw=name.toUpperCase();
@@ -1867,29 +1901,43 @@ function labelLines(name){
 }
 function labelSize(t, sc){
   const fs=clamp(13*sc/90, 11, 17);
+  const yfs=Math.max(9, fs-3);
   ctx.font=`700 ${fs}px Rajdhani,sans-serif`;
   const lines=labelLines(t.name);
-  return {fs, lines, w:Math.max(...lines.map(L=>ctx.measureText(L).width))+20, h:lines.length*(fs+2)+10};
+  let w=Math.max(...lines.map(L=>ctx.measureText(L).width));
+  const year=t.year||'';
+  if (year){
+    ctx.font=`700 ${yfs}px Rajdhani,sans-serif`;
+    w=Math.max(w, ctx.measureText(year).width);
+  }
+  const h=lines.length*(fs+2)+10+(year?yfs+5:0);
+  return {fs, yfs, lines, year, w:w+20, h};
 }
 function paintLabel(x,y,sz, placed){
-  const {fs,lines,w,h}=sz;
-  ctx.font=`700 ${fs}px Rajdhani,sans-serif`;
+  const {fs,yfs,lines,year,w,h}=sz;
   ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.fillStyle='rgba(12,13,22,.88)';
+  ctx.fillStyle='rgba(12,13,22,.9)';
   ctx.beginPath();
   const rr=4;
   ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr);
   ctx.closePath(); ctx.fill();
   ctx.strokeStyle='rgba(208,36,36,.45)'; ctx.lineWidth=1; ctx.stroke();
+  const nameBlock=lines.length*(fs+2);
+  const top=year ? y+7+nameBlock/2 : y+h/2+0.5;
+  ctx.font=`700 ${fs}px Rajdhani,sans-serif`;
   ctx.fillStyle='#f4f1ea';
-  const mid=y+h/2+0.5;
-  if (lines.length===1) ctx.fillText(lines[0], x+w/2, mid);
+  if (lines.length===1) ctx.fillText(lines[0], x+w/2, top);
   else {
     const step=fs+2;
-    ctx.fillText(lines[0], x+w/2, mid-step/2);
-    ctx.fillText(lines[1], x+w/2, mid+step/2);
+    ctx.fillText(lines[0], x+w/2, top-step/2);
+    ctx.fillText(lines[1], x+w/2, top+step/2);
   }
-  if (placed) placed.push({x,y,w,h});
+  if (year){
+    ctx.font=`700 ${yfs}px Rajdhani,sans-serif`;
+    ctx.fillStyle='#c4a27a';
+    ctx.fillText(year, x+w/2, y+h-7-yfs/2);
+  }
+  if (placed) placed.push({x,y,w,h,id:sz.id||null});
 }
 function hitsAnyDisc(x,y,w,h, occluders, self){
   if (!occluders) return false;
@@ -1963,7 +2011,7 @@ function drawLabel(pr, p, t, r, occluders, placed){
   if (!chosen){
     chosen={x:clamp(pr.sx-w/2, 8, W-8-w), y:clamp(pr.sy-r-h-gap, 8, H-h-8)};
   }
-  paintLabel(chosen.x, chosen.y, sz, placed);
+  if (placed) placed.push({x:chosen.x,y:chosen.y,w,h,id:t.id,sz});
 }
 function drawFarLabels(far, occluders, placed){
   if (!far.length) return;
@@ -2028,11 +2076,68 @@ function drawTargets(t){
   }
   const nearerFirst=discs.slice().sort((a,b)=>a.pr.z-b.pr.z);
   const placed=[];
-  const isFar=d=>d.p.z>=22.5 || d.tg.lab==='far';
-  const near=discs.filter(d=>!isFar(d)).sort((a,b)=>a.pr.z-b.pr.z);
-  const far=discs.filter(isFar).sort((a,b)=>a.pr.sx-b.pr.sx);
-  for (const d of near) drawLabel(d.pr, d.p, d.tg, d.R, nearerFirst, placed);
-  drawFarLabels(far, nearerFirst, placed);
+  // Place every visible board individually so a tall iPhone view can't drop a label
+  // (the old packed "far row" is what made GitHub vanish).
+  const ordered=discs.slice().sort((a,b)=>{
+    const au=a.tg.utility?1:0, bu=b.tg.utility?1:0;
+    if (au!==bu) return au-bu; // projects first, then utilities
+    return a.pr.z-b.pr.z;
+  });
+  for (const d of ordered) drawLabel(d.pr, d.p, d.tg, d.R, nearerFirst, placed);
+  ensureLabelsVisible(ordered, nearerFirst, placed);
+  for (const rec of placed){
+    const d=ordered.find(q=>q.tg.id===rec.id);
+    const sz=rec.sz || (d?labelSize(d.tg, d.pr.sc):null);
+    if (sz) paintLabel(rec.x, rec.y, sz, null);
+  }
+  lastLabels=placed.map(q=>({id:q.id,x:q.x,y:q.y,w:q.w,h:q.h}));
+}
+
+function labelSafeTop(){
+  const mobile=W<700 || H>W*1.2;
+  return mobile? 92 : 52; // below the skip / HUD on a tall phone
+}
+function ensureLabelsVisible(discs, occluders, placed){
+  // Last resort: if a label is off-canvas, in the gun, or covering its own board,
+  // park it in a unique slot beside or above the disc, or in a reserved top band.
+  const safeTop=labelSafeTop();
+  const taken=placed.slice();
+  for (const d of discs){
+    let rec=taken.find(q=>q.id===d.tg.id);
+    const sz=labelSize(d.tg, d.pr.sc); sz.id=d.tg.id;
+    const {w,h}=sz;
+    const near=(x,y)=>Math.hypot((x+w/2)-d.pr.sx,(y+h/2)-d.pr.sy) < d.R+h+120;
+    const bad= (x,y)=> y<safeTop-4 || y+h>H-8 || x<4 || x+w>W-4
+      || inGunZone(x,y,w,h) || hitsAnyDisc(x,y,w,h,occluders,d.tg)
+      || hitsAnyLabel(x,y,w,h, taken.filter(q=>q!==rec));
+    if (rec && !bad(rec.x, rec.y) && near(rec.x, rec.y)) continue;
+    const gap=8;
+    const tries=[];
+    const add=(x,y)=>tries.push({x:clamp(x,8,W-8-w), y:clamp(y,safeTop,H-h-8)});
+    add(d.pr.sx-w/2, d.pr.sy-d.R-h-gap);
+    add(d.pr.sx+d.R+gap, d.pr.sy-h/2);
+    add(d.pr.sx-d.R-gap-w, d.pr.sy-h/2);
+    add(d.pr.sx-w/2, d.pr.sy+d.R+gap);
+    for (const dy of [-1,1,-2,2,3]){
+      add(d.pr.sx-w/2, d.pr.sy-d.R-h-gap+dy*(h+5));
+      add(d.pr.sx+d.R+gap, d.pr.sy-h/2+dy*10);
+      add(d.pr.sx-d.R-gap-w, d.pr.sy-h/2+dy*10);
+    }
+    let chosen=tries.find(c=>!bad(c.x,c.y) && near(c.x,c.y));
+    if (!chosen) chosen=tries.find(c=>c.y>=safeTop && !inGunZone(c.x,c.y,w,h) && near(c.x,c.y));
+    if (!chosen){
+      // Stay glued to the board rather than parking in the sky.
+      add(d.pr.sx-w/2, d.pr.sy-d.R-h-gap);
+      chosen=tries[0];
+    }
+    if (rec){
+      rec.x=chosen.x; rec.y=chosen.y; rec.w=w; rec.h=h; rec.sz=sz;
+    } else {
+      const box={x:chosen.x,y:chosen.y,w,h,id:d.tg.id,sz};
+      taken.push(box);
+      placed.push(box);
+    }
+  }
 }
 
 function drawBits(){
@@ -2438,6 +2543,7 @@ window.__pov = {
   },
   underReticle(){ const h=boardHitAt(W/2,H/2); return h?{id:h.t.id,d:h.d,r:h.rr}:null; },
   get lastShot(){ return lastShot; },
+  labels(){ return lastLabels.slice(); },
   targetScreen(id){
     const t=TGT.find(x=>x.id===id); if(!t) return null;
     const p=tgtPos(t,lastT); const pr=project(p.x,p.y,p.z);
