@@ -41,6 +41,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #hud .bar{display:flex;justify-content:space-between;align-items:center;font:600 13px Rajdhani;letter-spacing:.16em;text-transform:uppercase;color:#c9c6d4;gap:16px;flex-wrap:wrap;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 #hits{color:#ffd36e;letter-spacing:.2em;text-shadow:0 0 18px rgba(255,211,110,.4),0 1px 8px rgba(0,0,0,.8)}
 #hud .hints{white-space:nowrap}#hud .hints span{margin-left:18px}
+#btnMute{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(8,9,16,.5);color:#f4f1ea;cursor:pointer;flex:0 0 auto;margin-left:4px}
+#btnMute svg{width:15px;height:15px;display:block;fill:currentColor}
+#btnMute.off{opacity:.65}
+#btnMute:hover,#btnMute:focus-visible{border-color:rgba(255,211,110,.6);color:#ffe9c7}
+#btnMute .ic-off{display:none}#btnMute.off .ic-on{display:none}#btnMute.off .ic-off{display:block}
 #stars{color:var(--sun3);letter-spacing:.2em}
 /* interact prompt */
 #prompt{position:fixed;z-index:6;left:50%;top:50%;transform:translate(-50%,-260px);pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:rgba(5,6,12,.72);border:1px solid rgba(255,211,110,.35);backdrop-filter:blur(10px);box-shadow:0 12px 40px -12px rgba(0,0,0,.8),0 0 24px -8px rgba(255,154,60,.4);font:700 14px Rajdhani;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
@@ -215,7 +220,8 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
   #panel{padding:28px 20px 24px}
   #hud{top:54px;bottom:auto;padding:8px 16px 0}
   #hud .hints,#hud .bar>span:first-child{display:none}
-  #hud .bar{justify-content:center}
+  #hud .bar{justify-content:center;gap:10px}
+  #btnMute{width:30px;height:30px}
   #prompt,#prompt.on,#prompt.low,#prompt.low.on{top:96px!important;bottom:auto!important;left:50%!important;transform:translate(-50%,0)!important}
   #ammo{right:16px;bottom:calc(122px + env(safe-area-inset-bottom,0px))}
   #ammo b{font-size:28px}
@@ -249,6 +255,10 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
   <span>© <span data-year></span> Jorge Arellano</span>
   <span id="hits">0/10 targets hit</span>
   <span class="hints" id="hints"><span><span class="k">Mouse</span>Aim</span><span><span class="k">Hold</span>ADS</span><span><span class="k">Release</span>Fire</span></span>
+  <button type="button" id="btnMute" aria-label="Mute sound" aria-pressed="false" title="Sound on">
+    <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h3.2L12 19.2V4.8L7.2 9H4zm11.2 1.05a3.2 3.2 0 0 1 0 3.9l1.5 1.5a5.4 5.4 0 0 0 0-6.9l-1.5 1.5zM17.7 7.1a6.8 6.8 0 0 1 0 9.8l1.55 1.55a9 9 0 0 0 0-12.9L17.7 7.1z"/></svg>
+    <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h3.2L12 19.2V4.8L7.2 9H4zm11.5-3.1 1.4 1.4L5.4 19.8l-1.4-1.4 11.5-12.5z"/></svg>
+  </button>
 </div></div>
 <div id="ammo" aria-hidden="true"><b id="magN">30</b><i id="resN">90</i></div>
 
@@ -426,7 +436,7 @@ root.classList.add('play');
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
-let W=0, H=0, dpr=1, FOC=700;
+let W=0, H=0, dpr=1, FOC=700, baseFOC=700;
 const TAU = Math.PI * 2;
 const clamp = (v,a,b) => v<a?a:v>b?b:v;
 if (!CanvasRenderingContext2D.prototype.roundRect){
@@ -441,13 +451,14 @@ const rand = (a,b) => a + Math.random()*(b-a);
 
 function resize(){
   W = innerWidth; H = innerHeight;
-  dpr = Math.min(devicePixelRatio||1, W<700 ? 1.5 : 2);
+  dpr = Math.min(devicePixelRatio||1, 2);
   canvas.width = Math.floor(W*dpr);
   canvas.height = Math.floor(H*dpr);
   canvas.style.width = W+'px';
   canvas.style.height = H+'px';
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  FOC = Math.min(W,H) * 0.95;
+  baseFOC = Math.min(W,H) * 0.95;
+  FOC = baseFOC * (1 + 0.5*(typeof ads==='number'?ads:0));
 }
 addEventListener('resize', resize);
 
@@ -468,6 +479,7 @@ function dismissFrog(){
   frogPopEl.setAttribute('aria-hidden','true');
 }
 function goFromFrog(){
+  unlockAudio();
   dismissFrog();
   startPlay();
 }
@@ -510,7 +522,7 @@ addEventListener('keydown', e => {
   if (mode==='title' && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); startPlay(); return; }
   if (e.key==='Escape' && panelOpen){ closePanel(); e.preventDefault(); }
   if (mode!=='play' || panelOpen || frogOpen) return;
-  if (e.key===' '||e.key==='f'||e.key==='F'||e.key==='j'||e.key==='J'){ e.preventDefault(); shootQ='center'; }
+  if (e.key===' '||e.key==='f'||e.key==='F'||e.key==='j'||e.key==='J'){ e.preventDefault(); shootQ=(ads>=0.7||adsT>0.5)?'ads':'center'; }
   if (e.key==='r'||e.key==='R'){ e.preventDefault(); startReload(); }
   const step=0.06;
   if (e.key==='ArrowLeft'||e.key==='a'||e.key==='A') cam.tyaw -= step;
@@ -558,7 +570,8 @@ function endHoldAim(pointerId, fire){
   if (btnF) btnF.classList.remove('down');
   toggleAds(false);
   if (fire && mode==='play' && !panelOpen && !frogOpen){
-    if (from==='btn' || isTouchUI()) shootQ = wasAds ? 'center' : 'assist';
+    if (wasAds) shootQ='ads';
+    else if (from==='btn' || isTouchUI()) shootQ='assist';
     else shootQ = locked ? 'center' : 'click';
   }
 }
@@ -666,9 +679,216 @@ function toggleAds(on){
     btnF.setAttribute('aria-pressed', adsT>0.5?'true':'false');
   }
 }
+
+/* ---------------- audio (Web Audio API, no files) ---------------- */
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let actx=null, master=null, audioUnlocked=false;
+const MUTE_KEY='pov-sfx-muted';
+let audioMuted=false;
+try{ audioMuted = localStorage.getItem(MUTE_KEY)==='1'; }catch(e){}
+
+function ensureAudio(){
+  if (!AudioCtx) return null;
+  if (!actx){
+    actx=new AudioCtx();
+    master=actx.createGain();
+    master.gain.value=audioMuted?0:1;
+    const limiter=actx.createDynamicsCompressor();
+    limiter.threshold.value=-12;
+    limiter.knee.value=18;
+    limiter.ratio.value=8;
+    limiter.attack.value=0.003;
+    limiter.release.value=0.14;
+    const head=actx.createGain();
+    head.gain.value=0.8;
+    master.connect(limiter);
+    limiter.connect(head);
+    head.connect(actx.destination);
+  }
+  return actx;
+}
+function setMuted(on){
+  audioMuted=!!on;
+  try{ localStorage.setItem(MUTE_KEY, audioMuted?'1':'0'); }catch(e){}
+  if (master && actx){
+    const t=actx.currentTime;
+    master.gain.cancelScheduledValues(t);
+    master.gain.setValueAtTime(master.gain.value, t);
+    master.gain.linearRampToValueAtTime(audioMuted?0:1, t+0.05);
+  }
+  syncMuteBtn();
+}
+function syncMuteBtn(){
+  const b=document.getElementById('btnMute');
+  if (!b) return;
+  b.classList.toggle('off', audioMuted);
+  b.setAttribute('aria-pressed', audioMuted?'true':'false');
+  b.setAttribute('aria-label', audioMuted?'Unmute sound':'Mute sound');
+  b.title=audioMuted?'Sound off':'Sound on';
+}
+function unlockAudio(){
+  const ctx=ensureAudio();
+  if (!ctx) return;
+  const tick=()=>{
+    try{
+      const b=ctx.createBuffer(1,1,ctx.sampleRate);
+      const s=ctx.createBufferSource();
+      s.buffer=b; s.connect(master); s.start(0);
+    }catch(e){}
+  };
+  if (ctx.state==='suspended') ctx.resume().then(tick).catch(()=>{});
+  else tick();
+  audioUnlocked=true;
+}
+function noiseBuf(sec){
+  const n=Math.max(1, Math.floor(actx.sampleRate*sec));
+  const b=actx.createBuffer(1,n,actx.sampleRate);
+  const d=b.getChannelData(0);
+  for (let i=0;i<n;i++) d[i]=Math.random()*2-1;
+  return b;
+}
+function envGain(t0, a, d, v){
+  const g=actx.createGain();
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(Math.max(v,0.0002), t0+Math.max(a,0.0008));
+  g.gain.exponentialRampToValueAtTime(0.0001, t0+a+d);
+  return g;
+}
+function biquad(type, freq, q){
+  const f=actx.createBiquadFilter();
+  f.type=type; f.frequency.value=freq;
+  if (q!=null) f.Q.value=q;
+  return f;
+}
+function playShot(hit){
+  if (audioMuted || !ensureAudio() || actx.state==='suspended') return;
+  const t0=actx.currentTime+0.001;
+  const pitch=0.96+Math.random()*0.09;
+
+  const crack=actx.createBufferSource();
+  crack.buffer=noiseBuf(0.12); crack.playbackRate.value=pitch;
+  const hp=biquad('highpass', 1800*pitch, 0.7);
+  const bp=biquad('bandpass', 3200*pitch, 0.85);
+  const cg=envGain(t0, 0.001, 0.05, 0.5);
+  crack.connect(hp); hp.connect(bp); bp.connect(cg); cg.connect(master);
+  crack.start(t0); crack.stop(t0+0.12);
+
+  const boom=actx.createOscillator(); boom.type='sine';
+  boom.frequency.setValueAtTime(112*pitch, t0);
+  boom.frequency.exponentialRampToValueAtTime(50*pitch, t0+0.16);
+  const bg=envGain(t0, 0.002, 0.15, 0.4);
+  const lp=biquad('lowpass', 240, 0.8);
+  boom.connect(lp); lp.connect(bg); bg.connect(master);
+  boom.start(t0); boom.stop(t0+0.2);
+
+  const body=actx.createBufferSource();
+  body.buffer=noiseBuf(0.18); body.playbackRate.value=pitch*0.85;
+  const blp=biquad('lowpass', 720*pitch);
+  const bdg=envGain(t0, 0.002, 0.11, 0.2);
+  body.connect(blp); blp.connect(bdg); bdg.connect(master);
+  body.start(t0); body.stop(t0+0.18);
+
+  const delays=[0.055, 0.112, 0.19], dvols=[0.16, 0.09, 0.045];
+  delays.forEach((dl,i)=>{
+    const src=actx.createBufferSource();
+    src.buffer=noiseBuf(0.22); src.playbackRate.value=pitch*(0.9+i*0.04);
+    const f=biquad('bandpass', 1550-i*320, 0.8);
+    const l=biquad('lowpass', 2100-i*400);
+    const g=actx.createGain();
+    const t1=t0+dl;
+    g.gain.setValueAtTime(0.0001, t1);
+    g.gain.exponentialRampToValueAtTime(dvols[i], t1+0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t1+0.22+i*0.05);
+    src.connect(f); f.connect(l); l.connect(g); g.connect(master);
+    src.start(t1); src.stop(t1+0.28);
+  });
+
+  const clk=actx.createOscillator(); clk.type='square';
+  clk.frequency.value=2450*pitch;
+  const clkN=actx.createBufferSource(); clkN.buffer=noiseBuf(0.03);
+  const clkF=biquad('highpass', 2500);
+  const clkG=envGain(t0, 0.0004, 0.012, 0.07);
+  clk.connect(clkG); clkN.connect(clkF); clkF.connect(clkG); clkG.connect(master);
+  clk.start(t0); clk.stop(t0+0.015);
+  clkN.start(t0); clkN.stop(t0+0.02);
+
+  const tinkT=t0+0.048+Math.random()*0.02;
+  const pan=actx.createStereoPanner?actx.createStereoPanner():null;
+  if (pan) pan.pan.value=0.42+Math.random()*0.28;
+  [1860, 2740, 4120].forEach((f0,i)=>{
+    const o=actx.createOscillator(); o.type='triangle';
+    o.frequency.setValueAtTime(f0*pitch*(0.98+Math.random()*0.04), tinkT);
+    o.frequency.exponentialRampToValueAtTime(f0*pitch*0.85, tinkT+0.12);
+    const g=envGain(tinkT, 0.001, 0.08+i*0.02, 0.035/(i+1));
+    o.connect(g);
+    if (pan){ g.connect(pan); if(i===0) pan.connect(master); }
+    else g.connect(master);
+    o.start(tinkT); o.stop(tinkT+0.14);
+  });
+
+  if (hit) setTimeout(()=>playHit(pitch), 30);
+}
+function playHit(pitch){
+  if (audioMuted || !ensureAudio() || actx.state==='suspended') return;
+  const t0=actx.currentTime+0.001;
+  const p=pitch||1;
+  const o=actx.createOscillator(); o.type='sine';
+  o.frequency.setValueAtTime(2100*p, t0);
+  o.frequency.exponentialRampToValueAtTime(1400*p, t0+0.12);
+  const g=envGain(t0, 0.001, 0.11, 0.11);
+  o.connect(g); g.connect(master);
+  o.start(t0); o.stop(t0+0.14);
+  const t=actx.createOscillator(); t.type='triangle';
+  t.frequency.setValueAtTime(180*p, t0);
+  t.frequency.exponentialRampToValueAtTime(70*p, t0+0.08);
+  const tg=envGain(t0, 0.001, 0.07, 0.09);
+  t.connect(tg); tg.connect(master);
+  t.start(t0); t.stop(t0+0.1);
+}
+function playReload(){
+  if (audioMuted || !ensureAudio() || actx.state==='suspended') return;
+  const t0=actx.currentTime+0.002;
+  const pitch=0.97+Math.random()*0.06;
+  const c1=actx.createBufferSource(); c1.buffer=noiseBuf(0.06);
+  const f1=biquad('highpass', 1800);
+  const g1=envGain(t0, 0.001, 0.04, 0.11);
+  c1.connect(f1); f1.connect(g1); g1.connect(master);
+  c1.start(t0); c1.stop(t0+0.06);
+  const o1=actx.createOscillator(); o1.type='square';
+  o1.frequency.setValueAtTime(140*pitch, t0);
+  o1.frequency.exponentialRampToValueAtTime(80, t0+0.08);
+  const og=envGain(t0, 0.001, 0.07, 0.055);
+  o1.connect(og); og.connect(master);
+  o1.start(t0); o1.stop(t0+0.09);
+  const t2=t0+0.42;
+  const c2=actx.createBufferSource(); c2.buffer=noiseBuf(0.08);
+  const f2=biquad('bandpass', 900, 0.8);
+  const g2=envGain(t2, 0.001, 0.07, 0.15);
+  c2.connect(f2); f2.connect(g2); g2.connect(master);
+  c2.start(t2); c2.stop(t2+0.08);
+  const o2=actx.createOscillator(); o2.type='triangle';
+  o2.frequency.setValueAtTime(200*pitch, t2);
+  o2.frequency.exponentialRampToValueAtTime(90, t2+0.1);
+  const og2=envGain(t2, 0.001, 0.09, 0.09);
+  o2.connect(og2); og2.connect(master);
+  o2.start(t2); o2.stop(t2+0.12);
+  const t3=t0+0.82;
+  const c3=actx.createBufferSource(); c3.buffer=noiseBuf(0.12);
+  const f3=biquad('bandpass', 1600, 0.7);
+  const g3=envGain(t3, 0.004, 0.1, 0.13);
+  c3.connect(f3); f3.connect(g3); g3.connect(master);
+  c3.start(t3); c3.stop(t3+0.12);
+  const o3=actx.createOscillator(); o3.type='square';
+  o3.frequency.setValueAtTime(420*pitch, t3+0.07);
+  const og3=envGain(t3+0.07, 0.001, 0.04, 0.075);
+  o3.connect(og3); og3.connect(master);
+  o3.start(t3+0.07); o3.stop(t3+0.12);
+}
+
 function startReload(){
   if (reloading>0 || reserve<=0 || mag>=30) return;
   reloading=1.35; syncAmmo();
+  playReload();
 }
 function ejectBrass(){
   const p = lastEject || {x:W*0.72, y:H*0.72};
@@ -761,16 +981,20 @@ function tryShoot(kind, sx, sy){
     return best;
   };
 
-  if (kind==='click' && sx!=null){
+  const scoped = kind==='ads' || ads>=0.7;
+  if (scoped){
+    // ADS: exact red-dot, no hip-fire assist/offset
+    hit = testScreen(W/2, H/2, 1);
+  } else if (kind==='click' && sx!=null){
     hit = testScreen(sx,sy, 22);
   }
-  if (!hit){
+  if (!hit && !scoped){
     // center crosshair + assist
     const assist = (kind==='assist' || isTouchUI()) ? 52 : 28;
     hit = testScreen(W/2, H/2, assist);
   }
   // gentle aim assist: if almost on a target, count it
-  if (!hit && kind==='assist'){
+  if (!hit && kind==='assist' && !scoped){
     let best=null, bd=90;
     for (const t of TGT){
       if (t.hit) continue;
@@ -795,6 +1019,7 @@ function tryShoot(kind, sx, sy){
     const d=lookDir();
     spawnTracer(d.x*18, 1.62+d.y*18, d.z*18);
   }
+  playShot(!!hit);
   return !!hit;
 }
 
@@ -813,6 +1038,7 @@ function syncPads(){ pads.classList.toggle('on', mode==='play' && isTouchUI()); 
 
 function startPlay(){
   if (mode==='play') return;
+  unlockAudio();
   dismissFrog();
   mode='play'; unlocked=true;
   cam.yaw=cam.tyaw=0; cam.pitch=cam.tpitch=-0.04;
@@ -975,6 +1201,7 @@ function update(dt, t){
     recoil=Math.max(0,recoil-dt*5.5);
     flash=Math.max(0,flash-dt*8);
     ads += (adsT-ads)*(1-Math.exp(-(reduce?14:10)*dt));
+    FOC = baseFOC * (1 + 0.5*ads);
     hitMark=Math.max(0,hitMark-dt*4.2);
     if (reloading>0){
       reloading-=dt;
@@ -1055,13 +1282,29 @@ function drawSky(t){
 
   const hy=horizonY();
   if (bgFar.complete && bgFar.naturalWidth){
-    const horizonFrac=0.64;
+    // Bottom of the cropped backdrop is hazy foothills; sit it on the grass horizon.
+    const horizonFrac=0.985;
     const aspect=bgFar.naturalWidth/bgFar.naturalHeight;
-    const destH=Math.max((hy+H*0.14)/horizonFrac, (W*1.28)/aspect);
+    const destH=Math.max(hy/horizonFrac, (W*1.35)/aspect);
     const destW=destH*aspect;
-    const destX=W/2 - destW/2 + cam.yaw*200;
-    const destY=hy - horizonFrac*destH + cam.pitch*50;
+    const destX=W/2 - destW/2 + cam.yaw*220;
+    const destY=hy - horizonFrac*destH;
+    ctx.save();
+    ctx.beginPath();
+    const rim=(typeof meadowHorizonPts==='function')?meadowHorizonPts():[];
+    if (rim.length>=2){
+      ctx.moveTo(-2,-2);
+      ctx.lineTo(Math.min(-2, rim[0].sx), rim[0].sy);
+      for (const q of rim) ctx.lineTo(q.sx, q.sy);
+      ctx.lineTo(Math.max(W+2, rim[rim.length-1].sx), rim[rim.length-1].sy);
+      ctx.lineTo(W+2, -2);
+    } else {
+      ctx.rect(0, 0, W, Math.max(0, hy+2));
+    }
+    ctx.closePath();
+    ctx.clip();
     ctx.drawImage(bgFar, destX, destY, destW, destH);
+    ctx.restore();
   } else {
     const hx=W*0.5+cam.yaw*40, hy2=hy;
     const rg=ctx.createRadialGradient(hx,hy2,10,hx,hy2,H*0.55);
@@ -1117,7 +1360,50 @@ function drawMountains(){
   }
 }
 
+function meadowHorizonPts(){
+  const pts=[];
+  const zFar=92;
+  for (let x=-90;x<=90;x+=1.25){
+    const p=project(x, groundY(x,zFar), zFar);
+    if (p) pts.push(p);
+  }
+  pts.sort((a,b)=>a.sx-b.sx);
+  return pts;
+}
+function fillMeadowToHorizon(){
+  // Cover the entire screen below the meadow horizon so the mountain photo
+  // never shows through or under the grass at any aim angle.
+  const pts=meadowHorizonPts();
+  const hy=horizonY();
+  ctx.beginPath();
+  if (pts.length>=2){
+    ctx.moveTo(-2, H+4);
+    ctx.lineTo(Math.min(-2, pts[0].sx), pts[0].sy);
+    for (const p of pts) ctx.lineTo(p.sx, p.sy);
+    ctx.lineTo(Math.max(W+2, pts[pts.length-1].sx), pts[pts.length-1].sy);
+    ctx.lineTo(W+2, H+4);
+  } else {
+    const y=Math.min(Math.max(hy, -2), H+4);
+    ctx.moveTo(-2, H+4); ctx.lineTo(-2, y); ctx.lineTo(W+2, y); ctx.lineTo(W+2, H+4);
+  }
+  ctx.closePath();
+  const topY = pts.length ? Math.min(...pts.map(p=>p.sy), hy) : hy;
+  const g=ctx.createLinearGradient(0, H, 0, topY);
+  g.addColorStop(0,'#24301a');
+  g.addColorStop(0.26,'#3a4a22');
+  g.addColorStop(0.58,'#4a5334');
+  g.addColorStop(0.86,'#6a6270');
+  g.addColorStop(1,'#8a7e90');
+  ctx.fillStyle=g; ctx.fill();
+  // haze blend into the foothills
+  const hg=ctx.createLinearGradient(0, topY-36, 0, topY+70);
+  hg.addColorStop(0,'rgba(160,145,170,0)');
+  hg.addColorStop(0.42,'rgba(150,132,158,.32)');
+  hg.addColorStop(1,'rgba(70,80,55,0)');
+  ctx.fillStyle=hg; ctx.fill();
+}
 function drawFloor(){
+  fillMeadowToHorizon();
   const xL=-26, xR=26, zNear=2.2, zFar=56;
   const xs=[];
   for (let x=xL;x<=xR;x+=2) xs.push(x);
@@ -1144,12 +1430,6 @@ function drawFloor(){
     g.addColorStop(0.88,'#6a6270');
     g.addColorStop(1,'#8a7e90');
     ctx.fillStyle=g; ctx.fill();
-    // haze stitch at the horizon so the meadow meets the photo
-    const hg=ctx.createLinearGradient(0, hy-30, 0, hy+50);
-    hg.addColorStop(0,'rgba(160,140,165,0)');
-    hg.addColorStop(0.45,'rgba(150,130,155,.28)');
-    hg.addColorStop(1,'rgba(130,115,140,.0)');
-    ctx.fillStyle=hg; ctx.fill();
   }
   // warm near-field grass ticks
   const r2=mulberry(91);
@@ -1538,10 +1818,11 @@ function drawGun(t){
   } else {
     adsS = H / VM_H;
   }
-  adsS = adsS + rk*0.01;
-  adsDx = W/2 - VM.ads.optic[0]*VM_W*adsS + rk*5 + bobX*0.25;
-  adsDy = H/2 - VM.ads.optic[1]*VM_H*adsS + rk*10 + bobY*0.25;
-  adsRot = -rk*0.06;
+  adsS = adsS + rk*0.012;
+  // Lock the optic (and therefore the red dot) to the exact crosshair. Recoil is scale only.
+  adsDx = W/2 - VM.ads.optic[0]*VM_W*adsS;
+  adsDy = H/2 - VM.ads.optic[1]*VM_H*adsS;
+  adsRot = 0;
 
   const k=ads;
   const s = hipS + (adsS-hipS)*k;
@@ -1592,6 +1873,22 @@ function drawGun(t){
   }
   ctx.globalAlpha=1;
   ctx.restore();
+
+  // Red dot sits exactly on the crosshair once ADS is up (lens is a hole in the webp).
+  if (k>0.2 && adsReady){
+    const oc=vmMap(VM.ads.optic[0], VM.ads.optic[1], dx,dy,s,rot,px,py);
+    const a=clamp((k-0.2)/0.45, 0, 1);
+    const rr=Math.max(2.1, 3.15*s);
+    ctx.save();
+    ctx.globalAlpha=a;
+    ctx.fillStyle='rgba(255,40,36,.28)';
+    ctx.beginPath(); ctx.arc(oc.x, oc.y, rr*2.1, 0, TAU); ctx.fill();
+    ctx.fillStyle='#ff2a22';
+    ctx.beginPath(); ctx.arc(oc.x, oc.y, rr, 0, TAU); ctx.fill();
+    ctx.fillStyle='#ffd0c8';
+    ctx.beginPath(); ctx.arc(oc.x-rr*0.22, oc.y-rr*0.22, rr*0.28, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
 
   // muzzle flash at the real muzzle tip
   if (flash>0){
@@ -1682,9 +1979,24 @@ last=performance.now();
 raf=requestAnimationFrame(loop);
 if (qs.has('play')) startPlay();
 
+const btnMute=document.getElementById('btnMute');
+if (btnMute){
+  syncMuteBtn();
+  btnMute.addEventListener('click', ev => {
+    ev.preventDefault(); ev.stopPropagation();
+    unlockAudio();
+    setMuted(!audioMuted);
+  });
+}
+
 window.__pov = {
-  get state(){ return { mode, yaw:cam.yaw, pitch:cam.pitch, panel:panelOpen, panelId: panelOpen?(pbody.querySelector('#ph')?.textContent||''):null, hits:hitCount, hitIds:TGT.filter(t=>t.hit).map(t=>t.id), discovered:[...discovered], pending:!!pendingOpen, tracers:tracers.length, bits:bits.length, started:mode==='play', ads, adsT, mag, frog:!!frogOpen, mascot:false }; },
+  get state(){ return { mode, yaw:cam.yaw, pitch:cam.pitch, panel:panelOpen, panelId: panelOpen?(pbody.querySelector('#ph')?.textContent||''):null, hits:hitCount, hitIds:TGT.filter(t=>t.hit).map(t=>t.id), discovered:[...discovered], pending:!!pendingOpen, tracers:tracers.length, bits:bits.length, started:mode==='play', ads, adsT, mag, frog:!!frogOpen, mascot:false, muted:!!audioMuted, audio: actx?actx.state:null, audioUnlocked:!!audioUnlocked, foc:FOC, baseFOC }; },
   start: startPlay,
+  unlockAudio,
+  setMuted,
+  playShot,
+  playHit,
+  playReload,
   hideMascot(){ setMascot('off'); mascotTime=0; },
   showMascot(which){ setMascot(which|| (mode==='play'?'ingame':'title')); mascotTime=0; },
   setAds(on){ toggleAds(!!on); ads=adsT; },
