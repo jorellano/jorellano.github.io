@@ -41,11 +41,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #hud .bar{display:flex;justify-content:space-between;align-items:center;font:600 13px Rajdhani;letter-spacing:.16em;text-transform:uppercase;color:#c9c6d4;gap:16px;flex-wrap:wrap;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 #hits{color:#ffd36e;letter-spacing:.2em;text-shadow:0 0 18px rgba(255,211,110,.4),0 1px 8px rgba(0,0,0,.8)}
 #hud .hints{white-space:nowrap}#hud .hints span{margin-left:18px}
-#btnMute{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(8,9,16,.5);color:#f4f1ea;cursor:pointer;flex:0 0 auto;margin-left:4px}
-#btnMute svg{width:15px;height:15px;display:block;fill:currentColor}
-#btnMute.off{opacity:.65}
+#btnMute{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;width:auto;min-width:32px;height:32px;padding:0 10px 0 8px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(8,9,16,.5);color:#f4f1ea;cursor:pointer;flex:0 0 auto;margin-left:4px}
+#btnMute svg{width:15px;height:15px;display:block;fill:currentColor;flex:0 0 auto}
+#btnMute .mute-lab{font:700 11px/1 Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffe9c7;white-space:nowrap}
+#btnMute.off{opacity:.9;background:rgba(8,9,16,.45)}
+#btnMute.off .mute-lab{color:#b4b1bc}
+#btnMute:not(.off){border-color:rgba(255,211,110,.55);box-shadow:0 0 16px -6px rgba(255,211,110,.7);background:rgba(24,18,10,.62)}
 #btnMute:hover,#btnMute:focus-visible{border-color:rgba(255,211,110,.6);color:#ffe9c7}
 #btnMute .ic-off{display:none}#btnMute.off .ic-on{display:none}#btnMute.off .ic-off{display:block}
+#sfxSilent{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px}
 #stars{color:var(--sun3);letter-spacing:.2em}
 /* interact prompt */
 #prompt{position:fixed;z-index:6;left:50%;top:50%;transform:translate(-50%,-260px);pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:rgba(5,6,12,.72);border:1px solid rgba(255,211,110,.35);backdrop-filter:blur(10px);box-shadow:0 12px 40px -12px rgba(0,0,0,.8),0 0 24px -8px rgba(255,154,60,.4);font:700 14px Rajdhani;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
@@ -89,8 +93,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #src-ig h3{font-size:clamp(22px,2.4vw,30px);margin-bottom:8px}
 .ig-panel .ig-handle,#panel .ig-handle{font-size:clamp(18px,2vw,24px);color:#e8d8c4;margin:0 0 14px;text-transform:none!important;font-family:Inter,system-ui,sans-serif}
 #src-ig .ig-handle{font-size:17px;margin-top:12px}
-.ig-panel .blurb{color:#d8d0c6;max-width:32em}
+.ig-panel .blurb,#src-ig .ig-blurb{color:#d8d0c6;max-width:38em;font-size:16px;line-height:1.6;margin:0 0 18px}
+#src-ig .ig-blurb{font-size:15px;flex:0}
+.ig-does,#src-ig .ig-does{font:700 12px/1 Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#c4a27a;margin:4px 0 8px}
 .ig-note{color:#b9a894;font-size:14px;margin:-6px 0 18px}
+.titanic-panel .blurb{color:#d6d1c8;max-width:40em;margin:0 0 16px}
+.titanic-embed{margin:4px 0 18px;border-radius:12px;overflow:hidden;background:#11131a;box-shadow:0 0 0 1px var(--line)}
+.titanic-embed iframe{display:block;width:100%;height:min(70vh,720px);border:0;background:#0e1016}
+@media (max-width:900px){.titanic-embed iframe{height:min(62vh,560px)}.ig-panel .blurb,#src-ig .ig-blurb{font-size:15px}}
 #panel .art.ig-art{aspect-ratio:16/10}
 
 .obj{list-style:none;display:grid;gap:10px;margin:8px 0 26px}
@@ -221,7 +231,8 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
   #hud{top:54px;bottom:auto;padding:8px 16px 0}
   #hud .hints,#hud .bar>span:first-child{display:none}
   #hud .bar{justify-content:center;gap:10px}
-  #btnMute{width:30px;height:30px}
+  #btnMute{width:auto;height:30px;padding:0 8px 0 6px}
+  #btnMute .mute-lab{font-size:10px}
   #prompt,#prompt.on,#prompt.low,#prompt.low.on{top:96px!important;bottom:auto!important;left:50%!important;transform:translate(-50%,0)!important}
   #ammo{right:16px;bottom:calc(122px + env(safe-area-inset-bottom,0px))}
   #ammo b{font-size:28px}
@@ -238,6 +249,7 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
 </head>
 <body>
 <canvas id="game" aria-hidden="true"></canvas>
+<audio id="sfxSilent" src="assets/sfx-silence.wav" loop preload="auto" playsinline webkit-playsinline></audio>
 <div class="vig" aria-hidden="true"></div>
 
 <section id="title" aria-label="Title screen">
@@ -255,9 +267,10 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
   <span>© <span data-year></span> Jorge Arellano</span>
   <span id="hits">0/10 targets hit</span>
   <span class="hints" id="hints"><span><span class="k">Mouse</span>Aim</span><span><span class="k">Hold</span>ADS</span><span><span class="k">Release</span>Fire</span></span>
-  <button type="button" id="btnMute" aria-label="Mute sound" aria-pressed="false" title="Sound on">
+  <button type="button" id="btnMute" aria-label="Sound on" aria-pressed="false" title="Sound on">
     <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h3.2L12 19.2V4.8L7.2 9H4zm11.2 1.05a3.2 3.2 0 0 1 0 3.9l1.5 1.5a5.4 5.4 0 0 0 0-6.9l-1.5 1.5zM17.7 7.1a6.8 6.8 0 0 1 0 9.8l1.55 1.55a9 9 0 0 0 0-12.9L17.7 7.1z"/></svg>
     <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h3.2L12 19.2V4.8L7.2 9H4zm11.5-3.1 1.4 1.4L5.4 19.8l-1.4-1.4 11.5-12.5z"/></svg>
+    <span class="mute-lab" id="muteLab">Sound on</span>
   </button>
 </div></div>
 <div id="ammo" aria-hidden="true"><b id="magN">30</b><i id="resN">90</i></div>
@@ -304,7 +317,7 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
     <div class="ms">
       <article class="m" id="src-guide"><div class="art"><img src="assets/roof-guide.jpg" alt="Roof Guide 3D house with labeled roof parts"><span class="lv">Web app</span></div><div class="bd"><h3>Roof Guide</h3><p>Learn a roof in six short steps. An interactive 3D house. Tap a part to see what it is. Drag to turn, pinch to zoom.</p><a class="play" href="https://jorellano.github.io/roofing/" target="_blank" rel="noopener">Play</a></div></article>
       <article class="m" id="src-measure"><div class="art"><img src="assets/roof-measure-clean-m.jpg" alt="Roof Measure result: 663.0 squares" style="object-position:center 34%"><span class="lv">Web app</span></div><div class="bd"><h3>Roof Measure</h3><p>We are using magic and memes to find out how many squares you need.</p><a class="play" href="https://jorellano.github.io/roof-measure/" target="_blank" rel="noopener">Play</a></div></article>
-      <article class="m" id="src-titanic"><div class="art"><img src="assets/milky_way.gif" alt="Night sky over silhouetted hills" style="object-position:center"><span class="lv">Notebook · Python</span></div><div class="bd"><h3>The Titanic</h3><p>An intro to data science. A Titanic walkthrough for people from non-technical backgrounds.</p><a class="play" href="https://github.com/jorellano/jorellano.github.io/blob/master/Work_flow.ipynb" target="_blank" rel="noopener">Play</a></div></article>
+      <article class="m" id="src-titanic"><div class="art"><img src="assets/titanic-thumb.webp" alt="Charts of Titanic passenger survival rates"><span class="lv">Notebook · Python</span></div><div class="bd"><h3>The Titanic</h3><p>An intro to data science. A Titanic walkthrough for people from non-technical backgrounds. The rendered notebook is on this page.</p><a class="play" href="titanic/index.html" target="_blank" rel="noopener">Open walkthrough</a></div></article>
     </div>
   </div></section>
 
@@ -353,7 +366,7 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
       <article class="m"><div class="art"><img src="assets/yt-wyU9GTKSO0g.jpg" alt="Kaggle CareerCon 2019" style="object-position:center"><span class="lv">Panel · YouTube</span></div><div class="bd"><h3>Kaggle CareerCon 2019</h3><a class="play" href="https://www.youtube.com/watch?v=wyU9GTKSO0g" target="_blank" rel="noopener">Play</a></div></article>
     </div>
     <div class="ms" style="grid-template-columns:1fr;max-width:420px;margin-top:22px">
-      <article class="m" id="src-ig"><div class="art ig-art" aria-hidden="true"><div class="ig-soft"><span class="ig-ai">AI</span><div class="ig-handle">@powerhouse.ray</div></div></div><div class="bd"><h3>AI Instagram content</h3><p>Solar and energy-bill tips for Latino families in California.</p><a class="play" href="https://www.instagram.com/powerhouse.ray/" target="_blank" rel="noopener">View on Instagram</a></div></article>
+      <article class="m" id="src-ig"><div class="art ig-art" aria-hidden="true"><div class="ig-soft"><span class="ig-ai">AI</span><div class="ig-handle">@powerhouse.ray</div></div></div><div class="bd"><h3>AI Instagram content</h3><div class="ig-handle">@powerhouse.ray</div><h4 class="ig-does">What it does</h4><p class="ig-blurb">@powerhouse.ray is an AI-powered Instagram channel that helps Latino families in California understand their electric bills and see whether solar makes sense for them. It uses AI to create short, friendly videos and posts in plain language, covering topics like rising utility rates, how solar savings work, and simple tips to cut energy costs.</p><a class="play" href="https://www.instagram.com/powerhouse.ray/" target="_blank" rel="noopener">View on Instagram</a></div></article>
     </div>
   </div></section>
 
@@ -486,7 +499,11 @@ function goFromFrog(){
 if (frogPopEl && frogOpen){
   const go=document.getElementById('froggo');
   if (go){
-    go.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); goFromFrog(); });
+    let frogGo=false;
+    const onGo=ev=>{ ev.preventDefault(); ev.stopPropagation(); if(frogGo) return; frogGo=true; goFromFrog(); };
+    go.addEventListener('pointerdown', onGo);
+    go.addEventListener('touchend', onGo, {passive:false});
+    go.addEventListener('click', onGo);
     setTimeout(()=>{ try{ go.focus(); }catch(e){} }, 0);
   }
 }
@@ -554,6 +571,7 @@ function beginHoldAim(pointerId, from){
   if (mode!=='play' || panelOpen || frogOpen) return;
   if (holdAim) endHoldAim(holdAim.pointerId, false);
   holdAim = { pointerId, from, adsOn:false };
+  resumeAudioSync();
   if (btnF && from==='btn') btnF.classList.add('down');
   holdAim.timer = setTimeout(()=>{
     if (!holdAim || holdAim.pointerId!==pointerId) return;
@@ -570,9 +588,16 @@ function endHoldAim(pointerId, fire){
   if (btnF) btnF.classList.remove('down');
   toggleAds(false);
   if (fire && mode==='play' && !panelOpen && !frogOpen){
-    if (wasAds) shootQ='ads';
-    else if (from==='btn' || isTouchUI()) shootQ='assist';
-    else shootQ = locked ? 'center' : 'click';
+    inUserGesture++;
+    try{
+      resumeAudioSync();
+      let kind;
+      if (wasAds) kind='ads';
+      else if (from==='btn' || isTouchUI()) kind='assist';
+      else kind = locked ? 'center' : 'click';
+      if (kind==='click') tryShoot('click', clickX, clickY);
+      else tryShoot(kind);
+    } finally { inUserGesture--; }
   }
 }
 function cancelHoldAim(){
@@ -623,9 +648,15 @@ aimlock.addEventListener('pointercancel', e => {
 if (btnF){
   btnF.addEventListener('pointerdown', ev => {
     ev.preventDefault(); ev.stopPropagation();
+    resumeAudioSync();
     if (mode==='play'&&!panelOpen&&!frogOpen) beginHoldAim(ev.pointerId, 'btn');
   });
   btnF.addEventListener('pointerup', ev => { ev.preventDefault(); ev.stopPropagation(); endHoldAim(ev.pointerId, true); });
+  btnF.addEventListener('touchend', ev => {
+    ev.preventDefault(); ev.stopPropagation();
+    const id=holdAim?holdAim.pointerId:ev.pointerId;
+    endHoldAim(id, true);
+  }, {passive:false});
   btnF.addEventListener('pointercancel', ev => { endHoldAim(ev.pointerId, false); });
 }
 
@@ -680,17 +711,45 @@ function toggleAds(on){
   }
 }
 
-/* ---------------- audio (Web Audio API, no files) ---------------- */
+/* ---------------- audio (Web Audio + local sfx files) ---------------- */
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let actx=null, master=null, audioUnlocked=false;
-const MUTE_KEY='pov-sfx-muted';
+const MUTE_KEY='pov-sfx-muted-v4';
+const MUTE_KEY_OLD='pov-sfx-muted';
 let audioMuted=false;
-try{ audioMuted = localStorage.getItem(MUTE_KEY)==='1'; }catch(e){}
+try{
+  const v=localStorage.getItem(MUTE_KEY);
+  if (v==='1') audioMuted=true;
+  else audioMuted=false;
+  // Ignore a stale mute flag from the previous key so an old test can't silence this build.
+  try{ localStorage.removeItem(MUTE_KEY_OLD); }catch(e){}
+}catch(e){ audioMuted=false; }
 
+const SFX_URLS={ shot:'assets/sfx-shot.mp3', hit:'assets/sfx-hit.mp3', reload:'assets/sfx-reload.mp3' };
+const sfxRaw={}, sfxBufs={};
+const sfxLog=[];
+let silentEl=null;
+let inUserGesture=0;
+function noteSfx(kind, extra){
+  const rec={
+    kind, t:performance.now(), muted:!!audioMuted,
+    state:actx?actx.state:null, unlocked:!!audioUnlocked,
+    gesture:inUserGesture>0,
+    htmlPlaying:!!(silentEl && !silentEl.paused),
+    session:(navigator.audioSession && navigator.audioSession.type)||null
+  };
+  if (extra) Object.assign(rec, extra);
+  sfxLog.push(rec);
+  if (sfxLog.length>40) sfxLog.shift();
+  return rec;
+}
+function setPlaybackSession(){
+  try{ if (navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+}
 function ensureAudio(){
   if (!AudioCtx) return null;
   if (!actx){
-    actx=new AudioCtx();
+    try{ actx=new AudioCtx(); }catch(e){ return null; }
     master=actx.createGain();
     master.gain.value=audioMuted?0:1;
     const limiter=actx.createDynamicsCompressor();
@@ -704,17 +763,82 @@ function ensureAudio(){
     master.connect(limiter);
     limiter.connect(head);
     head.connect(actx.destination);
+    try{
+      actx.addEventListener('statechange', ()=>{
+        if (audioUnlocked && (actx.state==='suspended' || actx.state==='interrupted')){
+          try{ actx.resume(); }catch(e){}
+        }
+      });
+    }catch(e){}
+    decodePendingSfx();
   }
   return actx;
+}
+function prefetchSfx(){
+  Object.keys(SFX_URLS).forEach(k=>{
+    if (sfxRaw[k]) return;
+    fetch(SFX_URLS[k]).then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(ab=>{
+      sfxRaw[k]=ab; decodeSfx(k);
+    }).catch(()=>{});
+  });
+}
+function decodeSfx(k){
+  if (!actx || !sfxRaw[k] || sfxBufs[k]) return;
+  let copy;
+  try{ copy=sfxRaw[k].slice(0); }catch(e){ copy=sfxRaw[k]; }
+  const done=buf=>{ if(buf) sfxBufs[k]=buf; };
+  try{
+    const p=actx.decodeAudioData(copy, done, ()=>{});
+    if (p && p.then) p.then(done).catch(()=>{});
+  }catch(e){}
+}
+function decodePendingSfx(){ Object.keys(sfxRaw).forEach(decodeSfx); }
+prefetchSfx();
+
+function kickSilentBuffer(){
+  if (!actx) return;
+  try{
+    const n=Math.max(1, Math.floor((actx.sampleRate||44100)*0.05));
+    const b=actx.createBuffer(1,n,actx.sampleRate||44100);
+    const s=actx.createBufferSource();
+    s.buffer=b; s.connect(master||actx.destination); s.start(0);
+  }catch(e){}
+}
+function startSilentHtmlAudio(){
+  if (!silentEl) silentEl=document.getElementById('sfxSilent');
+  const el=silentEl;
+  if (!el) return;
+  try{
+    el.loop=true;
+    el.muted=false;
+    el.volume=1;
+    el.playsInline=true;
+    el.setAttribute('playsinline','');
+    el.setAttribute('webkit-playsinline','');
+    const p=el.play();
+    if (p && p.catch) p.catch(()=>{});
+  }catch(e){}
+}
+function resumeAudioSync(){
+  setPlaybackSession();
+  const ctx=ensureAudio();
+  if (ctx && (ctx.state==='suspended' || ctx.state==='interrupted')){
+    try{ ctx.resume(); }catch(e){}
+  }
+  kickSilentBuffer();
+  if (audioUnlocked) startSilentHtmlAudio();
+  return ctx;
 }
 function setMuted(on){
   audioMuted=!!on;
   try{ localStorage.setItem(MUTE_KEY, audioMuted?'1':'0'); }catch(e){}
   if (master && actx){
     const t=actx.currentTime;
-    master.gain.cancelScheduledValues(t);
-    master.gain.setValueAtTime(master.gain.value, t);
-    master.gain.linearRampToValueAtTime(audioMuted?0:1, t+0.05);
+    try{
+      master.gain.cancelScheduledValues(t);
+      master.gain.setValueAtTime(master.gain.value, t);
+      master.gain.linearRampToValueAtTime(audioMuted?0:1, t+0.05);
+    }catch(e){ master.gain.value=audioMuted?0:1; }
   }
   syncMuteBtn();
 }
@@ -723,23 +847,30 @@ function syncMuteBtn(){
   if (!b) return;
   b.classList.toggle('off', audioMuted);
   b.setAttribute('aria-pressed', audioMuted?'true':'false');
-  b.setAttribute('aria-label', audioMuted?'Unmute sound':'Mute sound');
-  b.title=audioMuted?'Sound off':'Sound on';
+  b.setAttribute('aria-label', audioMuted?'Sound off, tap to unmute':'Sound on');
+  b.title=audioMuted?'Muted — tap to unmute':'Sound on';
+  const lab=document.getElementById('muteLab');
+  if (lab) lab.textContent=audioMuted?'Muted':'Sound on';
 }
 function unlockAudio(){
-  const ctx=ensureAudio();
-  if (!ctx) return;
-  const tick=()=>{
-    try{
-      const b=ctx.createBuffer(1,1,ctx.sampleRate);
-      const s=ctx.createBufferSource();
-      s.buffer=b; s.connect(master); s.start(0);
-    }catch(e){}
-  };
-  if (ctx.state==='suspended') ctx.resume().then(tick).catch(()=>{});
-  else tick();
-  audioUnlocked=true;
+  inUserGesture++;
+  try{
+    setPlaybackSession();
+    const ctx=ensureAudio();
+    if (ctx){
+      // Resume and tick the silent buffer in this same turn — do not wait on the resume promise.
+      if (ctx.state==='suspended' || ctx.state==='interrupted'){
+        try{ ctx.resume(); }catch(e){}
+      }
+      kickSilentBuffer();
+    }
+    startSilentHtmlAudio();
+    decodePendingSfx();
+    audioUnlocked=true;
+    noteSfx('unlock', {htmlPlaying:!!(silentEl && !silentEl.paused)});
+  } finally { inUserGesture--; }
 }
+
 function noiseBuf(sec){
   const n=Math.max(1, Math.floor(actx.sampleRate*sec));
   const b=actx.createBuffer(1,n,actx.sampleRate);
@@ -760,11 +891,40 @@ function biquad(type, freq, q){
   if (q!=null) f.Q.value=q;
   return f;
 }
-function playShot(hit){
-  if (audioMuted || !ensureAudio() || actx.state==='suspended') return;
-  const t0=actx.currentTime+0.001;
-  const pitch=0.96+Math.random()*0.09;
+function playBuf(name, rate){
+  if (!actx || !sfxBufs[name] || !master) return false;
+  try{
+    const src=actx.createBufferSource();
+    src.buffer=sfxBufs[name];
+    src.playbackRate.value=rate||1;
+    src.connect(master);
+    src.start(0);
+    return true;
+  }catch(e){ return false; }
+}
+function playHtmlSfx(name, rate){
+  try{
+    const a=new Audio(SFX_URLS[name]);
+    a.playsInline=true;
+    a.setAttribute('playsinline','');
+    if (rate && rate!==1) a.playbackRate=rate;
+    const p=a.play();
+    if (p && p.catch) p.catch(()=>{});
+    return true;
+  }catch(e){ return false; }
+}
+function playSfx(name, rate, synth){
+  resumeAudioSync();
+  if (audioMuted) return 'muted';
+  if (actx && actx.state!=='suspended' && actx.state!=='interrupted' && playBuf(name, rate)) return 'webaudio-file';
+  if (actx && actx.state==='running' && synth){ synth(); return 'webaudio-synth'; }
+  if (SFX_URLS[name] && playHtmlSfx(name, rate)) return 'html-audio';
+  if (actx && synth){ synth(); return 'webaudio-synth-anyway'; }
+  return 'failed';
+}
 
+function playShotSynth(pitch){
+  const t0=actx.currentTime+0.001;
   const crack=actx.createBufferSource();
   crack.buffer=noiseBuf(0.12); crack.playbackRate.value=pitch;
   const hp=biquad('highpass', 1800*pitch, 0.7);
@@ -825,13 +985,9 @@ function playShot(hit){
     else g.connect(master);
     o.start(tinkT); o.stop(tinkT+0.14);
   });
-
-  if (hit) setTimeout(()=>playHit(pitch), 30);
 }
-function playHit(pitch){
-  if (audioMuted || !ensureAudio() || actx.state==='suspended') return;
+function playHitSynth(p){
   const t0=actx.currentTime+0.001;
-  const p=pitch||1;
   const o=actx.createOscillator(); o.type='sine';
   o.frequency.setValueAtTime(2100*p, t0);
   o.frequency.exponentialRampToValueAtTime(1400*p, t0+0.12);
@@ -845,10 +1001,8 @@ function playHit(pitch){
   t.connect(tg); tg.connect(master);
   t.start(t0); t.stop(t0+0.1);
 }
-function playReload(){
-  if (audioMuted || !ensureAudio() || actx.state==='suspended') return;
+function playReloadSynth(pitch){
   const t0=actx.currentTime+0.002;
-  const pitch=0.97+Math.random()*0.06;
   const c1=actx.createBufferSource(); c1.buffer=noiseBuf(0.06);
   const f1=biquad('highpass', 1800);
   const g1=envGain(t0, 0.001, 0.04, 0.11);
@@ -883,6 +1037,28 @@ function playReload(){
   const og3=envGain(t3+0.07, 0.001, 0.04, 0.075);
   o3.connect(og3); og3.connect(master);
   o3.start(t3+0.07); o3.stop(t3+0.12);
+}
+function playShot(hit){
+  resumeAudioSync();
+  if (audioMuted){ noteSfx('shot', {hit:!!hit, via:'muted'}); return; }
+  const pitch=0.96+Math.random()*0.09;
+  const via=playSfx('shot', pitch, ()=>playShotSynth(pitch));
+  noteSfx('shot', {hit:!!hit, via, pitch});
+  if (hit) setTimeout(()=>playHit(pitch), 30);
+}
+function playHit(pitch){
+  resumeAudioSync();
+  if (audioMuted) return;
+  const p=pitch||1;
+  const via=playSfx('hit', p, ()=>playHitSynth(p));
+  noteSfx('hit', {via});
+}
+function playReload(){
+  resumeAudioSync();
+  if (audioMuted) return;
+  const pitch=0.97+Math.random()*0.06;
+  const via=playSfx('reload', 1, ()=>playReloadSynth(pitch));
+  noteSfx('reload', {via});
 }
 
 function startReload(){
@@ -1077,7 +1253,23 @@ function openPanel(st){
     const g=document.createElement('div');
     g.innerHTML='<p class="blurb">Code, notebooks and the rest of my work live here — including Roof Guide, Roof Measure and the Titanic walkthrough.</p><div class="links"><a class="play" href="https://github.com/jorellano" target="_blank" rel="noopener">Open GitHub</a></div>';
     pbody.append(g);
-  } else if (st.id==='guide'||st.id==='measure'||st.id==='titanic'){
+  } else if (st.id==='titanic'){
+    const wrap=document.createElement('div'); wrap.className='titanic-panel';
+    const bl=document.createElement('p'); bl.className='blurb';
+    bl.textContent='An intro to data science — a Titanic walkthrough for people from non-technical backgrounds. The rendered notebook is below.';
+    const embed=document.createElement('div'); embed.className='titanic-embed';
+    const fr=document.createElement('iframe');
+    fr.src='titanic/index.html';
+    fr.title='The Titanic walkthrough';
+    fr.loading='eager';
+    fr.setAttribute('allowfullscreen','');
+    embed.append(fr);
+    const links=document.createElement('div'); links.className='links';
+    const a=document.createElement('a'); a.className='play'; a.href='titanic/index.html'; a.target='_blank'; a.rel='noopener'; a.textContent='Open full walkthrough';
+    links.append(a);
+    wrap.append(bl, embed, links);
+    pbody.append(wrap);
+  } else if (st.id==='guide'||st.id==='measure'){
     const src=document.getElementById(st.src);
     const grid=document.createElement('div'); grid.className='grid';
     const art=document.createElement('div'); art.className='art';
@@ -1104,7 +1296,7 @@ function openPanel(st){
   } else if (st.id==='ig'){
     pbody.replaceChildren();
     const wrap=document.createElement('div'); wrap.className='ig-panel';
-    wrap.innerHTML='<span class="ig-ai">AI</span><h2 class="A" id="ph">AI Instagram content</h2><div class="ig-handle">@powerhouse.ray</div><p class="blurb">Solar and energy-bill tips for Latino families in California.</p><p class="ig-note">A friendly AI channel on Instagram.</p>';
+    wrap.innerHTML='<span class="ig-ai">AI</span><h2 class="A" id="ph">AI Instagram content</h2><div class="ig-handle">@powerhouse.ray</div><h3 class="ig-does">What it does</h3><p class="blurb">@powerhouse.ray is an AI-powered Instagram channel that helps Latino families in California understand their electric bills and see whether solar makes sense for them. It uses AI to create short, friendly videos and posts in plain language, covering topics like rising utility rates, how solar savings work, and simple tips to cut energy costs.</p>';
     wrap.append(document.getElementById('src-ig').querySelector('a.play').cloneNode(true));
     pbody.append(wrap);
   } else if (st.id==='house'){
@@ -1968,7 +2160,10 @@ function loop(now){
 }
 function onVis(){
   if (document.hidden){ if(raf) cancelAnimationFrame(raf); raf=0; }
-  else { last=performance.now(); if(!raf) raf=requestAnimationFrame(loop); }
+  else {
+    last=performance.now(); if(!raf) raf=requestAnimationFrame(loop);
+    if (audioUnlocked) resumeAudioSync();
+  }
 }
 document.addEventListener('visibilitychange', onVis);
 
@@ -1982,21 +2177,25 @@ if (qs.has('play')) startPlay();
 const btnMute=document.getElementById('btnMute');
 if (btnMute){
   syncMuteBtn();
-  btnMute.addEventListener('click', ev => {
+  const onMute=ev=>{
     ev.preventDefault(); ev.stopPropagation();
     unlockAudio();
     setMuted(!audioMuted);
-  });
+  };
+  btnMute.addEventListener('pointerdown', ev => { ev.stopPropagation(); unlockAudio(); });
+  btnMute.addEventListener('click', onMute);
 }
 
 window.__pov = {
-  get state(){ return { mode, yaw:cam.yaw, pitch:cam.pitch, panel:panelOpen, panelId: panelOpen?(pbody.querySelector('#ph')?.textContent||''):null, hits:hitCount, hitIds:TGT.filter(t=>t.hit).map(t=>t.id), discovered:[...discovered], pending:!!pendingOpen, tracers:tracers.length, bits:bits.length, started:mode==='play', ads, adsT, mag, frog:!!frogOpen, mascot:false, muted:!!audioMuted, audio: actx?actx.state:null, audioUnlocked:!!audioUnlocked, foc:FOC, baseFOC }; },
+  get state(){ return { mode, yaw:cam.yaw, pitch:cam.pitch, panel:panelOpen, panelId: panelOpen?(pbody.querySelector('#ph')?.textContent||''):null, hits:hitCount, hitIds:TGT.filter(t=>t.hit).map(t=>t.id), discovered:[...discovered], pending:!!pendingOpen, tracers:tracers.length, bits:bits.length, started:mode==='play', ads, adsT, mag, frog:!!frogOpen, mascot:false, muted:!!audioMuted, audio: actx?actx.state:null, audioUnlocked:!!audioUnlocked, foc:FOC, baseFOC, silent:!!(silentEl&&!silentEl.paused), session:(navigator.audioSession&&navigator.audioSession.type)||null, sfxFiles:{shot:!!sfxBufs.shot,hit:!!sfxBufs.hit,reload:!!sfxBufs.reload}, lastSfx:sfxLog.length?sfxLog[sfxLog.length-1]:null }; },
   start: startPlay,
   unlockAudio,
+  resumeAudio: resumeAudioSync,
   setMuted,
   playShot,
   playHit,
   playReload,
+  get sfxLog(){ return sfxLog.slice(); },
   hideMascot(){ setMascot('off'); mascotTime=0; },
   showMascot(which){ setMascot(which|| (mode==='play'?'ingame':'title')); mascotTime=0; },
   setAds(on){ toggleAds(!!on); ads=adsT; },
