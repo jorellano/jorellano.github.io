@@ -725,6 +725,11 @@ try{
   try{ localStorage.removeItem(MUTE_KEY_OLD); }catch(e){}
 }catch(e){ audioMuted=false; }
 
+/* Shot: "Colt M4A1 SOCOM" by areniporgen (Freesound 737569).
+   https://freesound.org/people/areniporgen/sounds/737569/
+   License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+   Real outdoor close recording of a Colt M4A1 SOCOM, 5.56×45mm NATO.
+   Trimmed, faded, and normalized from the official HQ preview. */
 const SFX_URLS={ shot:'assets/sfx-shot.mp3', hit:'assets/sfx-hit.mp3', reload:'assets/sfx-reload.mp3' };
 const sfxRaw={}, sfxBufs={};
 const sfxLog=[];
@@ -1407,6 +1412,46 @@ function mulberry(seed){ let s=seed|0; return ()=>{ s=s+0x6D2B79F5|0; let t=Math
 const rng=mulberry(619);
 const stars=Array.from({length:46},()=>({x:rng(), y:rng()*0.42, r:0.5+rng()*1.1, a:0.22+rng()*0.45, tw:rng()*TAU, sp:0.5+rng()*1.2}));
 const bgFar=new Image(); bgFar.src='assets/mtn-sky.webp';
+/* Distant mountains are a far world-space billboard at z=BG_Z, drawn with
+   the same project()/FOC as the targets and the ground horizon. An earlier
+   version slid the photo by cam.yaw*220px (and the stars by cam.yaw*90px),
+   a pixel rate independent of FOC, so the range drifted when looking around,
+   swam under ADS zoom, and slipped during recoil. There is no gyro path;
+   mouse, keys, touch-drag, and recoil all write cam.yaw/pitch, which this
+   now shares with the rest of the world. No separate backdrop easing. */
+const BG_Z=180;
+const BG_HALF_ANG=0.85;
+const BG_HORIZON_V=0.985;
+const BG_ANG_UP=0.83;
+const CAM_EYE=1.62;
+const BG_Y_HORIZON=0.20;
+const BG_PEAK={ u:0.1480, v:0.5801 }; // isolated left pyramid in mtn-sky.webp
+const BG_PEAK_C={ u:0.4777, v:0.5649 }; // tall central peak
+function bgYawFromU(u){ return (u-0.5)*2*BG_HALF_ANG; }
+function bgYFromV(v){
+  const horizElev=Math.atan((BG_Y_HORIZON-CAM_EYE)/BG_Z);
+  const yTop=CAM_EYE + BG_Z*Math.tan(horizElev + BG_ANG_UP);
+  return yTop + (v/BG_HORIZON_V)*(BG_Y_HORIZON-yTop);
+}
+function backdropWorld(u,v){
+  const yaw=bgYawFromU(u), y=bgYFromV(v);
+  return { x:BG_Z*Math.sin(yaw), y, z:BG_Z*Math.cos(yaw) };
+}
+function backdropScreen(u,v){
+  const w=backdropWorld(u,v);
+  return project(w.x, w.y, w.z);
+}
+function uFromWorldYaw(yaw){ return 0.5 + yaw/(2*BG_HALF_ANG); }
+function sameRayScreen(id){
+  // Backdrop point on the target's bearing and height — must share the same camera ray.
+  const t=TGT.find(x=>x.id===id); if(!t) return null;
+  const tp=tgtPos(t,lastT);
+  const yaw=Math.atan2(tp.x, tp.z);
+  const w={ x:BG_Z*Math.sin(yaw), y:tp.y, z:BG_Z*Math.cos(yaw) };
+  const bs=project(w.x,w.y,w.z), ts=project(tp.x,tp.y,tp.z);
+  if (!bs || !ts) return { yaw, target:!!ts, peak:!!bs };
+  return { u:uFromWorldYaw(yaw), dx:bs.sx-ts.sx, dy:bs.sy-ts.sy, peakX:bs.sx, peakY:bs.sy, tgtX:ts.sx, tgtY:ts.sy, camYaw:cam.yaw, pitch:cam.pitch, foc:FOC, ads };
+}
 const pines=[];
 { const r=mulberry(77);
   for (let i=0;i<16;i++){
@@ -1531,13 +1576,6 @@ function drawSky(t){
 
   const hy=horizonY();
   if (bgFar.complete && bgFar.naturalWidth){
-    // Bottom of the cropped backdrop is hazy foothills; sit it on the grass horizon.
-    const horizonFrac=0.985;
-    const aspect=bgFar.naturalWidth/bgFar.naturalHeight;
-    const destH=Math.max(hy/horizonFrac, (W*1.35)/aspect);
-    const destW=destH*aspect;
-    const destX=W/2 - destW/2 + cam.yaw*220;
-    const destY=hy - horizonFrac*destH;
     ctx.save();
     ctx.beginPath();
     const rim=(typeof meadowHorizonPts==='function')?meadowHorizonPts():[];
@@ -1552,10 +1590,44 @@ function drawSky(t){
     }
     ctx.closePath();
     ctx.clip();
-    ctx.drawImage(bgFar, destX, destY, destW, destH);
+    const nw=bgFar.naturalWidth, nh=bgFar.naturalHeight;
+    const strips=320;
+    // Project shared vertical edges once so adjacent strips abut exactly
+    // and the ridgeline stays a smooth curve (no stepped slabs).
+    const edge=[];
+    for (let i=0;i<=strips;i++){
+      const u=i/strips;
+      const top=backdropScreen(u, 0);
+      const hor=backdropScreen(u, BG_HORIZON_V);
+      edge.push((top && hor) ? {u, top, hor} : null);
+    }
+    let firstX=null, lastX=null, firstY=0, firstH=H, lastY=0, lastH=H;
+    for (let i=0;i<strips;i++){
+      const a=edge[i], b=edge[i+1];
+      if (!a || !b) continue;
+      const destX=a.hor.sx, destR=b.hor.sx, destW=destR-destX;
+      if (destW<0.25) continue;
+      const destY=(a.top.sy+b.top.sy)*0.5;
+      const destHy=(a.hor.sy+b.hor.sy)*0.5;
+      const destH=(destHy-destY)/BG_HORIZON_V;
+      if (destH<1) continue;
+      const sx=a.u*nw, sw=(b.u-a.u)*nw;
+      ctx.drawImage(bgFar, sx, 0, sw, nh, destX-0.4, destY, destW+0.8, destH);
+      if (firstX==null){ firstX=destX; firstY=destY; firstH=destH; }
+      lastX=destR; lastY=destY; lastH=destH;
+    }
+    // Clamp the photo's edge columns (same vertical scale) so a hard cut
+    // never shows when the camera pans past the image's angular width.
+    if (firstX!=null && firstX> -2){
+      ctx.drawImage(bgFar, 0, 0, 1, nh, -2, firstY, firstX+2, firstH);
+    }
+    if (lastX!=null && lastX<W+2){
+      ctx.drawImage(bgFar, nw-1, 0, 1, nh, lastX, lastY, W+2-lastX, lastH);
+    }
     ctx.restore();
   } else {
-    const hx=W*0.5+cam.yaw*40, hy2=hy;
+    const sun=project(0, 8, BG_Z);
+    const hx=sun?sun.sx:W*0.5, hy2=hy;
     const rg=ctx.createRadialGradient(hx,hy2,10,hx,hy2,H*0.55);
     rg.addColorStop(0,'rgba(255,180,110,.45)');
     rg.addColorStop(0.45,'rgba(240,140,130,.16)');
@@ -1563,15 +1635,16 @@ function drawSky(t){
     ctx.fillStyle=rg; ctx.fillRect(0,0,W,H);
   }
 
-  const off=cam.yaw*90;
   for (const s of stars){
-    const x=((s.x*W*1.4+off)%(W+40)+W+40)%(W+40)-20;
-    const y=s.y*(Math.max(80, hy*0.7));
-    if (y>hy-30) continue;
+    const yaw=(s.x-0.5)*1.8;
+    const elev=0.12+s.y*0.55;
+    const wr=260;
+    const pr=project(wr*Math.sin(yaw), CAM_EYE + wr*Math.tan(elev), wr*Math.cos(yaw));
+    if (!pr || pr.sy>hy-20) continue;
     const tw=0.55+0.45*Math.sin(t*s.sp+s.tw);
     ctx.globalAlpha=s.a*tw*0.8;
     ctx.fillStyle='#fff7e8';
-    ctx.beginPath(); ctx.arc(x,y,s.r,0,TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(pr.sx, pr.sy, s.r, 0, TAU); ctx.fill();
   }
   ctx.globalAlpha=1;
 }
@@ -2325,6 +2398,20 @@ window.__pov = {
     const t=TGT.find(x=>x.id===id); if(!t) return null;
     const p=tgtPos(t,lastT); const pr=project(p.x,p.y,p.z);
     return pr?{x:pr.sx,y:pr.sy,z:pr.z,r:t.r*pr.sc,name:t.name}:null;
+  },
+  backdropScreen,
+  backdropWorld,
+  uFromWorldYaw,
+  sameRayScreen,
+  peakUV: BG_PEAK,
+  alignProbe(id, u, v){
+    const t=TGT.find(x=>x.id===id); if(!t) return null;
+    const tp=tgtPos(t,lastT); const ts=project(tp.x,tp.y,tp.z);
+    const uu=(u==null)?uFromWorldYaw(Math.atan2(tp.x,tp.z)):u;
+    const vv=(v==null)?BG_PEAK_C.v:v;
+    const bs=backdropScreen(uu, vv);
+    if (!ts || !bs) return {u:uu,v:vv,target:!!ts,peak:!!bs,yaw:cam.yaw,pitch:cam.pitch,foc:FOC,ads};
+    return { u:uu, v:vv, dx:bs.sx-ts.sx, dy:bs.sy-ts.sy, peakX:bs.sx, peakY:bs.sy, tgtX:ts.sx, tgtY:ts.sy, yaw:cam.yaw, pitch:cam.pitch, foc:FOC, ads };
   },
   shoot(kind,x,y){ return tryShoot(kind||'center', x, y); },
   freezeFx(on){ fxHold=!!on; if (on) flash=Math.max(flash, 0.9); },
