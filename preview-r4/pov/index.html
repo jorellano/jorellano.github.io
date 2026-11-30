@@ -116,6 +116,50 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .titanic-panel .blurb{color:#d6d1c8;max-width:40em;margin:0 0 16px}
 .titanic-embed{margin:4px 0 18px;border-radius:12px;overflow:hidden;background:#11131a;box-shadow:0 0 0 1px var(--line)}
 .titanic-embed iframe{display:block;width:100%;height:min(70vh,720px);border:0;background:#0e1016}
+
+.spend-study{margin:0;max-width:100%;min-width:0}
+#work .spend-study{margin:28px 0 8px;padding:28px 26px;border-radius:16px;background:#0c0d16;box-shadow:0 0 0 1px var(--line)}
+.spend-study .yr{font:700 12px/1 Rajdhani,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#c4a27a;margin:0 0 8px}
+#panel .spend-study{margin:0;padding:0;background:transparent;box-shadow:none}
+#panel:has(.spend-study){padding:26px 32px 20px}
+#panel:has(.spend-study) h2{font-size:clamp(36px,5vw,56px);margin-bottom:10px}
+.spend-study>h3{font:400 28px Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;margin:0 0 10px}
+#panel .spend-study>h3{display:none}
+#panel .spend-study .yr{display:none}
+.spend-lead{color:#d6d1c8;font:16px/1.5 Inter,system-ui,sans-serif;margin:0 0 12px;max-width:36em}
+.spend-cols{display:grid;grid-template-columns:1fr;gap:18px;min-width:0}
+@media (min-width:800px){
+  .spend-cols,#panel .spend-cols{grid-template-columns:1.12fr .88fr;gap:22px;align-items:start}
+}
+.spend-hero{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin:0 0 14px}
+.spend-total{font:400 clamp(44px,7vw,72px)/.9 Anton,Impact,sans-serif;letter-spacing:.01em;color:var(--sun3)}
+.spend-split{font:700 13px/1.4 Rajdhani,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.spend-split b{color:#f4f1ea;font-weight:700}
+.spend-h{font:700 12px Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 8px}
+.spend-chart{margin:0;padding:14px 14px 10px;border-radius:12px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.spend-chart figcaption{font:700 12px Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 12px}
+.spend-chart ol{list-style:none;display:grid;gap:7px;margin:0;padding:0}
+.spend-chart li{display:grid;grid-template-columns:3.2em 1fr auto;gap:10px;align-items:center;min-width:0}
+.spend-chart .lab{font:700 12px Rajdhani,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);text-align:right}
+.spend-chart .track{display:block;height:9px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;min-width:0}
+.spend-chart .bar{display:block;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,var(--sun2),var(--sun3))}
+.spend-chart li.peak .bar{background:linear-gradient(90deg,var(--sun1),var(--sun2) 40%,var(--sun3))}
+.spend-chart .n{font:700 12px/1 Rajdhani,sans-serif;letter-spacing:.04em;color:#e8e4dc;min-width:4.8em;font-variant-numeric:tabular-nums}
+.spend-chart li.peak .n{color:var(--sun3)}
+.spend-tiers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 8px}
+.spend-tier{padding:10px 12px 8px;border-radius:10px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.spend-tier span{display:block;font:700 11px Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.spend-tier b{font:400 26px/1 Anton,Impact,sans-serif;color:var(--sun3);letter-spacing:.01em}
+.spend-models{font:500 13px/1.4 Inter,system-ui,sans-serif;color:var(--mut);margin:0 0 12px}
+.spend-lessons{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.spend-lessons li{padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line);color:#d6d1c8;font:14px/1.45 Inter,system-ui,sans-serif}
+.spend-lessons strong{color:#f4f1ea;font-weight:600}
+.spend-note{font:500 13px/1.45 Inter,system-ui,sans-serif;color:var(--mut);margin:0}
+@media (max-width:700px){
+  .spend-tiers,#panel .spend-tiers{grid-template-columns:1fr 1fr}
+  .spend-chart li{grid-template-columns:2.6em 1fr auto;gap:8px}
+  .spend-total{font-size:48px}
+}
 @media (max-width:900px){.titanic-embed iframe{height:min(62vh,560px)}.ig-panel .blurb,#src-ig .ig-blurb{font-size:15px}}
 #panel .art.ig-art{aspect-ratio:16/10}
 
@@ -364,7 +408,7 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
 
 <div id="hud" aria-hidden="true"><div class="bar">
   <span>© <span data-year></span> Jorge Arellano</span>
-  <span id="hits">0/17 targets hit</span>
+  <span id="hits">0/18 targets hit</span>
   <span class="hints" id="hints"><span><span class="k">Mouse</span>Aim</span><span><span class="k">Hold</span>ADS</span><span><span class="k">Release</span>Fire</span></span>
   <button type="button" id="btnTime" aria-pressed="false" aria-haspopup="dialog">Timeline</button>
   <button type="button" id="btnMute" aria-label="Sound on" aria-pressed="false" title="Sound on">
@@ -384,7 +428,7 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
   </div>
 </div>
 
-<div id="toast" role="status"><span id="tt">All projects discovered</span><small>All 17 targets hit</small></div>
+<div id="toast" role="status"><span id="tt">All projects discovered</span><small>All 18 targets hit</small></div>
 
 <div id="timeline-pop" role="dialog" aria-modal="true" aria-labelledby="tl-title" hidden>
   <div class="tl-sheet">
@@ -453,6 +497,7 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
             <li><a href="#src-matcher" data-target="matcher"><span class="tn">Sale–permit matcher</span><span class="tt">Python</span><span class="td">Jul 2026</span></a></li>
             <li><a href="#src-crm" data-target="crm"><span class="tn">Follow-up CRM</span><span class="tt">Python</span><span class="td">Jun–Sep 2026</span></a></li>
             <li><a href="#src-agents" data-target="agents"><span class="tn">Multi-agent lab</span><span class="tt">Python · Agents</span><span class="td">Apr–Sep 2026</span></a></li>
+            <li><a href="#src-spend" data-target="spend"><span class="tn">AI Spend Lab</span><span class="tt">Case study</span><span class="td">Apr–Nov 2026</span></a></li>
             <li><a href="#src-guide" data-target="guide"><span class="tn">Roof Guide</span><span class="tt">Web app</span></a></li>
             <li><a href="#src-measure" data-target="measure"><span class="tn">Roof Measure</span><span class="tt">Web app</span></a></li>
             <li><a href="#src-ig" data-target="ig"><span class="tn">AI Instagram content</span><span class="tt">Community</span></a></li>
@@ -510,6 +555,7 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
       <li><a href="#src-matcher"><span class="py">Jul 2026</span><span class="pn">Sale–permit matcher</span><span class="pt">Python</span></a></li>
       <li><a href="#src-crm"><span class="py">Jun–Sep 2026</span><span class="pn">Follow-up CRM</span><span class="pt">Python</span></a></li>
       <li><a href="#src-agents"><span class="py">Apr–Sep 2026</span><span class="pn">Multi-agent lab</span><span class="pt">Python · Agents</span></a></li>
+      <li><a href="#src-spend"><span class="py">Apr–Nov 2026</span><span class="pn">AI Spend Lab</span><span class="pt">Case study</span></a></li>
       <li><a href="#src-guide"><span class="py">2026</span><span class="pn">Roof Guide</span><span class="pt">Web app</span></a></li>
       <li><a href="#src-measure"><span class="py">2026</span><span class="pn">Roof Measure</span><span class="pt">Web app</span></a></li>
       <li><a href="#src-ig"><span class="py">2026</span><span class="pn">AI Instagram content</span><span class="pt">Community</span></a></li>
@@ -532,6 +578,49 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
       <article class="m" id="src-crm"><div class="art"><img src="assets/mock-crm.webp" alt="Sample Follow-up CRM with fake contacts such as Sample Customer and 555 numbers"><span class="lv">Python</span></div><div class="bd"><div class="yr">Jun–Sep 2026</div><h3>Follow-up CRM</h3><p>A local multi-user CRM with automatic 2-day follow-ups, contact logging, email and SMS templates, and CSV import and export. Built in Python.</p></div></article>
       <article class="m" id="src-agents"><div class="art"><img src="assets/mock-agents.webp" alt="Sample multi-agent command-center dashboard with architecture diagram and generic signal names"><span class="lv">Python · Agents</span></div><div class="bd"><div class="yr">Apr–Sep 2026</div><h3>Multi-agent lab</h3><p>A personal network of AI agents — research and signals, a paper-trading executor with risk rules, Telegram command-and-control, a research broadcaster, and an orchestrator — with a cyberpunk command-center dashboard and architecture diagrams. Built with Python, FastAPI, Flask, Telegram, and local models (Ollama).</p></div></article>
     </div>
+
+    <article class="spend-study" id="src-spend">
+      <div class="yr">Apr–Nov 2026</div>
+      <h3>AI Spend Lab</h3>
+      <p class="spend-lead">What I spent running agents and chat on the Claude API in 2026, and what I changed.</p>
+      <div class="spend-hero">
+        <div class="spend-total">~$3,418</div>
+        <div class="spend-split"><b>$3,289</b> API &nbsp;+&nbsp; <b>$129</b> chat subscriptions</div>
+      </div>
+      <div class="spend-cols">
+      <figure class="spend-chart">
+        <figcaption>Monthly API spend</figcaption>
+        <ol>
+          <li><span class="lab">Apr</span><span class="track"><span class="bar" style="--w:4.8%"></span></span><span class="n">$58</span></li>
+          <li><span class="lab">May</span><span class="track"><span class="bar" style="--w:55.7%"></span></span><span class="n">$678</span></li>
+          <li class="peak"><span class="lab">Jun</span><span class="track"><span class="bar" style="--w:100%"></span></span><span class="n">$1,218 peak</span></li>
+          <li><span class="lab">Jul</span><span class="track"><span class="bar" style="--w:51.6%"></span></span><span class="n">$628</span></li>
+          <li><span class="lab">Aug</span><span class="track"><span class="bar" style="--w:20.9%"></span></span><span class="n">$254</span></li>
+          <li><span class="lab">Sep</span><span class="track"><span class="bar" style="--w:32.0%"></span></span><span class="n">$390</span></li>
+          <li><span class="lab">Oct</span><span class="track"><span class="bar" style="--w:5.1%"></span></span><span class="n">$62</span></li>
+          <li><span class="lab">Nov</span><span class="track"><span class="bar" style="--w:0.8%"></span></span><span class="n">&lt;$1</span></li>
+        </ol>
+      </figure>
+      <div class="spend-side">
+      <div class="spend-h">By model tier, approx.</div>
+      <div class="spend-tiers">
+        <div class="spend-tier"><span>Fast</span><b>~$820</b></div>
+        <div class="spend-tier"><span>Mid</span><b>~$860</b></div>
+        <div class="spend-tier"><span>Frontier</span><b>~$1,080</b></div>
+        <div class="spend-tier"><span>Other</span><b>~$650</b></div>
+      </div>
+      <p class="spend-models">Haiku / Sonnet / Opus</p>
+      <div class="spend-h">What I learned</div>
+      <ul class="spend-lessons">
+        <li><strong>Always-on agents cost more than chat.</strong> The cheap fast model ran up the biggest bill because it never stopped.</li>
+        <li><strong>Re-loading big context on every spawned agent burns tokens.</strong> Caching hit 99%, but it still was not free.</li>
+        <li><strong>Route by task:</strong> frontier model only for planning, fast model for commands, local model for bulk.</li>
+        <li><strong>Monthly spend fell about 95% from the June peak</strong> after I killed orphan agents, capped auto-reload, and moved bulk work local.</li>
+      </ul>
+      <p class="spend-note">Numbers from my own billing dashboards, 2026.</p>
+      </div>
+      </div>
+    </article>
 
     <div class="ms">
       <article class="m" id="src-guide"><div class="art"><img src="assets/roof-guide.jpg" alt="Roof Guide 3D house with labeled roof parts"><span class="lv">Web app</span></div><div class="bd"><div class="yr">2026</div><h3>Roof Guide</h3><p>Learn a roof in six short steps. An interactive 3D house. Tap a part to see what it is. Drag to turn, pinch to zoom.</p><a class="play" href="https://jorellano.github.io/roofing/" target="_blank" rel="noopener">Play</a></div></article>
@@ -1075,6 +1164,7 @@ const TGT = [
   { id:'matcher', name:'Sale–permit matcher',     tag:'Python',           src:'src-matcher',year:'Jul 2026',     x: 5.15, z:13.8, stand:1.80, r:0.62, ph:2.5, amp:0.08, spd:0.65, lab:'R' },
   { id:'crm',     name:'Follow-up CRM',           tag:'Python',           src:'src-crm',    year:'Jun–Sep 2026', x:-2.00, z:16.2, stand:1.15, r:0.62, ph:1.9, amp:0.10, spd:0.6, lab:'dn' },
   { id:'agents',  name:'Multi-agent lab',         tag:'Python · Agents',  src:'src-agents', year:'Apr–Sep 2026', x: 2.35, z:17.6, stand:1.35, r:0.62, ph:0.9, amp:0.08, spd:0.7, lab:'R' },
+  { id:'spend',   name:'AI Spend Lab',            tag:'Case study',       src:'src-spend',  year:'Apr–Nov 2026', x:-3.15, z:19.0, stand:1.50, r:0.64, ph:1.3, amp:0.08, spd:0.66, lab:'L' },
   { id:'guide',   name:'Roof Guide',              tag:'Web app',          src:'src-guide',  year:'2026',         x:-5.50, z:20.4, stand:1.90, r:0.64, ph:0.2, amp:0.08, spd:0.7, lab:'L' },
   { id:'measure', name:'Roof Measure',            tag:'Web app',          src:'src-measure',year:'2026',         x: 5.35, z:21.6, stand:1.85, r:0.60, ph:1.1, amp:0.07, spd:0.85, lab:'R' },
   { id:'ig',      name:'Instagram',               tag:'Community',        src:'src-ig',     year:'2026',         x:-3.70, z:24.2, stand:1.65, r:0.62, ph:2.3, amp:0.10, spd:0.68, lab:'L' },
@@ -1839,6 +1929,10 @@ function openPanel(st){
     const holder=clone.querySelector('#form-slot')||clone;
     holder.appendChild(formEl);
     setTimeout(()=>formEl.querySelector('input')?.focus(), 200);
+  } else if (st.id==='spend'){
+    const src=document.getElementById('src-spend');
+    const clone=src.cloneNode(true); clone.id='';
+    pbody.append(clone);
   } else if (st.src && document.getElementById(st.src)){
     const src=document.getElementById(st.src);
     const wrap=document.createElement('div');
