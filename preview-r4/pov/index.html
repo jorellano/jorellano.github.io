@@ -426,6 +426,13 @@ body:has(#veil.on) .skip{visibility:hidden;pointer-events:none}
 #btns button:active,#btns button.down,#btnF.on{background:rgba(255,211,110,.42);border-color:rgba(255,211,110,.9);box-shadow:0 0 28px -6px rgba(255,211,110,.7)}
 #ammo{position:fixed;right:28px;bottom:calc(132px + env(safe-area-inset-bottom,0px));z-index:6;pointer-events:none;opacity:0;transition:opacity .4s;text-align:right;text-shadow:0 1px 10px rgba(0,0,0,.9);font-family:Rajdhani,sans-serif;line-height:1}
 #ammo.on{opacity:1}
+#autoScore{position:fixed;right:28px;bottom:calc(188px + env(safe-area-inset-bottom,0px));z-index:8;pointer-events:none;opacity:0;visibility:hidden;display:flex;gap:16px;text-align:right;text-shadow:0 2px 12px rgba(0,0,0,.95);font-family:Rajdhani,sans-serif}
+#autoScore.on{opacity:1;visibility:visible}
+#autoScore div{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+#autoScore b{font:700 28px/1 Rajdhani,sans-serif;letter-spacing:.04em;color:var(--sun3)}
+#autoScore .nice-n b{color:var(--tea)}
+#autoScore span{font:700 10px/1 Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+
 #ammo b{font:700 34px/1 Rajdhani,sans-serif;letter-spacing:.06em;color:#f4f1ea}
 #ammo i{font:600 15px/1 Rajdhani,sans-serif;font-style:normal;color:#9a98a6;margin-left:8px;letter-spacing:.14em}
 #frogpop{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top,0px)) 20px max(24px,env(safe-area-inset-bottom,0px));background:rgba(6,7,12,.74);backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15);opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}
@@ -444,7 +451,7 @@ html.play #aimlock.on{display:block}
 /* page mode */
 #page{display:none;position:relative;z-index:2}
 html.page{overflow-x:hidden}
-html.page #game,html.page .vig,html.page #title,html.page #hud,html.page #pads,html.page #prompt,html.page #veil,html.page #toast,html.page #ammo,html.page #frogpop,html.page #timeline-pop,html.page #btnTime{display:none!important}
+html.page #game,html.page .vig,html.page #title,html.page #hud,html.page #pads,html.page #prompt,html.page #veil,html.page #toast,html.page #ammo,html.page #autoScore,html.page #frogpop,html.page #timeline-pop,html.page #btnTime{display:none!important}
 html.page #page{display:block}
 html.page body{overflow:auto}
 html.play,html.play body{overflow:hidden;height:100%;touch-action:none}
@@ -586,6 +593,8 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
   .page-tl .tl-block{grid-template-columns:1fr;padding-left:20px}
   #prompt,#prompt.on,#prompt.low,#prompt.low.on{top:164px!important;bottom:auto!important;left:50%!important;transform:translate(-50%,0)!important}
   #ammo{right:16px;bottom:calc(122px + env(safe-area-inset-bottom,0px))}
+  #autoScore{right:16px;bottom:calc(176px + env(safe-area-inset-bottom,0px))}
+  #autoScore b{font-size:24px}
   #ammo b{font-size:28px}
   #frogpop{padding:max(16px,env(safe-area-inset-top,0px)) 14px max(18px,env(safe-area-inset-bottom,0px))}
   #frogpop .card{padding:20px 16px 18px;border-radius:20px;width:min(420px,94vw)}
@@ -631,6 +640,10 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
   </button>
 </div></div>
 <div id="ammo" aria-hidden="true"><b id="magN">30</b><i id="resN">90</i></div>
+<div id="autoScore" aria-live="polite" hidden>
+  <div><b id="autoHitsN">0</b><span>Hits</span></div>
+  <div class="nice-n"><b id="autoNiceN">0</b><span>Nice</span></div>
+</div>
 
 <div id="prompt" role="status"><span class="kk" id="pk">◎</span><span id="pt">Roof Guide</span></div>
 
@@ -1397,7 +1410,8 @@ function isTouchUI(){
 const cam = { yaw:0, pitch:-0.05, tyaw:0, tpitch:-0.05 };
 const MAX_YAW = 0.62, MAX_PITCH = 0.38, SENS = 0.0022;
 let mode = 'title', unlocked=false, panelOpen=false, worldA=0;
-let autoMode=false, autoIdx=0, autoPhase='aim', autoT=0, autoCycles=0, autoShots=0, autoPanelBlocked=0, autoWantBull=false;
+let autoMode=false, autoHold=false, autoShots=0, autoHits=0, autoNice=0, autoPanelBlocked=0, lastNiceAt=0;
+const autoHoldSrc=new Set();
 const btnF = document.getElementById('btnF');
 let frogOpen = !!(frogPopEl && !frogPopEl.classList.contains('off'));
 function dismissFrog(){
@@ -1447,7 +1461,6 @@ const mouse = { x:W/2, y:H/2, down:false };
 let locked=false, shootQ=false, clickX=null, clickY=null, dragging=false, dragId=null, lastPX=0, lastPY=0;
 let lastShot=null;
 function applyLookDelta(dyaw, dpitch){
-  if (autoMode) return;
   // Move the look target and the live camera by the same delta so aim has
   // no eased lag. Leftover recoil offset on cam.yaw/pitch is preserved.
   const ny=clamp(cam.tyaw+dyaw, -MAX_YAW, MAX_YAW);
@@ -1471,8 +1484,9 @@ addEventListener('keydown', e => {
   }
   if (e.key==='Escape' && panelOpen){ closePanel(); e.preventDefault(); }
   if (mode!=='play' || panelOpen || frogOpen) return;
-  if (autoMode){
-    if (e.key===' '||e.key==='f'||e.key==='F'||e.key==='j'||e.key==='J'||e.key==='r'||e.key==='R') e.preventDefault();
+  if (autoMode && (e.key===' '||e.key==='f'||e.key==='F'||e.key==='j'||e.key==='J')){
+    e.preventDefault();
+    if (!e.repeat) armAutoFire('key', true);
     return;
   }
   if (e.key===' '||e.key==='f'||e.key==='F'||e.key==='j'||e.key==='J'){ e.preventDefault(); tryShoot((ads>=0.7||adsT>0.5)?'ads':'center'); }
@@ -1482,6 +1496,11 @@ addEventListener('keydown', e => {
   if (e.key==='ArrowRight'||e.key==='d'||e.key==='D') applyLookDelta(step,0);
   if (e.key==='ArrowUp'||e.key==='w'||e.key==='W') applyLookDelta(0,step);
   if (e.key==='ArrowDown'||e.key==='s'||e.key==='S') applyLookDelta(0,-step);
+});
+
+addEventListener('keyup', e => {
+  if (isTyping(e.target)) return;
+  if (e.key===' '||e.key==='f'||e.key==='F'||e.key==='j'||e.key==='J') armAutoFire('key', false);
 });
 
 addEventListener('mousemove', e => {
@@ -1502,11 +1521,15 @@ addEventListener('contextmenu', e => { if (mode==='play' || mode==='title' || fr
 const ADS_HOLD_MS = 140;
 let holdAim=null;
 function beginHoldAim(pointerId, from){
-  if (mode!=='play' || panelOpen || frogOpen || autoMode) return;
+  if (mode!=='play' || panelOpen || frogOpen) return;
   if (holdAim) endHoldAim(holdAim.pointerId, false);
   holdAim = { pointerId, from, adsOn:false };
   resumeAudioSync();
   if (btnF && from==='btn') btnF.classList.add('down');
+  if (autoMode){
+    armAutoFire(from||'hold', true);
+    return;
+  }
   holdAim.timer = setTimeout(()=>{
     if (!holdAim || holdAim.pointerId!==pointerId) return;
     holdAim.adsOn=true;
@@ -1520,8 +1543,13 @@ function endHoldAim(pointerId, fire){
   clearTimeout(holdAim.timer);
   holdAim=null;
   if (btnF) btnF.classList.remove('down');
+  if (autoMode){
+    armAutoFire(from||'hold', false);
+    toggleAds(false);
+    return;
+  }
   toggleAds(false);
-  if (fire && mode==='play' && !panelOpen && !frogOpen && !autoMode){
+  if (fire && mode==='play' && !panelOpen && !frogOpen){
     inUserGesture++;
     try{
       resumeAudioSync();
@@ -1580,6 +1608,7 @@ if (btnF){
   btnF.addEventListener('pointerdown', ev => {
     ev.preventDefault(); ev.stopPropagation();
     resumeAudioSync();
+    try { ev.currentTarget.setPointerCapture && ev.currentTarget.setPointerCapture(ev.pointerId); } catch(err){}
     if (mode==='play'&&!panelOpen&&!frogOpen) beginHoldAim(ev.pointerId, 'btn');
   });
   btnF.addEventListener('pointerup', ev => { ev.preventDefault(); ev.stopPropagation(); endHoldAim(ev.pointerId, true); });
@@ -2049,6 +2078,9 @@ function playNiceSynth(when){
 }
 function playNice(dist){
   resumeAudioSync();
+  const now=performance.now();
+  if (now-lastNiceAt<1350){ noteSfx('nice', {via:'rate-limited', dist:dist||null}); return; }
+  lastNiceAt=now;
   const delay=0.07+(hitDelaySec(dist)||0)*0.2;
   if (audioMuted){ noteSfx('nice', {via:'muted', delay, dist:dist||null}); return; }
   const when=(actx?actx.currentTime:0)+delay;
@@ -2200,10 +2232,9 @@ function boardHitAt(u,v){
 
 function tryShoot(kind, sx, sy, src){
   if (mode!=='play' || panelOpen || fireCD>0 || poseLock || reloading>0) return false;
-  if (autoMode && src!=='auto') return false;
   if (mag<=0){ startReload(); return false; }
   mag--; syncAmmo();
-  fireCD=0.2; recoil=1; flash=1;
+  fireCD=autoMode?(reduce?0.14:0.09):0.2; recoil=1; flash=1;
   setMascot('off'); mascotTime=0;
   ejectBrass();
   if (mag<=0) startReload();
@@ -2220,7 +2251,7 @@ function tryShoot(kind, sx, sy, src){
     hit.t.hit=true;
     spawnTargetImpact(hit.t, hit.p, hit.pr, aimX, aimY);
     if (!autoMode) pendingOpen={ t:hit.t, wait:0.52 };
-    else { pendingOpen=null; autoShots++; }
+    else { pendingOpen=null; autoHits++; syncAutoScore(); }
     hitMark=1;
   } else {
     const d=lookDir();
@@ -2250,8 +2281,12 @@ function tryShoot(kind, sx, sy, src){
   };
   playShot(!!hit, range);
   const bullseye=!!(hit && hit.d<=hit.t.r*hit.pr.sc*0.24);
-  if (bullseye) playNice(range);
+  if (bullseye){
+    if (autoMode){ autoNice++; syncAutoScore(); }
+    playNice(range);
+  }
   if (lastShot) lastShot.bullseye=bullseye;
+  if (autoMode){ autoShots++; }
 
   // Subtle camera kick after the ray is resolved, skipped when a test holds FX
   // so the hole stays under the reticle. Viewmodel recoil still applies.
@@ -2273,18 +2308,47 @@ const pads=document.getElementById('pads');
 const promptEl=document.getElementById('prompt');
 const ptEl=document.getElementById('pt');
 
-function syncPads(){ pads.classList.toggle('on', mode==='play' && isTouchUI() && !autoMode); aimlock.classList.toggle('on', mode==='play' || mode==='title'); }
+function syncPads(){ pads.classList.toggle('on', mode==='play' && isTouchUI()); aimlock.classList.toggle('on', mode==='play' || mode==='title'); }
 
 
+function syncAutoScore(){
+  const hitsEl=document.getElementById('autoHitsN');
+  const niceEl=document.getElementById('autoNiceN');
+  if (hitsEl) hitsEl.textContent=String(autoHits);
+  if (niceEl) niceEl.textContent=String(autoNice);
+}
 function syncAutoUI(){
   const btn=document.getElementById('btnAuto');
   if (btn){
     btn.setAttribute('aria-pressed', autoMode?'true':'false');
     btn.setAttribute('aria-label', autoMode
-      ? 'Auto mode on. Projects will not open. Press A for manual.'
+      ? 'Auto mode on. Hold to fire. Hits will not open projects. Press A for manual.'
       : 'Manual mode. Shoot to open projects. Press A for auto.');
   }
+  const score=document.getElementById('autoScore');
+  if (score){
+    score.hidden=!autoMode;
+    score.classList.toggle('on', !!autoMode && mode==='play');
+  }
+  if (btnF){
+    btnF.textContent=autoMode?'Fire':'Aim';
+    btnF.setAttribute('aria-label', autoMode?'Hold to fire':'Hold to aim, release to fire');
+  }
   syncPads();
+  syncAutoScore();
+}
+function armAutoFire(src, on){
+  if (on) autoHoldSrc.add(src); else autoHoldSrc.delete(src);
+  const next=autoHoldSrc.size>0;
+  if (next && !autoHold && autoMode && mode==='play' && !panelOpen && !frogOpen){
+    autoHold=true;
+    if (reloading<=0 && fireCD<=0){
+      if (mag<=0){ if (reserve<=0) reserve=90; startReload(); }
+      else tryShoot((ads>=0.7)?'ads':'center');
+    }
+  } else {
+    autoHold=next && autoMode;
+  }
 }
 function setAutoMode(on){
   on=!!on;
@@ -2292,8 +2356,10 @@ function setAutoMode(on){
   if (autoMode===on){ syncAutoUI(); return autoMode; }
   autoMode=on;
   pendingOpen=null;
+  autoHold=false; autoHoldSrc.clear();
+  cancelHoldAim();
   if (!autoMode){
-    // Attract-mode hits should not lock the range when returning to shoot-to-open.
+    // Auto-mode holes stay; hit locks clear so Manual can shoot-to-open again.
     TGT.forEach(t=>{ t.hit=false; });
     hitCount=0;
     if (hitsHud) hitsHud.textContent='0/'+TGT.length+' targets hit';
@@ -2301,62 +2367,24 @@ function setAutoMode(on){
   if (autoMode){
     closePanel(true);
     closeTimeline();
-    cancelHoldAim();
     poseLock=false;
-    autoIdx=0; autoPhase='aim'; autoT=0; autoPanelBlocked=0;
+    autoShots=0; autoHits=0; autoNice=0; autoPanelBlocked=0;
     if (reserve<=0 && mag<=0) reserve=90;
+    syncAutoScore();
   }
   syncAutoUI();
   return autoMode;
 }
-function autoSnapAim(tg){
-  if (!tg) return;
-  // First shot and every third after that go at the center ring so Auto demos "nice".
-  autoWantBull=(autoShots%3===0);
-  let ou=0, ov=0;
-  if (!autoWantBull){
-    const ang=rand(0,TAU), rad=tg.r*(0.36+rand(0,0.38));
-    ou=Math.cos(ang)*rad; ov=Math.sin(ang)*rad;
-  }
-  for (let i=0;i<5;i++){
-    const p=tgtPos(tg,lastT); const pr=project(p.x,p.y,p.z); if(!pr) return;
-    const ax=pr.sx+ou*pr.sc, ay=pr.sy-ov*pr.sc;
-    cam.tyaw=cam.yaw=clamp(cam.yaw+(ax-W/2)/FOC, -MAX_YAW, MAX_YAW);
-    cam.tpitch=cam.pitch=clamp(cam.pitch-(ay-H/2)/FOC, -MAX_PITCH, MAX_PITCH);
-  }
-}
-function stepAuto(dt){
-  if (!autoMode || mode!=='play' || frogOpen) return;
-  if (panelOpen) closePanel(true);
+function stepAutoFire(){
+  if (!autoMode || !autoHold || mode!=='play' || frogOpen || panelOpen || poseLock) return;
   pendingOpen=null;
-  const n=TGT.length; if (!n) return;
-  if (autoIdx>=n) autoIdx=0;
-  const tg=TGT[autoIdx];
-  autoT+=dt;
-  if (autoPhase==='aim'){
-    const err=Math.hypot(cam.yaw-cam.tyaw, cam.pitch-cam.tpitch);
-    if ((err<0.016 && autoT>0.12) || autoT>(reduce?2.4:1.25)){
-      autoPhase='fire'; autoT=0;
-    }
+  if (reloading>0 || fireCD>0) return;
+  if (mag<=0){
+    if (reserve<=0) reserve=90;
+    startReload();
+    return;
   }
-  if (autoPhase==='fire'){
-    if (reloading>0 || fireCD>0) return;
-    if (mag<=0){
-      if (reserve<=0) reserve=90;
-      startReload();
-      return;
-    }
-    autoSnapAim(tg);
-    tryShoot((ads>=0.7)?'ads':'center', undefined, undefined, 'auto');
-    autoPhase='wait'; autoT=0;
-  }
-  if (autoPhase==='wait'){
-    if (autoT>(reduce?0.55:0.22)){
-      autoIdx=(autoIdx+1)%n;
-      if (autoIdx===0) autoCycles++;
-      autoPhase='aim'; autoT=0;
-    }
-  }
+  tryShoot((ads>=0.7)?'ads':'center');
 }
 
 function startPlay(){
@@ -2636,17 +2664,7 @@ function update(dt, t){
     const kind=shootQ; shootQ=false;
     if (!autoMode) tryShoot(kind==='click'?'center':kind);
   }
-  if (autoMode && mode==='play' && !frogOpen){
-    const at=TGT[autoIdx]||TGT[0];
-    if (at){
-      const p=tgtPos(at,t);
-      const dx=p.x, dy=p.y-1.62, dz=p.z;
-      cam.tyaw=clamp(Math.atan2(dx,dz),-MAX_YAW,MAX_YAW);
-      cam.tpitch=clamp(Math.atan2(dy,Math.hypot(dx,dz)),-MAX_PITCH,MAX_PITCH);
-    }
-  }
-  const aimEase=(autoMode && mode==='play')?(reduce?2.4:3.8):(reduce?14:8);
-  const k=1-Math.exp(-aimEase*dt);
+  const k=1-Math.exp(-(reduce?14:8)*dt);
   cam.yaw=lerp(cam.yaw, cam.tyaw, k);
   cam.pitch=lerp(cam.pitch, cam.tpitch, k);
 
@@ -2667,7 +2685,7 @@ function update(dt, t){
         mag+=take; reserve-=take; syncAmmo();
       }
     }
-    stepAuto(dt);
+    stepAutoFire();
     if (mascotTime>0){
       mascotTime-=dt;
       if (mascotTime<=0) setMascot('off');
@@ -2715,8 +2733,7 @@ function update(dt, t){
         if (d<rr && d<bd){ bd=d; best=tg; }
       }
     }
-    if (autoMode && TGT[autoIdx]){ best=TGT[autoIdx]; }
-    if (best){ ptEl.textContent=autoMode?('Auto · '+best.name):best.name; promptEl.classList.add('on');
+    if (best){ ptEl.textContent=best.name; promptEl.classList.add('on');
       promptEl.style.left='50%';
       if (isTouchUI()){ promptEl.style.top='164px'; promptEl.style.bottom='auto'; promptEl.classList.add('low'); }
       else { promptEl.style.top=(H*0.5-80)+'px'; promptEl.style.bottom='auto'; promptEl.classList.remove('low'); }
@@ -3652,10 +3669,11 @@ syncAutoUI();
 if (qs.has('auto')){ startPlay(); setAutoMode(true); }
 
 window.__pov = {
-  get state(){ return { mode, yaw:cam.yaw, pitch:cam.pitch, auto:!!autoMode, autoIdx, autoPhase, autoCycles, autoShots, autoPanelBlocked, autoWantBull:!!autoWantBull, panel:panelOpen, panelId: panelOpen?(pbody.querySelector('#ph')?.textContent||''):null, hits:hitCount, hitIds:TGT.filter(t=>t.hit).map(t=>t.id), discovered:[...discovered], pending:!!pendingOpen, tracers:tracers.length, bits:bits.length, started:mode==='play', ads, adsT, mag, frog:!!frogOpen, mascot:false, muted:!!audioMuted, audio: actx?actx.state:null, audioUnlocked:!!audioUnlocked, foc:FOC, baseFOC, silent:!!(silentEl&&!silentEl.paused), session:(navigator.audioSession&&navigator.audioSession.type)||null, sfxFiles:{shot:!!sfxBufs.shot,hit:!!sfxBufs.hit,reload:!!sfxBufs.reload,nice:!!sfxBufs.nice}, lastSfx:sfxLog.length?sfxLog[sfxLog.length-1]:null, lastShot, flash, recoil, fxHold:!!fxHold, holes:TGT.reduce((n,t)=>n+((t.holes&&t.holes.length)||0),0), debris:bits.length, W, H, dpr }; },
+  get state(){ return { mode, yaw:cam.yaw, pitch:cam.pitch, auto:!!autoMode, autoHold:!!autoHold, autoShots, autoHits, autoNice, autoPanelBlocked, panel:panelOpen, panelId: panelOpen?(pbody.querySelector('#ph')?.textContent||''):null, hits:hitCount, hitIds:TGT.filter(t=>t.hit).map(t=>t.id), discovered:[...discovered], pending:!!pendingOpen, tracers:tracers.length, bits:bits.length, started:mode==='play', ads, adsT, mag, frog:!!frogOpen, mascot:false, muted:!!audioMuted, audio: actx?actx.state:null, audioUnlocked:!!audioUnlocked, foc:FOC, baseFOC, silent:!!(silentEl&&!silentEl.paused), session:(navigator.audioSession&&navigator.audioSession.type)||null, sfxFiles:{shot:!!sfxBufs.shot,hit:!!sfxBufs.hit,reload:!!sfxBufs.reload,nice:!!sfxBufs.nice}, lastSfx:sfxLog.length?sfxLog[sfxLog.length-1]:null, lastShot, flash, recoil, fxHold:!!fxHold, holes:TGT.reduce((n,t)=>n+((t.holes&&t.holes.length)||0),0), debris:bits.length, W, H, dpr }; },
   start: startPlay,
   setAutoMode,
   toggleAuto(){ return setAutoMode(!autoMode); },
+  holdAuto(on){ if (on) armAutoFire('test', true); else { autoHoldSrc.clear(); autoHold=false; } return !!autoHold; },
   unlockAudio,
   resumeAudio: resumeAudioSync,
   setMuted,
@@ -3776,7 +3794,7 @@ window.__pov = {
   },
   unlockPose(){ poseLock=false; poseName=null; },
   close: closePanel,
-  reset(){ if (autoMode) setAutoMode(false); autoIdx=0; autoPhase='aim'; autoT=0; autoCycles=0; autoShots=0; autoPanelBlocked=0; TGT.forEach(t=>{ t.hit=false; t.found=false; t.shards=[]; t.holes=[]; t.jolt=0; }); bits.length=0; tracers.length=0; pendingOpen=null; hitCount=0; hitsHud.textContent='0/'+TGT.length+' targets hit'; discovered.clear(); allToast=false; poseLock=false; poseName=null; mag=30; reserve=90; reloading=0; ads=0; adsT=0; toggleAds(false); brass.length=0; hitMark=0; flash=0; recoil=0; fxHold=false; fireCD=0; lastShot=null; syncAmmo(); closePanel(true); }
+  reset(){ if (autoMode) setAutoMode(false); autoHold=false; autoHoldSrc.clear(); autoShots=0; autoHits=0; autoNice=0; autoPanelBlocked=0; lastNiceAt=0; TGT.forEach(t=>{ t.hit=false; t.found=false; t.shards=[]; t.holes=[]; t.jolt=0; }); bits.length=0; tracers.length=0; pendingOpen=null; hitCount=0; hitsHud.textContent='0/'+TGT.length+' targets hit'; discovered.clear(); allToast=false; poseLock=false; poseName=null; mag=30; reserve=90; reloading=0; ads=0; adsT=0; toggleAds(false); brass.length=0; hitMark=0; flash=0; recoil=0; fxHold=false; fireCD=0; lastShot=null; syncAmmo(); closePanel(true); }
 };
 })();
 </script>
