@@ -235,6 +235,77 @@ body:has(#veil.on) .skip{visibility:hidden;pointer-events:none}
   .stamp.like{opacity:1;transform:rotate(14deg)}
   .stamp.nope{opacity:0}
 }
+
+/* Blackout Monitor mock — stylized sample map + alert stack, no logos */
+.bo-lab{display:flex;flex-direction:column;gap:10px;width:100%;min-width:0}
+.bo-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bo-chip{display:flex;flex-direction:column;gap:2px;padding:6px 10px 5px;border-radius:10px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line);min-width:5.2em}
+.bo-chip b{font:400 20px/1 Anton,Impact,sans-serif;color:var(--sun3);letter-spacing:.01em}
+.bo-chip:not(:has(span)) b{font-size:16px;letter-spacing:.02em;line-height:1.1;padding:2px 0}
+.bo-chip span{font:700 9px/1.2 Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.bo-chip.on b{color:var(--sun1)}
+.bo-sample{align-self:center;font:700 9px/1 Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#1a120c;background:rgba(255,211,110,.85);padding:4px 8px;border-radius:4px}
+.bo-stage{display:grid;grid-template-columns:1fr 196px;gap:14px;align-items:start;min-width:0}
+.bo-map{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(90% 80% at 18% 45%,#151a32,#07080f 62%);box-shadow:inset 0 0 0 1px var(--line),0 16px 40px -24px rgba(0,0,0,.8);min-height:0}
+.bo-map svg{display:block;width:100%;height:auto;max-height:348px}
+.bo-map .water{fill:#07080f}
+.bo-map .land{fill:#20263c;stroke:rgba(255,211,110,.28);stroke-width:1.4}
+.bo-map .island{fill:#2a3150;stroke:rgba(255,211,110,.45);stroke-width:1.2}
+.bo-map .bay{fill:#0a0c16}
+.bo-map .hwy{fill:none;stroke:rgba(255,211,110,.38);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bo-map .hwy.sec{stroke:rgba(255,255,255,.08);stroke-width:1}
+.bo-map .out{stroke-width:1.6}
+.bo-map .out.active{fill:rgba(255,77,125,.38);stroke:#ff4d7d;filter:drop-shadow(0 0 7px rgba(255,77,125,.75));animation:boPulse 3.2s ease-in-out infinite}
+.bo-map .out.plan{fill:rgba(255,211,110,.16);stroke:var(--sun3);stroke-dasharray:5 4;filter:drop-shadow(0 0 6px rgba(255,211,110,.4))}
+.bo-map .lab{font:700 9px Rajdhani,sans-serif;letter-spacing:.08em;text-transform:uppercase;fill:#f0e6d6}
+.bo-map .lab.dim{fill:rgba(200,210,230,.35);letter-spacing:.16em}
+.bo-map .pin{font:700 8px Rajdhani,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.bo-legend{position:absolute;left:10px;bottom:10px;display:flex;gap:10px;padding:5px 8px;border-radius:8px;background:rgba(7,8,15,.72);box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:blur(8px)}
+.bo-legend i{display:inline-block;width:8px;height:8px;border-radius:99px;margin-right:5px;vertical-align:middle}
+.bo-legend .a{background:var(--sun1);box-shadow:0 0 8px var(--sun1)}
+.bo-legend .p{background:var(--sun3);box-shadow:0 0 8px rgba(255,211,110,.6)}
+.bo-legend span{font:700 9px/1 Rajdhani,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#d6d1c8}
+.bo-phone{width:196px;border-radius:28px;padding:10px 8px 11px;background:linear-gradient(165deg,#2c2e3a,#12131b 55%,#0c0d14);box-shadow:0 0 0 1px rgba(255,211,110,.2),0 22px 40px -18px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08);display:flex;flex-direction:column;min-width:0;justify-self:center;align-self:start}
+.bo-phone:before{content:"";display:block;width:52px;height:5px;margin:0 auto 8px;border-radius:99px;background:#07080c;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.bo-ph-top{display:flex;align-items:center;gap:8px;padding:2px 6px 10px}
+.bo-ph-ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(180deg,rgba(255,211,110,.2),rgba(255,211,110,.06));box-shadow:inset 0 0 0 1px rgba(255,211,110,.28);color:var(--sun3);flex:0 0 auto}
+.bo-ph-top b{display:block;font:700 11px/1.1 Rajdhani,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#f4f1ea}
+.bo-ph-top i{display:block;font:500 9px/1.2 Inter,system-ui,sans-serif;font-style:normal;color:var(--mut)}
+.bo-msgs{list-style:none;margin:0;padding:0 2px;display:grid;gap:6px}
+.bo-msgs li{padding:6px 8px 6px;border-radius:11px 11px 11px 4px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line);position:relative}
+.bo-msgs li.active{box-shadow:inset 3px 0 0 var(--sun1),inset 0 0 0 1px var(--line)}
+.bo-msgs li.plan{box-shadow:inset 3px 0 0 var(--sun3),inset 0 0 0 1px var(--line)}
+.bo-msgs em{float:right;font:700 8px/1 Rajdhani,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-style:normal;margin-top:1px}
+.bo-msgs strong{display:block;font:600 11px/1.25 Inter,system-ui,sans-serif;color:#f4f1ea;padding-right:2.2em}
+.bo-msgs span{display:block;font:12px/1.35 Inter,system-ui,sans-serif;color:#c9c5bd;margin-top:2px}
+.bo-msgs li.fresh{animation:boFresh 3.2s ease-in-out infinite}
+.bo-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.bo-step{padding:6px 6px 5px;border-radius:10px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line);text-align:center;position:relative}
+.bo-step:not(:last-child):after{content:"";position:absolute;right:-5px;top:50%;width:6px;height:6px;border-right:1.5px solid rgba(255,211,110,.55);border-top:1.5px solid rgba(255,211,110,.55);transform:translateY(-50%) rotate(45deg);pointer-events:none}
+.bo-step b{display:block;font:700 9px/1 Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sun3);margin-bottom:3px}
+.bo-step span{font:700 10px/1.2 Rajdhani,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#e8e4dc}
+@keyframes boPulse{0%,100%{opacity:1}50%{opacity:.62}}
+@keyframes boFresh{0%,100%{background:rgba(255,255,255,.04)}50%{background:rgba(255,211,110,.08)}}
+#work .blackout-art{background:radial-gradient(80% 90% at 50% 30%,rgba(255,77,125,.1),transparent 60%),#0b0c14;display:grid;place-items:center;overflow:hidden}
+#work .blackout-art .bo-lab{transform:scale(.7);transform-origin:center 40%;width:136%}
+#work .blackout-art .bo-flow{display:none}
+#panel .blackout-art{aspect-ratio:auto;overflow:visible;background:transparent;box-shadow:none;padding:0;min-height:0}
+#panel .blackout-grid{grid-template-columns:1fr;gap:14px}
+#panel:has(.blackout-art){padding:20px 26px 16px}
+#panel:has(.blackout-art) h2{font-size:clamp(30px,4.4vw,48px);margin-bottom:8px}
+@media (max-width:700px){
+  .bo-stage,#panel .bo-stage{grid-template-columns:1fr;gap:10px}
+  .bo-phone{width:min(230px,100%)}
+  .bo-map svg,#panel .bo-map svg{max-height:210px}
+  .bo-chip b{font-size:18px}
+  #panel:has(.blackout-art){padding:18px 16px 14px}
+  #panel:has(.blackout-art) h2{font-size:32px;margin-bottom:6px}
+  #panel .blackout-grid{gap:12px}
+  #panel .blackout-grid .blurb{margin-bottom:0;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bo-map .out.active,.bo-msgs li.fresh{animation:none!important}
+}
 @media (max-width:900px){.titanic-embed iframe{height:min(62vh,560px)}.ig-panel .blurb,#src-ig .ig-blurb{font-size:15px}}
 #panel .art.ig-art{aspect-ratio:16/10}
 
@@ -407,6 +478,22 @@ html.play #page{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect
 /* Timeline */
 #btnTime{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 10px;margin-left:4px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(8,9,16,.5);color:#ffe9c7;cursor:pointer;font:700 11px/1 Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;flex:0 0 auto}
 #btnTime:hover,#btnTime:focus-visible,#btnTime[aria-pressed="true"]{border-color:rgba(255,211,110,.6);box-shadow:0 0 16px -6px rgba(255,211,110,.7);background:rgba(24,18,10,.62)}
+#btnAuto{pointer-events:auto;display:inline-flex;align-items:stretch;position:relative;height:36px;min-width:164px;padding:3px;margin-left:6px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(8,9,16,.62);cursor:pointer;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#btnAuto .thumb{position:absolute;top:3px;bottom:3px;width:calc(50% - 3px);left:auto;right:3px;border-radius:999px;background:linear-gradient(180deg,#efe6d6,#c8b8a0 70%);box-shadow:0 4px 12px -6px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12);transition:left .28s cubic-bezier(.2,.8,.2,1),right .28s cubic-bezier(.2,.8,.2,1),background .28s,box-shadow .28s;pointer-events:none}
+#btnAuto[aria-pressed="true"]{border-color:rgba(45,226,200,.55);box-shadow:0 0 20px -8px rgba(45,226,200,.8),inset 0 0 0 1px rgba(45,226,200,.12);background:rgba(8,16,16,.72)}
+#btnAuto[aria-pressed="true"] .thumb{left:3px;right:auto;background:linear-gradient(180deg,#d8fff8,#2de2c8 62%,#17b8a4);box-shadow:0 6px 18px -6px rgba(45,226,200,.85),0 0 0 1px rgba(180,255,240,.35)}
+#btnAuto .seg{flex:1 1 50%;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;border-radius:999px;font:700 11px/1 Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9a98a6;position:relative;z-index:1;transition:color .2s}
+#btnAuto[aria-pressed="true"] .seg.auto{color:#08110f}
+#btnAuto:not([aria-pressed="true"]) .seg.man{color:#1a120c}
+#btnAuto .dot{width:6px;height:6px;border-radius:99px;background:currentColor;opacity:.35;box-shadow:none}
+#btnAuto[aria-pressed="true"] .dot{opacity:1;background:#08110f;box-shadow:0 0 8px rgba(8,17,15,.6);animation:autoDot 1.4s ease-in-out infinite}
+@keyframes autoDot{0%,100%{opacity:1}50%{opacity:.35}}
+#btnAuto:hover,#btnAuto:focus-visible{border-color:rgba(255,211,110,.6)}
+#btnAuto[aria-pressed="true"]:hover,#btnAuto[aria-pressed="true"]:focus-visible{border-color:rgba(45,226,200,.8)}
+@media (prefers-reduced-motion:reduce){
+  #btnAuto .thumb,#btnAuto .seg{transition:none!important}
+  #btnAuto .dot{animation:none!important}
+}
 #timeline-pop{position:fixed;inset:0;z-index:35;display:none;align-items:flex-end;justify-content:center;background:rgba(4,5,10,.45);backdrop-filter:blur(6px);padding:0;pointer-events:none}
 html.play:has(#timeline-pop.on) #pads,html.play:has(#timeline-pop.on) #ammo{opacity:0;visibility:hidden;pointer-events:none!important}
 #timeline-pop.on{display:flex;pointer-events:auto}
@@ -485,17 +572,19 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
   #panel{padding:28px 20px 24px}
   #hud{top:54px;bottom:auto;padding:8px 16px 0}
   #hud .hints,#hud .bar>span:first-child{display:none}
-  #hud .bar{justify-content:center;gap:10px}
+  #hud .bar{justify-content:center;gap:10px;flex-wrap:wrap}
   #btnMute{width:auto;height:30px;padding:0 8px 0 6px}
   #btnMute .mute-lab{font-size:10px}
   #btnTime{height:30px;padding:0 8px;font-size:10px}
+  #btnAuto{order:5;flex:1 1 100%;max-width:260px;height:44px;min-width:196px;margin:8px auto 0}
+  #btnAuto .seg{font-size:12px;letter-spacing:.14em;padding:0 14px}
   .eyebrow{letter-spacing:.12em;font-size:12px}
   .card .cls{letter-spacing:.1em;max-width:100%;box-sizing:border-box}
   .rv{grid-template-columns:1fr;gap:4px}
   .ry{padding-top:8px}
   .tl-sheet{max-height:min(68vh,580px);padding:16px 16px calc(14px + env(safe-area-inset-bottom,0px))}
   .page-tl .tl-block{grid-template-columns:1fr;padding-left:20px}
-  #prompt,#prompt.on,#prompt.low,#prompt.low.on{top:96px!important;bottom:auto!important;left:50%!important;transform:translate(-50%,0)!important}
+  #prompt,#prompt.on,#prompt.low,#prompt.low.on{top:164px!important;bottom:auto!important;left:50%!important;transform:translate(-50%,0)!important}
   #ammo{right:16px;bottom:calc(122px + env(safe-area-inset-bottom,0px))}
   #ammo b{font-size:28px}
   #frogpop{padding:max(16px,env(safe-area-inset-top,0px)) 14px max(18px,env(safe-area-inset-bottom,0px))}
@@ -528,7 +617,12 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
 <div id="hud" aria-hidden="true"><div class="bar">
   <span>© <span data-year></span> Jorge Arellano</span>
   <span id="hits">0/18 targets hit</span>
-  <span class="hints" id="hints"><span><span class="k">Mouse</span>Aim</span><span><span class="k">Hold</span>ADS</span><span><span class="k">Release</span>Fire</span></span>
+  <span class="hints" id="hints"><span><span class="k">Mouse</span>Aim</span><span><span class="k">Hold</span>ADS</span><span><span class="k">Release</span>Fire</span><span><span class="k">A</span>Auto / Manual</span></span>
+  <button type="button" id="btnAuto" aria-pressed="false" aria-label="Manual mode. Shoot to open projects. Press A for auto." title="Auto / Manual (A)">
+    <span class="thumb" aria-hidden="true"></span>
+    <span class="seg auto"><i class="dot" aria-hidden="true"></i>Auto</span>
+    <span class="seg man">Manual</span>
+  </button>
   <button type="button" id="btnTime" aria-pressed="false" aria-haspopup="dialog">Timeline</button>
   <button type="button" id="btnMute" aria-label="Sound on" aria-pressed="false" title="Sound on">
     <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h3.2L12 19.2V4.8L7.2 9H4zm11.2 1.05a3.2 3.2 0 0 1 0 3.9l1.5 1.5a5.4 5.4 0 0 0 0-6.9l-1.5 1.5zM17.7 7.1a6.8 6.8 0 0 1 0 9.8l1.55 1.55a9 9 0 0 0 0-12.9L17.7 7.1z"/></svg>
@@ -687,7 +781,85 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
 
 
     <div class="ms">
-      <article class="m" id="src-blackout"><div class="art"><img src="assets/mock-blackout.webp" alt="Sample Blackout Monitor dashboard with a generic outage map and fake addresses"><span class="lv">Python</span></div><div class="bd"><div class="yr">Oct 2026</div><h3>SDG&amp;E Blackout Monitor</h3><p>Scrapes SDG&amp;E active and planned outages, sends Telegram alerts when they change, and shows an interactive outage-area map. Built in Python.</p></div></article>
+      <article class="m" id="src-blackout">
+        <div class="art blackout-art" aria-hidden="true">
+          <div class="bo-lab">
+            <div class="bo-chips">
+              <div class="bo-chip on"><b>3</b><span>Active outages</span></div>
+              <div class="bo-chip"><b>2</b><span>Planned</span></div>
+              <div class="bo-chip"><b>4,180</b><span>Customers affected</span></div>
+              <div class="bo-chip"><b>2 min ago</b></div>
+              <span class="bo-sample">Sample data</span>
+            </div>
+            <div class="bo-stage">
+              <div class="bo-map">
+                <svg viewBox="0 0 640 330" role="img" aria-label="Stylized sample San Diego outage map">
+                  <rect class="water" x="0" y="0" width="640" height="330"/>
+                  <g opacity=".4" fill="none" stroke="rgba(180,210,255,.08)" stroke-width=".9">
+                    <path d="M-8 30 Q 40 18 70 48 T 30 90 T 80 140 T 20 190 T 70 250 T 10 310"/>
+                    <path d="M20 8 Q 60 0 90 28 T 50 70 T 100 120"/>
+                  </g>
+                  <text class="lab dim" x="18" y="180" transform="rotate(-90 18 180)">Pacific</text>
+                  <path class="hwy sec" d="M360 0 C366 90 372 180 382 330"/>
+                  <path class="hwy" d="M250 175 H640"/>
+                  <path class="hwy" d="M252 0 C246 90 250 170 258 230 C264 280 276 314 288 330"/>
+                  <path class="land" d="M230 0
+                    C 218 18 214 36 220 54
+                    C 200 64 172 72 160 90
+                    C 152 104 172 116 200 118
+                    C 188 128 180 138 198 150
+                    C 172 160 146 172 130 192
+                    C 114 212 104 232 110 254
+                    C 114 270 130 280 148 274
+                    C 164 264 176 250 182 232
+                    C 196 220 222 226 234 246
+                    C 242 264 236 290 228 310
+                    C 224 322 238 330 262 330
+                    L 640 330 L 640 0 Z"/>
+                  <path class="island" d="M178 230 C 206 218 240 226 248 242 C 240 256 210 264 182 254 C 170 246 168 236 178 230 Z"/>
+                  <path class="island" d="M216 254 C 221 276 224 304 228 329 L 223 329 C 219 304 216 276 211 254 Z"/>
+                  <path class="out plan" d="M250 16 C 292 4 348 16 358 48 C 348 78 296 88 258 74 C 232 60 228 28 250 16 Z"/>
+                  <path class="out active" d="M236 90 C 274 76 328 88 338 118 C 328 144 280 154 246 140 C 222 126 218 100 236 90 Z"/>
+                  <path class="out active" d="M254 158 C 294 144 348 156 358 186 C 348 214 300 224 264 210 C 238 196 234 170 254 158 Z"/>
+                  <path class="out active" d="M420 148 C 470 132 548 148 562 186 C 548 222 478 234 430 216 C 400 200 394 164 420 148 Z"/>
+                  <path class="out plan" d="M258 252 C 306 236 372 250 382 284 C 370 314 308 326 268 312 C 240 298 236 264 258 252 Z"/>
+                  <text class="pin" x="268" y="50" fill="#ffe9c7">North County</text>
+                  <text class="pin" x="256" y="118" fill="#ffd6e2">Clairemont</text>
+                  <text class="pin" x="274" y="186" fill="#ffd6e2">Mid-City</text>
+                  <text class="pin" x="452" y="186" fill="#ffd6e2">East County</text>
+                  <text class="pin" x="276" y="286" fill="#ffe9c7">Chula Vista area</text>
+                  <text class="lab dim" x="56" y="28">Sample map</text>
+                </svg>
+                <div class="bo-legend"><span><i class="a"></i>Active</span><span><i class="p"></i>Planned</span></div>
+              </div>
+              <div class="bo-phone">
+                <div class="bo-ph-top">
+                  <span class="bo-ph-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 3a6 6 0 0 0-6 6v2.2L4.2 14.6A1 1 0 0 0 5 16h14a1 1 0 0 0 .8-1.4L18 11.2V9a6 6 0 0 0-6-6zm-2.2 15a2.2 2.2 0 0 0 4.4 0z"/></svg></span>
+                  <div><b>Outage alerts</b><i>Sample feed</i></div>
+                </div>
+                <ol class="bo-msgs">
+                  <li class="plan fresh"><em>2m</em><strong>Planned outage added</strong><span>1,240 customers, Chula Vista area</span></li>
+                  <li class="active"><em>18m</em><strong>Active outage added</strong><span>860 customers, East County area</span></li>
+                  <li class="active"><em>41m</em><strong>Active outage added</strong><span>1,520 customers, Mid-City area</span></li>
+                  <li class="plan"><em>1h</em><strong>Planned window updated</strong><span>North County area, tomorrow 08:00–12:00</span></li>
+                </ol>
+              </div>
+            </div>
+            <div class="bo-flow">
+              <div class="bo-step"><b>01</b><span>Scrape</span></div>
+              <div class="bo-step"><b>02</b><span>Diff</span></div>
+              <div class="bo-step"><b>03</b><span>Alert</span></div>
+              <div class="bo-step"><b>04</b><span>Map</span></div>
+            </div>
+          </div>
+          <span class="lv">Python</span>
+        </div>
+        <div class="bd">
+          <div class="yr">Oct 2026</div>
+          <h3>SDG&amp;E Blackout Monitor</h3>
+          <p>Scrapes SDG&amp;E active and planned outages, sends Telegram alerts when they change, and shows an interactive outage-area map. Built in Python.</p>
+        </div>
+      </article>
       <article class="m" id="src-review">
         <div class="art review-art" aria-hidden="true">
           <div class="swipe-lab">
@@ -1225,6 +1397,7 @@ function isTouchUI(){
 const cam = { yaw:0, pitch:-0.05, tyaw:0, tpitch:-0.05 };
 const MAX_YAW = 0.62, MAX_PITCH = 0.38, SENS = 0.0022;
 let mode = 'title', unlocked=false, panelOpen=false, worldA=0;
+let autoMode=false, autoIdx=0, autoPhase='aim', autoT=0, autoCycles=0, autoShots=0, autoPanelBlocked=0, autoWantBull=false;
 const btnF = document.getElementById('btnF');
 let frogOpen = !!(frogPopEl && !frogPopEl.classList.contains('off'));
 function dismissFrog(){
@@ -1274,6 +1447,7 @@ const mouse = { x:W/2, y:H/2, down:false };
 let locked=false, shootQ=false, clickX=null, clickY=null, dragging=false, dragId=null, lastPX=0, lastPY=0;
 let lastShot=null;
 function applyLookDelta(dyaw, dpitch){
+  if (autoMode) return;
   // Move the look target and the live camera by the same delta so aim has
   // no eased lag. Leftover recoil offset on cam.yaw/pitch is preserved.
   const ny=clamp(cam.tyaw+dyaw, -MAX_YAW, MAX_YAW);
@@ -1289,12 +1463,22 @@ addEventListener('keydown', e => {
   if (isTyping(e.target)){ if(e.key==='Escape') e.target.blur(); return; }
   if (frogOpen && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); goFromFrog(); return; }
   if (mode==='title' && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); startPlay(); return; }
+  if ((e.key==='a'||e.key==='A') && !frogOpen){
+    e.preventDefault();
+    if (mode==='title') startPlay();
+    setAutoMode(!autoMode);
+    return;
+  }
   if (e.key==='Escape' && panelOpen){ closePanel(); e.preventDefault(); }
   if (mode!=='play' || panelOpen || frogOpen) return;
+  if (autoMode){
+    if (e.key===' '||e.key==='f'||e.key==='F'||e.key==='j'||e.key==='J'||e.key==='r'||e.key==='R') e.preventDefault();
+    return;
+  }
   if (e.key===' '||e.key==='f'||e.key==='F'||e.key==='j'||e.key==='J'){ e.preventDefault(); tryShoot((ads>=0.7||adsT>0.5)?'ads':'center'); }
   if (e.key==='r'||e.key==='R'){ e.preventDefault(); startReload(); }
   const step=0.06;
-  if (e.key==='ArrowLeft'||e.key==='a'||e.key==='A') applyLookDelta(-step,0);
+  if (e.key==='ArrowLeft') applyLookDelta(-step,0);
   if (e.key==='ArrowRight'||e.key==='d'||e.key==='D') applyLookDelta(step,0);
   if (e.key==='ArrowUp'||e.key==='w'||e.key==='W') applyLookDelta(0,step);
   if (e.key==='ArrowDown'||e.key==='s'||e.key==='S') applyLookDelta(0,-step);
@@ -1318,7 +1502,7 @@ addEventListener('contextmenu', e => { if (mode==='play' || mode==='title' || fr
 const ADS_HOLD_MS = 140;
 let holdAim=null;
 function beginHoldAim(pointerId, from){
-  if (mode!=='play' || panelOpen || frogOpen) return;
+  if (mode!=='play' || panelOpen || frogOpen || autoMode) return;
   if (holdAim) endHoldAim(holdAim.pointerId, false);
   holdAim = { pointerId, from, adsOn:false };
   resumeAudioSync();
@@ -1337,7 +1521,7 @@ function endHoldAim(pointerId, fire){
   holdAim=null;
   if (btnF) btnF.classList.remove('down');
   toggleAds(false);
-  if (fire && mode==='play' && !panelOpen && !frogOpen){
+  if (fire && mode==='play' && !panelOpen && !frogOpen && !autoMode){
     inUserGesture++;
     try{
       resumeAudioSync();
@@ -1495,7 +1679,7 @@ try{
    EQ'd for low weight, faded to about 0.9 s, and peak-normalized to sit
    under the gunshot. (A heavier steel-plate/gong clang than the v11 ping.)
    Alternates (also CC0) are documented in sfx-sources/steel-clang-candidates.txt. */
-const SFX_URLS={ shot:'assets/sfx-shot.mp3', hit:'assets/sfx-hit.mp3?v=13', reload:'assets/sfx-reload.mp3' };
+const SFX_URLS={ shot:'assets/sfx-shot.mp3', hit:'assets/sfx-hit.mp3?v=13', reload:'assets/sfx-reload.mp3', nice:'assets/sfx-nice.mp3' };
 const sfxRaw={}, sfxBufs={};
 const sfxLog=[];
 let silentEl=null;
@@ -1851,6 +2035,28 @@ function playReload(){
   noteSfx('reload', {via});
 }
 
+function playNiceSynth(when){
+  if (!actx) return;
+  const t0=(when==null?actx.currentTime:when)+0.01;
+  // Original short "nice" fallback — two formant hops, not a copyrighted clip.
+  const buzz=actx.createOscillator(); buzz.type='sawtooth'; buzz.frequency.setValueAtTime(140,t0);
+  buzz.frequency.linearRampToValueAtTime(180,t0+0.08);
+  buzz.frequency.linearRampToValueAtTime(120,t0+0.28);
+  const f1=biquad('bandpass', 620, 6), f2=biquad('bandpass', 2100, 4);
+  const g=envGain(t0, 0.012, 0.28, 0.45);
+  buzz.connect(f1); f1.connect(f2); f2.connect(g); g.connect(master);
+  buzz.start(t0); buzz.stop(t0+0.34);
+}
+function playNice(dist){
+  resumeAudioSync();
+  const delay=0.07+(hitDelaySec(dist)||0)*0.2;
+  if (audioMuted){ noteSfx('nice', {via:'muted', delay, dist:dist||null}); return; }
+  const when=(actx?actx.currentTime:0)+delay;
+  const via=playSfx('nice', 1, ()=>playNiceSynth(when), when, 0.95);
+  noteSfx('nice', {via, delay, dist:dist||null});
+}
+
+
 function startReload(){
   if (reloading>0 || reserve<=0 || mag>=30) return;
   reloading=1.35; syncAmmo();
@@ -1883,16 +2089,18 @@ function muzzleWorld(){
 
 function spawnTracer(tx,ty,tz){
   // Short, thin needle near the muzzle — not a beam from gun to target.
+  if (reduce && autoMode) return;
   const m=muzzleWorld();
   const dx=tx-m.x, dy=ty-m.y, dz=tz-m.z;
   const len=Math.hypot(dx,dy,dz)||1;
   const ux=dx/len, uy=dy/len, uz=dz/len;
   const s0=0.42, s1=0.42+Math.min(1.7, len*0.2);
+  const life=autoMode?0.16:0.07;
   tracers.push({
     x:m.x+ux*s1, y:m.y+uy*s1, z:m.z+uz*s1,
     tx:m.x+ux*s0, ty:m.y+uy*s0, tz:m.z+uz*s0,
     vx:ux*90, vy:uy*90, vz:uz*90,
-    life:0.07, life0:0.07
+    life, life0:life
   });
 }
 
@@ -1938,6 +2146,7 @@ function spawnTargetImpact(t, p, pr, sx, sy){
   const ru=Math.hypot(u,v), cap=t.r*0.98;
   const ku=ru>cap?u*cap/ru:u, kv=ru>cap?v*cap/ru:v;
   t.holes.push({u:ku, v:kv, r:0.08+rand()*0.04});
+  if (t.holes.length>18) t.holes.shift();
   t.jolt=1;
   for (let i=0;i<8;i++){
     bits.push({
@@ -1978,7 +2187,7 @@ function boardHitAt(u,v){
   // Exact visible disc, plus 1.5 CSS px for subpixel/DPR rounding. No assist.
   let best=null, bd=Infinity;
   for (const t of TGT){
-    if (t.hit) continue;
+    if (t.hit && !autoMode) continue;
     const p=tgtPos(t, lastT);
     const pr=project(p.x,p.y,p.z);
     if (!pr) continue;
@@ -1989,8 +2198,9 @@ function boardHitAt(u,v){
   return best;
 }
 
-function tryShoot(kind, sx, sy){
+function tryShoot(kind, sx, sy, src){
   if (mode!=='play' || panelOpen || fireCD>0 || poseLock || reloading>0) return false;
+  if (autoMode && src!=='auto') return false;
   if (mag<=0){ startReload(); return false; }
   mag--; syncAmmo();
   fireCD=0.2; recoil=1; flash=1;
@@ -2009,7 +2219,8 @@ function tryShoot(kind, sx, sy){
     spawnTracer(hit.p.x, hit.p.y, hit.p.z);
     hit.t.hit=true;
     spawnTargetImpact(hit.t, hit.p, hit.pr, aimX, aimY);
-    pendingOpen={ t:hit.t, wait:0.52 };
+    if (!autoMode) pendingOpen={ t:hit.t, wait:0.52 };
+    else { pendingOpen=null; autoShots++; }
     hitMark=1;
   } else {
     const d=lookDir();
@@ -2038,6 +2249,10 @@ function tryShoot(kind, sx, sy){
     yaw:cam.yaw, pitch:cam.pitch, foc:FOC, ads, W, H, dpr
   };
   playShot(!!hit, range);
+  const bullseye=!!(hit && hit.d<=hit.t.r*hit.pr.sc*0.24);
+  if (bullseye) playNice(range);
+  if (lastShot) lastShot.bullseye=bullseye;
+
   // Subtle camera kick after the ray is resolved, skipped when a test holds FX
   // so the hole stays under the reticle. Viewmodel recoil still applies.
   if (!fxHold){
@@ -2058,7 +2273,91 @@ const pads=document.getElementById('pads');
 const promptEl=document.getElementById('prompt');
 const ptEl=document.getElementById('pt');
 
-function syncPads(){ pads.classList.toggle('on', mode==='play' && isTouchUI()); aimlock.classList.toggle('on', mode==='play' || mode==='title'); }
+function syncPads(){ pads.classList.toggle('on', mode==='play' && isTouchUI() && !autoMode); aimlock.classList.toggle('on', mode==='play' || mode==='title'); }
+
+
+function syncAutoUI(){
+  const btn=document.getElementById('btnAuto');
+  if (btn){
+    btn.setAttribute('aria-pressed', autoMode?'true':'false');
+    btn.setAttribute('aria-label', autoMode
+      ? 'Auto mode on. Projects will not open. Press A for manual.'
+      : 'Manual mode. Shoot to open projects. Press A for auto.');
+  }
+  syncPads();
+}
+function setAutoMode(on){
+  on=!!on;
+  if (on && mode!=='play') startPlay();
+  if (autoMode===on){ syncAutoUI(); return autoMode; }
+  autoMode=on;
+  pendingOpen=null;
+  if (!autoMode){
+    // Attract-mode hits should not lock the range when returning to shoot-to-open.
+    TGT.forEach(t=>{ t.hit=false; });
+    hitCount=0;
+    if (hitsHud) hitsHud.textContent='0/'+TGT.length+' targets hit';
+  }
+  if (autoMode){
+    closePanel(true);
+    closeTimeline();
+    cancelHoldAim();
+    poseLock=false;
+    autoIdx=0; autoPhase='aim'; autoT=0; autoPanelBlocked=0;
+    if (reserve<=0 && mag<=0) reserve=90;
+  }
+  syncAutoUI();
+  return autoMode;
+}
+function autoSnapAim(tg){
+  if (!tg) return;
+  // First shot and every third after that go at the center ring so Auto demos "nice".
+  autoWantBull=(autoShots%3===0);
+  let ou=0, ov=0;
+  if (!autoWantBull){
+    const ang=rand(0,TAU), rad=tg.r*(0.36+rand(0,0.38));
+    ou=Math.cos(ang)*rad; ov=Math.sin(ang)*rad;
+  }
+  for (let i=0;i<5;i++){
+    const p=tgtPos(tg,lastT); const pr=project(p.x,p.y,p.z); if(!pr) return;
+    const ax=pr.sx+ou*pr.sc, ay=pr.sy-ov*pr.sc;
+    cam.tyaw=cam.yaw=clamp(cam.yaw+(ax-W/2)/FOC, -MAX_YAW, MAX_YAW);
+    cam.tpitch=cam.pitch=clamp(cam.pitch-(ay-H/2)/FOC, -MAX_PITCH, MAX_PITCH);
+  }
+}
+function stepAuto(dt){
+  if (!autoMode || mode!=='play' || frogOpen) return;
+  if (panelOpen) closePanel(true);
+  pendingOpen=null;
+  const n=TGT.length; if (!n) return;
+  if (autoIdx>=n) autoIdx=0;
+  const tg=TGT[autoIdx];
+  autoT+=dt;
+  if (autoPhase==='aim'){
+    const err=Math.hypot(cam.yaw-cam.tyaw, cam.pitch-cam.tpitch);
+    if ((err<0.016 && autoT>0.12) || autoT>(reduce?2.4:1.25)){
+      autoPhase='fire'; autoT=0;
+    }
+  }
+  if (autoPhase==='fire'){
+    if (reloading>0 || fireCD>0) return;
+    if (mag<=0){
+      if (reserve<=0) reserve=90;
+      startReload();
+      return;
+    }
+    autoSnapAim(tg);
+    tryShoot((ads>=0.7)?'ads':'center', undefined, undefined, 'auto');
+    autoPhase='wait'; autoT=0;
+  }
+  if (autoPhase==='wait'){
+    if (autoT>(reduce?0.55:0.22)){
+      autoIdx=(autoIdx+1)%n;
+      if (autoIdx===0) autoCycles++;
+      autoPhase='aim'; autoT=0;
+    }
+  }
+}
 
 function startPlay(){
   if (mode==='play') return;
@@ -2086,6 +2385,7 @@ function maybeAll(){
 }
 
 function openPanel(st){
+  if (autoMode){ autoPanelBlocked++; return; }
   if (!st || panelOpen) return;
   closeTimeline();
   cancelHoldAim();
@@ -2170,6 +2470,26 @@ function openPanel(st){
     const holder=clone.querySelector('#form-slot')||clone;
     holder.appendChild(formEl);
     setTimeout(()=>formEl.querySelector('input')?.focus(), 200);
+  } else if (st.id==='blackout'){
+    const src=document.getElementById('src-blackout');
+    const wrap=document.createElement('div');
+    const grid=document.createElement('div'); grid.className='grid blackout-grid';
+    const art=src.querySelector('.blackout-art');
+    if (art){
+      const cloned=art.cloneNode(true);
+      cloned.removeAttribute('aria-hidden');
+      grid.append(cloned);
+    }
+    const copy=document.createElement('div'); copy.className='copy';
+    const p=src.querySelector('.bd p');
+    if (p){
+      const bl=document.createElement('p'); bl.className='blurb';
+      bl.textContent=p.textContent;
+      copy.append(bl);
+    }
+    grid.append(copy);
+    wrap.append(grid);
+    pbody.append(wrap);
   } else if (st.id==='review'){
     const src=document.getElementById('src-review');
     const wrap=document.createElement('div');
@@ -2314,9 +2634,19 @@ function update(dt, t){
   // Fire any queued shot against the last drawn camera, then ease recoil.
   if (!poseLock && shootQ){
     const kind=shootQ; shootQ=false;
-    tryShoot(kind==='click'?'center':kind);
+    if (!autoMode) tryShoot(kind==='click'?'center':kind);
   }
-  const k=1-Math.exp(-(reduce?14:8)*dt);
+  if (autoMode && mode==='play' && !frogOpen){
+    const at=TGT[autoIdx]||TGT[0];
+    if (at){
+      const p=tgtPos(at,t);
+      const dx=p.x, dy=p.y-1.62, dz=p.z;
+      cam.tyaw=clamp(Math.atan2(dx,dz),-MAX_YAW,MAX_YAW);
+      cam.tpitch=clamp(Math.atan2(dy,Math.hypot(dx,dz)),-MAX_PITCH,MAX_PITCH);
+    }
+  }
+  const aimEase=(autoMode && mode==='play')?(reduce?2.4:3.8):(reduce?14:8);
+  const k=1-Math.exp(-aimEase*dt);
   cam.yaw=lerp(cam.yaw, cam.tyaw, k);
   cam.pitch=lerp(cam.pitch, cam.tpitch, k);
 
@@ -2337,6 +2667,7 @@ function update(dt, t){
         mag+=take; reserve-=take; syncAmmo();
       }
     }
+    stepAuto(dt);
     if (mascotTime>0){
       mascotTime-=dt;
       if (mascotTime<=0) setMascot('off');
@@ -2365,7 +2696,7 @@ function update(dt, t){
     }
     if (pendingOpen){
       pendingOpen.wait-=dt;
-      if (pendingOpen.wait<=0){ const t0=pendingOpen.t; pendingOpen=null; if(!panelOpen) openPanel(t0); }
+      if (pendingOpen.wait<=0){ const t0=pendingOpen.t; pendingOpen=null; if(!panelOpen && !autoMode) openPanel(t0); }
     }
   }
 
@@ -2384,9 +2715,10 @@ function update(dt, t){
         if (d<rr && d<bd){ bd=d; best=tg; }
       }
     }
-    if (best){ ptEl.textContent=best.name; promptEl.classList.add('on');
+    if (autoMode && TGT[autoIdx]){ best=TGT[autoIdx]; }
+    if (best){ ptEl.textContent=autoMode?('Auto · '+best.name):best.name; promptEl.classList.add('on');
       promptEl.style.left='50%';
-      if (isTouchUI()){ promptEl.style.top='64px'; promptEl.style.bottom='auto'; promptEl.classList.add('low'); }
+      if (isTouchUI()){ promptEl.style.top='164px'; promptEl.style.bottom='auto'; promptEl.classList.add('low'); }
       else { promptEl.style.top=(H*0.5-80)+'px'; promptEl.style.bottom='auto'; promptEl.classList.remove('low'); }
     } else promptEl.classList.remove('on');
   } else promptEl.classList.remove('on');
@@ -3305,15 +3637,32 @@ if (btnMute){
   btnMute.addEventListener('click', onMute);
 }
 
+const btnAuto=document.getElementById('btnAuto');
+if (btnAuto){
+  const onAuto=ev=>{
+    ev.preventDefault(); ev.stopPropagation();
+    unlockAudio();
+    if (mode==='title') startPlay();
+    setAutoMode(!autoMode);
+  };
+  btnAuto.addEventListener('pointerdown', ev => { ev.stopPropagation(); unlockAudio(); });
+  btnAuto.addEventListener('click', onAuto);
+}
+syncAutoUI();
+if (qs.has('auto')){ startPlay(); setAutoMode(true); }
+
 window.__pov = {
-  get state(){ return { mode, yaw:cam.yaw, pitch:cam.pitch, panel:panelOpen, panelId: panelOpen?(pbody.querySelector('#ph')?.textContent||''):null, hits:hitCount, hitIds:TGT.filter(t=>t.hit).map(t=>t.id), discovered:[...discovered], pending:!!pendingOpen, tracers:tracers.length, bits:bits.length, started:mode==='play', ads, adsT, mag, frog:!!frogOpen, mascot:false, muted:!!audioMuted, audio: actx?actx.state:null, audioUnlocked:!!audioUnlocked, foc:FOC, baseFOC, silent:!!(silentEl&&!silentEl.paused), session:(navigator.audioSession&&navigator.audioSession.type)||null, sfxFiles:{shot:!!sfxBufs.shot,hit:!!sfxBufs.hit,reload:!!sfxBufs.reload}, lastSfx:sfxLog.length?sfxLog[sfxLog.length-1]:null, lastShot, flash, recoil, fxHold:!!fxHold, holes:TGT.reduce((n,t)=>n+((t.holes&&t.holes.length)||0),0), debris:bits.length, W, H, dpr }; },
+  get state(){ return { mode, yaw:cam.yaw, pitch:cam.pitch, auto:!!autoMode, autoIdx, autoPhase, autoCycles, autoShots, autoPanelBlocked, autoWantBull:!!autoWantBull, panel:panelOpen, panelId: panelOpen?(pbody.querySelector('#ph')?.textContent||''):null, hits:hitCount, hitIds:TGT.filter(t=>t.hit).map(t=>t.id), discovered:[...discovered], pending:!!pendingOpen, tracers:tracers.length, bits:bits.length, started:mode==='play', ads, adsT, mag, frog:!!frogOpen, mascot:false, muted:!!audioMuted, audio: actx?actx.state:null, audioUnlocked:!!audioUnlocked, foc:FOC, baseFOC, silent:!!(silentEl&&!silentEl.paused), session:(navigator.audioSession&&navigator.audioSession.type)||null, sfxFiles:{shot:!!sfxBufs.shot,hit:!!sfxBufs.hit,reload:!!sfxBufs.reload,nice:!!sfxBufs.nice}, lastSfx:sfxLog.length?sfxLog[sfxLog.length-1]:null, lastShot, flash, recoil, fxHold:!!fxHold, holes:TGT.reduce((n,t)=>n+((t.holes&&t.holes.length)||0),0), debris:bits.length, W, H, dpr }; },
   start: startPlay,
+  setAutoMode,
+  toggleAuto(){ return setAutoMode(!autoMode); },
   unlockAudio,
   resumeAudio: resumeAudioSync,
   setMuted,
   playShot,
   playHit,
   playReload,
+  playNice,
   get sfxLog(){ return sfxLog.slice(); },
   hideMascot(){ setMascot('off'); mascotTime=0; },
   showMascot(which){ setMascot(which|| (mode==='play'?'ingame':'title')); mascotTime=0; },
@@ -3349,6 +3698,7 @@ window.__pov = {
   get lastShot(){ return lastShot; },
   labels(){ return lastLabels.slice(); },
   openTarget(id){
+    if (autoMode){ autoPanelBlocked++; return false; }
     const t=TGT.find(x=>x.id===id); if(!t) return false;
     closeTimeline();
     closePanel(true);
@@ -3426,7 +3776,7 @@ window.__pov = {
   },
   unlockPose(){ poseLock=false; poseName=null; },
   close: closePanel,
-  reset(){ TGT.forEach(t=>{ t.hit=false; t.found=false; t.shards=[]; t.holes=[]; t.jolt=0; }); bits.length=0; tracers.length=0; pendingOpen=null; hitCount=0; hitsHud.textContent='0/'+TGT.length+' targets hit'; discovered.clear(); allToast=false; poseLock=false; poseName=null; mag=30; reserve=90; reloading=0; ads=0; adsT=0; toggleAds(false); brass.length=0; hitMark=0; flash=0; recoil=0; fxHold=false; fireCD=0; lastShot=null; syncAmmo(); closePanel(true); }
+  reset(){ if (autoMode) setAutoMode(false); autoIdx=0; autoPhase='aim'; autoT=0; autoCycles=0; autoShots=0; autoPanelBlocked=0; TGT.forEach(t=>{ t.hit=false; t.found=false; t.shards=[]; t.holes=[]; t.jolt=0; }); bits.length=0; tracers.length=0; pendingOpen=null; hitCount=0; hitsHud.textContent='0/'+TGT.length+' targets hit'; discovered.clear(); allToast=false; poseLock=false; poseName=null; mag=30; reserve=90; reloading=0; ads=0; adsT=0; toggleAds(false); brass.length=0; hitMark=0; flash=0; recoil=0; fxHold=false; fireCD=0; lastShot=null; syncAmmo(); closePanel(true); }
 };
 })();
 </script>
