@@ -432,6 +432,37 @@ body:has(#veil.on) .skip{visibility:hidden;pointer-events:none}
 #autoScore b{font:700 28px/1 Rajdhani,sans-serif;letter-spacing:.04em;color:var(--sun3)}
 #autoScore .nice-n b{color:var(--tea)}
 #autoScore span{font:700 10px/1 Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+#autoTimer{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:8;pointer-events:none;opacity:0;visibility:hidden;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.95);font-family:Rajdhani,sans-serif;transition:opacity .25s,visibility 0s linear .25s}
+#autoTimer.on{opacity:1;visibility:visible;transition:opacity .25s}
+#autoTimer .clock{font:700 40px/1 Rajdhani,sans-serif;letter-spacing:.08em;color:#f4f1ea;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";padding:2px 4px}
+#autoTimer .lim{font:700 10px/1 Rajdhani,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+#autoTimer.warn .clock{color:#ffc56a}
+#autoTimer.late .clock{color:#ff7a6e;text-shadow:0 0 18px rgba(255,80,70,.55),0 2px 14px rgba(0,0,0,.95)}
+#roundCard{position:fixed;inset:0;z-index:76;display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top,0px)) 18px max(24px,env(safe-area-inset-bottom,0px));background:rgba(6,7,12,.62);backdrop-filter:blur(16px) saturate(1.12);-webkit-backdrop-filter:blur(16px) saturate(1.12);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility 0s linear .35s}
+#roundCard.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s ease}
+#roundCard .rc{width:min(440px,94vw);display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 26px 22px;border-radius:22px;background:linear-gradient(180deg,rgba(28,30,38,.97),rgba(10,11,16,.98));border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 90px -24px rgba(0,0,0,.82),0 0 0 1px rgba(255,255,255,.04),0 0 70px -16px rgba(45,226,200,.22)}
+#roundCard.timesup .rc{box-shadow:0 40px 90px -24px rgba(0,0,0,.82),0 0 0 1px rgba(255,255,255,.04),0 0 70px -16px rgba(255,122,110,.22)}
+#roundCard h2{margin:0;font:400 42px/1 Anton,Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f4f1ea}
+#roundCard .clock{margin:14px 0 2px;font:700 56px/1 Rajdhani,sans-serif;letter-spacing:.06em;color:var(--sun3);font-variant-numeric:tabular-nums;font-feature-settings:"tnum";text-shadow:0 0 24px rgba(255,211,110,.28)}
+#roundCard.timesup .clock{color:#ffb4aa;text-shadow:0 0 24px rgba(255,122,110,.28);font-size:44px}
+#roundCard .cleared{margin-top:6px;font:700 13px/1 Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#d9d4cc}
+#roundCard .best{margin-top:10px;font:700 12px/1 Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+#roundCard .best b{color:#e8e4dc;font-weight:700;font-variant-numeric:tabular-nums}
+#roundCard .best.new{color:var(--tea)}
+#roundCard .best.new b{color:#d8fff8}
+#roundCard .stats{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 16px}
+#roundCard .stats div{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px 8px;border-radius:12px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+#roundCard .stats b{font:700 26px/1 Rajdhani,sans-serif;letter-spacing:.04em;color:var(--sun3);font-variant-numeric:tabular-nums}
+#roundCard .stats .nice b{color:var(--tea)}
+#roundCard .stats span{font:700 10px/1 Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+#roundCard .acc-sub{display:block;margin-top:3px;font:700 10px/1 Rajdhani,sans-serif;letter-spacing:.08em;text-transform:none;color:#9a98a6}
+#btnAgain{appearance:none;-webkit-appearance:none;width:100%;min-height:48px;padding:12px 18px;border:0;border-radius:999px;cursor:pointer;font:700 14px/1 Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#08110f;background:linear-gradient(180deg,#d8fff8,#2de2c8 62%,#17b8a4);box-shadow:0 10px 22px -10px rgba(45,226,200,.85),0 0 0 1px rgba(180,255,240,.35);touch-action:manipulation}
+#btnAgain:hover,#btnAgain:focus-visible{filter:brightness(1.06)}
+#btnAgain:active{transform:translateY(1px)}
+#autoTimer[hidden],#roundCard[hidden]{display:none!important;opacity:0;visibility:hidden;pointer-events:none}
+@media (prefers-reduced-motion:reduce){
+  #autoTimer,#roundCard,#btnAgain{transition:none!important}
+}
 
 #ammo b{font:700 34px/1 Rajdhani,sans-serif;letter-spacing:.06em;color:#f4f1ea}
 #ammo i{font:600 15px/1 Rajdhani,sans-serif;font-style:normal;color:#9a98a6;margin-left:8px;letter-spacing:.14em}
@@ -451,7 +482,7 @@ html.play #aimlock.on{display:block}
 /* page mode */
 #page{display:none;position:relative;z-index:2}
 html.page{overflow-x:hidden}
-html.page #game,html.page .vig,html.page #title,html.page #hud,html.page #pads,html.page #prompt,html.page #veil,html.page #toast,html.page #ammo,html.page #autoScore,html.page #frogpop,html.page #timeline-pop,html.page #btnTime{display:none!important}
+html.page #game,html.page .vig,html.page #title,html.page #hud,html.page #pads,html.page #prompt,html.page #veil,html.page #toast,html.page #ammo,html.page #autoScore,html.page #autoTimer,html.page #roundCard,html.page #frogpop,html.page #timeline-pop,html.page #btnTime{display:none!important}
 html.page #page{display:block}
 html.page body{overflow:auto}
 html.play,html.play body{overflow:hidden;height:100%;touch-action:none}
@@ -595,6 +626,14 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
   #ammo{right:16px;bottom:calc(122px + env(safe-area-inset-bottom,0px))}
   #autoScore{right:16px;bottom:calc(176px + env(safe-area-inset-bottom,0px))}
   #autoScore b{font-size:24px}
+  #autoTimer{top:calc(156px + env(safe-area-inset-top,0px))}
+  #autoTimer .clock{font-size:32px}
+  body.auto-on #prompt,body.auto-on #prompt.on,body.auto-on #prompt.low,body.auto-on #prompt.low.on{top:214px!important}
+  #roundCard{padding:max(16px,env(safe-area-inset-top,0px)) 14px max(18px,env(safe-area-inset-bottom,0px))}
+  #roundCard .rc{padding:22px 18px 18px;border-radius:20px}
+  #roundCard h2{font-size:34px}
+  #roundCard .clock{font-size:44px}
+  #roundCard.timesup .clock{font-size:36px}
   #ammo b{font-size:28px}
   #frogpop{padding:max(16px,env(safe-area-inset-top,0px)) 14px max(18px,env(safe-area-inset-bottom,0px))}
   #frogpop .card{padding:20px 16px 18px;border-radius:20px;width:min(420px,94vw)}
@@ -643,6 +682,24 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
 <div id="autoScore" aria-live="polite" hidden>
   <div><b id="autoHitsN">0</b><span>Hits</span></div>
   <div class="nice-n"><b id="autoNiceN">0</b><span>Nice</span></div>
+</div>
+<div id="autoTimer" hidden aria-live="polite" aria-label="Run time 00:00.00 of one minute">
+  <span class="clock" id="autoClock">00:00.00</span>
+  <span class="lim">Limit 1:00</span>
+</div>
+<div id="roundCard" role="dialog" aria-modal="true" aria-labelledby="rcTitle" hidden>
+  <div class="rc">
+    <h2 id="rcTitle">Round complete</h2>
+    <div class="clock" id="rcTime">00:00.00</div>
+    <div class="cleared" id="rcCleared">18 / 18 cleared</div>
+    <div class="best" id="rcBest">Best —</div>
+    <div class="stats">
+      <div><b id="rcHits">0</b><span>Hits</span></div>
+      <div class="nice"><b id="rcNice">0</b><span>Nice</span></div>
+      <div><b id="rcAcc">0%</b><span>Accuracy</span><span class="acc-sub" id="rcAccSub"></span></div>
+    </div>
+    <button type="button" id="btnAgain">Play again</button>
+  </div>
 </div>
 
 <div id="prompt" role="status"><span class="kk" id="pk">◎</span><span id="pt">Roof Guide</span></div>
@@ -1411,6 +1468,9 @@ const cam = { yaw:0, pitch:-0.05, tyaw:0, tpitch:-0.05 };
 const MAX_YAW = 0.62, MAX_PITCH = 0.38, SENS = 0.0022;
 let mode = 'title', unlocked=false, panelOpen=false, worldA=0;
 let autoMode=false, autoHold=false, autoShots=0, autoHits=0, autoNice=0, autoPanelBlocked=0, lastNiceAt=0;
+const AUTO_LIMIT=60, BEST_KEY='pov-auto-best-ms-v1';
+let autoTime=0, autoTiming=false, autoOver=false, autoCard=null, autoBest=null, autoNewBest=false, autoResetT=0;
+try{ const _b=localStorage.getItem(BEST_KEY); if(_b!=null && _b!==''){ const n=Number(_b); if(Number.isFinite(n)&&n>0) autoBest=n; } }catch(e){}
 const autoHoldSrc=new Set();
 const btnF = document.getElementById('btnF');
 let frogOpen = !!(frogPopEl && !frogPopEl.classList.contains('off'));
@@ -1483,6 +1543,10 @@ addEventListener('keydown', e => {
     return;
   }
   if (e.key==='Escape' && panelOpen){ closePanel(); e.preventDefault(); }
+  if (autoOver){
+    if (e.key==='Enter'||e.key===' '){ e.preventDefault(); resetAutoRound(); }
+    return;
+  }
   if (mode!=='play' || panelOpen || frogOpen) return;
   if (autoMode && (e.key===' '||e.key==='f'||e.key==='F'||e.key==='j'||e.key==='J')){
     e.preventDefault();
@@ -1521,7 +1585,7 @@ addEventListener('contextmenu', e => { if (mode==='play' || mode==='title' || fr
 const ADS_HOLD_MS = 140;
 let holdAim=null;
 function beginHoldAim(pointerId, from){
-  if (mode!=='play' || panelOpen || frogOpen) return;
+  if (mode!=='play' || panelOpen || frogOpen || autoOver) return;
   if (holdAim) endHoldAim(holdAim.pointerId, false);
   holdAim = { pointerId, from, adsOn:false };
   resumeAudioSync();
@@ -1644,7 +1708,7 @@ const TGT = [
   { id:'about',   name:'About',                   tag:'Character',        src:'src-about',  year:null,           x:-7.10, z:30.4, stand:2.45, r:0.78, ph:3.1, amp:0.07, spd:0.55, lab:'L', utility:true },
   { id:'contact', name:'Contact',                 tag:'Multiplayer',      src:'src-contact',year:null,           x:-2.40, z:40.0, stand:2.70, r:0.78, ph:0.4, amp:0.07, spd:0.7, lab:'dn', utility:true }
 ];
-TGT.forEach(t => { t.hit=false; t.found=false; t.shards=[]; t.flip=0; t.holes=[]; t.jolt=0; });
+TGT.forEach(t => { t.hit=false; t.found=false; t.cleared=false; t.breakT=0; t.fallDir=1; t.shards=[]; t.flip=0; t.holes=[]; t.jolt=0; });
 
 function groundY(x, z){
   return 0.10*Math.sin(x*0.28 + 0.7) + 0.08*Math.sin(z*0.18 + 1.1) + Math.max(0, (z-30)/50)*0.35;
@@ -2219,6 +2283,7 @@ function boardHitAt(u,v){
   // Exact visible disc, plus 1.5 CSS px for subpixel/DPR rounding. No assist.
   let best=null, bd=Infinity;
   for (const t of TGT){
+    if (t.cleared || (t.breakT && t.breakT>0)) continue;
     if (t.hit && !autoMode) continue;
     const p=tgtPos(t, lastT);
     const pr=project(p.x,p.y,p.z);
@@ -2231,7 +2296,7 @@ function boardHitAt(u,v){
 }
 
 function tryShoot(kind, sx, sy, src){
-  if (mode!=='play' || panelOpen || fireCD>0 || poseLock || reloading>0) return false;
+  if (mode!=='play' || panelOpen || fireCD>0 || poseLock || reloading>0 || autoOver) return false;
   if (mag<=0){ startReload(); return false; }
   mag--; syncAmmo();
   fireCD=autoMode?(reduce?0.14:0.09):0.2; recoil=1; flash=1;
@@ -2245,13 +2310,14 @@ function tryShoot(kind, sx, sy, src){
   const aimX=W/2, aimY=H/2;
   const scoped = kind==='ads' || ads>=0.7;
   const hit=boardHitAt(aimX, aimY);
+  if (autoMode) startAutoClock();
 
   if (hit){
     spawnTracer(hit.p.x, hit.p.y, hit.p.z);
     hit.t.hit=true;
     spawnTargetImpact(hit.t, hit.p, hit.pr, aimX, aimY);
     if (!autoMode) pendingOpen={ t:hit.t, wait:0.52 };
-    else { pendingOpen=null; autoHits++; syncAutoScore(); }
+    else { pendingOpen=null; beginAutoBreak(hit.t, hit.p, hit.pr); autoHits++; syncAutoScore(); }
     hitMark=1;
   } else {
     const d=lookDir();
@@ -2286,7 +2352,7 @@ function tryShoot(kind, sx, sy, src){
     playNice(range);
   }
   if (lastShot) lastShot.bullseye=bullseye;
-  if (autoMode){ autoShots++; }
+  if (autoMode){ autoShots++; if (!autoOver && autoCleared()>=TGT.length) finishAutoRound('complete'); }
 
   // Subtle camera kick after the ray is resolved, skipped when a test holds FX
   // so the hole stays under the reticle. Viewmodel recoil still applies.
@@ -2311,11 +2377,175 @@ const ptEl=document.getElementById('pt');
 function syncPads(){ pads.classList.toggle('on', mode==='play' && isTouchUI()); aimlock.classList.toggle('on', mode==='play' || mode==='title'); }
 
 
+function fmtClock(sec){
+  const s=Math.max(0, Number(sec)||0);
+  const m=Math.floor(s/60);
+  const r=s-m*60;
+  const whole=Math.floor(r);
+  const cs=Math.floor((r-whole)*100+1e-6);
+  return String(m).padStart(2,'0')+':'+String(whole).padStart(2,'0')+'.'+String(cs).padStart(2,'0');
+}
+function autoCleared(){ return TGT.reduce((n,t)=>n+(t.cleared?1:0),0); }
+function autoAccuracy(){ return autoShots>0 ? autoHits/autoShots : 0; }
+function restoreTargets(){
+  TGT.forEach(t=>{ t.hit=false; t.found=false; t.cleared=false; t.breakT=0; t.fallDir=1; t.shards=[]; t.holes=[]; t.jolt=0; t.flip=0; });
+}
+function startAutoClock(){
+  if (!autoMode || autoOver || autoTiming) return;
+  autoTiming=true;
+  syncAutoTimer();
+}
+function hideRoundCard(){
+  const el=document.getElementById('roundCard');
+  if (!el) return;
+  el.classList.remove('on','timesup');
+  el.hidden=true;
+  autoCard=null;
+}
+function syncAutoTimer(){
+  const el=document.getElementById('autoTimer');
+  const clock=document.getElementById('autoClock');
+  if (clock) clock.textContent=fmtClock(autoTime);
+  if (el){
+    el.hidden=!autoMode;
+    el.classList.toggle('on', !!autoMode && mode==='play');
+    const left=AUTO_LIMIT-autoTime;
+    el.classList.toggle('warn', !!autoTiming && left<=10 && left>5);
+    el.classList.toggle('late', !!autoTiming && left<=5);
+    el.setAttribute('aria-label', 'Run time '+fmtClock(autoTime)+' of one minute');
+  }
+}
+function saveBest(ms){
+  autoBest=ms;
+  try{ localStorage.setItem(BEST_KEY, String(ms)); }catch(e){}
+}
+function showRoundCard(kind){
+  const el=document.getElementById('roundCard');
+  if (!el) return;
+  autoCard=kind;
+  const complete=kind==='complete';
+  const title=document.getElementById('rcTitle');
+  const timeEl=document.getElementById('rcTime');
+  const clearedEl=document.getElementById('rcCleared');
+  const bestEl=document.getElementById('rcBest');
+  const hitsEl=document.getElementById('rcHits');
+  const niceEl=document.getElementById('rcNice');
+  const accEl=document.getElementById('rcAcc');
+  const accSub=document.getElementById('rcAccSub');
+  if (title) title.textContent=complete?'Round complete':"Time's up";
+  if (timeEl) timeEl.textContent=fmtClock(autoTime);
+  if (clearedEl) clearedEl.textContent=autoCleared()+' / '+TGT.length+' cleared';
+  if (hitsEl) hitsEl.textContent=String(autoHits);
+  if (niceEl) niceEl.textContent=String(autoNice);
+  const acc=autoAccuracy();
+  if (accEl) accEl.textContent=autoShots? (Math.round(acc*100)+'%') : '—';
+  if (accSub) accSub.textContent=autoShots? (autoHits+' / '+autoShots) : '';
+  if (bestEl){
+    if (autoNewBest){ bestEl.classList.add('new'); bestEl.innerHTML='New best <b>'+fmtClock(autoBest/1000)+'</b>'; }
+    else if (autoBest!=null){ bestEl.classList.remove('new'); bestEl.innerHTML='Best <b>'+fmtClock(autoBest/1000)+'</b>'; }
+    else { bestEl.classList.remove('new'); bestEl.textContent='Best —'; }
+  }
+  el.classList.toggle('timesup', !complete);
+  el.hidden=false;
+  el.classList.add('on');
+  const again=document.getElementById('btnAgain');
+  if (again){ try{ again.focus(); }catch(e){} }
+}
+function finishAutoRound(kind){
+  if (!autoMode || autoOver) return;
+  autoOver=true;
+  autoTiming=false;
+  if (kind==='timesup') autoTime=AUTO_LIMIT;
+  autoHold=false; autoHoldSrc.clear();
+  pendingOpen=null;
+  if (kind==='complete'){
+    const ms=Math.max(1, Math.round(autoTime*1000));
+    if (autoBest==null || ms<autoBest){ autoNewBest=true; saveBest(ms); }
+    else autoNewBest=false;
+  } else autoNewBest=false;
+  showRoundCard(kind);
+  autoResetT = reduce? 1.6 : 3.6;
+  syncAutoTimer();
+}
+function resetAutoRound(){
+  autoHold=false; autoHoldSrc.clear();
+  autoShots=0; autoHits=0; autoNice=0;
+  autoTime=0; autoTiming=false; autoOver=false; autoNewBest=false; autoResetT=0;
+  hideRoundCard();
+  restoreTargets();
+  bits.length=0; tracers.length=0; pendingOpen=null;
+  mag=30; if (reserve<90) reserve=90; reloading=0; fireCD=0; flash=0; recoil=0; hitMark=0;
+  lastShot=null;
+  syncAmmo(); syncAutoScore(); syncAutoTimer(); syncAutoUI();
+}
+function beginAutoBreak(t, p, pr){
+  t.cleared=true;
+  t.hit=true;
+  t.breakT=0.001;
+  t.fallDir=(p && p.x<0)?-1:1;
+  spawnAutoShatter(t, p, pr);
+}
+function spawnAutoShatter(t, p, pr){
+  if (!p) return;
+  const n=reduce?4:10;
+  const step=TAU/n;
+  for (let i=0;i<n;i++){
+    const a=i*step+rand(-0.08,0.08);
+    bits.push({
+      x:p.x, y:p.y, z:p.z,
+      vx:Math.cos(a)*rand(1.6,3.6), vy:rand(1.4,4.0), vz:Math.sin(a)*rand(0.8,2.4),
+      rot:a, rv:rand(-12,12),
+      life:reduce?0.22:0.7+rand(0,0.35), r:t.r*rand(0.28,0.52),
+      kind:'wedge', a, a2:a+step
+    });
+  }
+  if (!reduce){
+    bits.push({
+      x:p.x, y:p.y-t.r*0.9, z:p.z,
+      vx:rand(-0.5,0.5)+0.4*t.fallDir, vy:rand(0.4,1.1), vz:rand(0.1,0.8),
+      rot:0.15*t.fallDir, rv:rand(4,9)*t.fallDir,
+      life:0.75, r:0.08, kind:'post', len:t.stand||0.5
+    });
+    bits.push({
+      x:p.x, y:p.y, z:p.z,
+      vx:0, vy:0.2, vz:0.1, rot:0, rv:0,
+      life:0.35, r:t.r, kind:'ring'
+    });
+  }
+}
+function drawAutoBreak(tg, p, pr){
+  const k=clamp(tg.breakT,0,1);
+  const fade=reduce ? (1-k) : (k<0.55?1:1-(k-0.55)/0.45);
+  const drop=(reduce?16:92)*k*k;
+  const tilt=(tg.fallDir||1)*k*(reduce?0.18:1.2);
+  const scY=1-k*(reduce?0.2:0.48);
+  const R=tg.r*pr.sc;
+  ctx.save();
+  ctx.globalAlpha=clamp(fade,0,1);
+  // leaning post
+  const gy=groundY(p.x, p.z);
+  const foot=project(p.x, gy, p.z);
+  if (foot && R>2){
+    const nx=pr.sx + Math.sin(tilt)*R*0.9;
+    const ny=pr.sy+drop - R*0.85*scY;
+    ctx.strokeStyle='#2a2428';
+    ctx.lineWidth=Math.max(2, 0.07*pr.sc);
+    ctx.beginPath(); ctx.moveTo(foot.sx, foot.sy); ctx.lineTo(nx, ny); ctx.stroke();
+  }
+  ctx.translate(pr.sx, pr.sy+drop);
+  ctx.rotate(tilt);
+  ctx.scale(1, Math.max(0.12, scY));
+  if (R>=2) drawBullseyeDisc(0, 0, R, 0);
+  ctx.restore();
+  ctx.globalAlpha=1;
+}
+
 function syncAutoScore(){
   const hitsEl=document.getElementById('autoHitsN');
   const niceEl=document.getElementById('autoNiceN');
   if (hitsEl) hitsEl.textContent=String(autoHits);
   if (niceEl) niceEl.textContent=String(autoNice);
+  if (hitsHud && autoMode) hitsHud.textContent=autoCleared()+'/'+TGT.length+' cleared';
 }
 function syncAutoUI(){
   const btn=document.getElementById('btnAuto');
@@ -2334,13 +2564,15 @@ function syncAutoUI(){
     btnF.textContent=autoMode?'Fire':'Aim';
     btnF.setAttribute('aria-label', autoMode?'Hold to fire':'Hold to aim, release to fire');
   }
+  document.body.classList.toggle('auto-on', !!autoMode && mode==='play');
   syncPads();
   syncAutoScore();
+  syncAutoTimer();
 }
 function armAutoFire(src, on){
   if (on) autoHoldSrc.add(src); else autoHoldSrc.delete(src);
   const next=autoHoldSrc.size>0;
-  if (next && !autoHold && autoMode && mode==='play' && !panelOpen && !frogOpen){
+  if (next && !autoHold && autoMode && mode==='play' && !panelOpen && !frogOpen && !autoOver){
     autoHold=true;
     if (reloading<=0 && fireCD<=0){
       if (mag<=0){ if (reserve<=0) reserve=90; startReload(); }
@@ -2358,25 +2590,27 @@ function setAutoMode(on){
   pendingOpen=null;
   autoHold=false; autoHoldSrc.clear();
   cancelHoldAim();
-  if (!autoMode){
-    // Auto-mode holes stay; hit locks clear so Manual can shoot-to-open again.
-    TGT.forEach(t=>{ t.hit=false; });
-    hitCount=0;
-    if (hitsHud) hitsHud.textContent='0/'+TGT.length+' targets hit';
-  }
+  autoTime=0; autoTiming=false; autoOver=false; autoNewBest=false; autoResetT=0;
+  hideRoundCard();
+  restoreTargets();
+  hitCount=0;
+  if (hitsHud) hitsHud.textContent='0/'+TGT.length+' targets hit';
+  discovered.clear();
+  allToast=false;
   if (autoMode){
     closePanel(true);
     closeTimeline();
     poseLock=false;
     autoShots=0; autoHits=0; autoNice=0; autoPanelBlocked=0;
     if (reserve<=0 && mag<=0) reserve=90;
+    bits.length=0; tracers.length=0;
     syncAutoScore();
   }
   syncAutoUI();
   return autoMode;
 }
 function stepAutoFire(){
-  if (!autoMode || !autoHold || mode!=='play' || frogOpen || panelOpen || poseLock) return;
+  if (!autoMode || !autoHold || mode!=='play' || frogOpen || panelOpen || poseLock || autoOver) return;
   pendingOpen=null;
   if (reloading>0 || fireCD>0) return;
   if (mag<=0){
@@ -2398,6 +2632,7 @@ function startPlay(){
   if (ammoEl) ammoEl.classList.add('on');
   syncPads();
   syncAmmo();
+  syncAutoUI();
 }
 
 function showToast(main, sub){
@@ -2686,6 +2921,24 @@ function update(dt, t){
       }
     }
     stepAutoFire();
+    if (autoMode && !poseLock){
+      const dur=reduce?0.16:0.58;
+      for (const tg of TGT){
+        if (tg.breakT>0 && tg.breakT<1) tg.breakT=Math.min(1, tg.breakT+dt/dur);
+      }
+      if (autoTiming && !autoOver){
+        autoTime+=dt;
+        if (autoTime>=AUTO_LIMIT){
+          autoTime=AUTO_LIMIT;
+          finishAutoRound('timesup');
+        }
+      }
+      syncAutoTimer();
+      if (autoOver && autoResetT>0){
+        autoResetT-=dt;
+        if (autoResetT<=0){ autoResetT=0; resetAutoRound(); }
+      }
+    }
     if (mascotTime>0){
       mascotTime-=dt;
       if (mascotTime<=0) setMascot('off');
@@ -2719,7 +2972,7 @@ function update(dt, t){
   }
 
   // aimed-at prompt
-  if (mode==='play' && !panelOpen){
+  if (mode==='play' && !panelOpen && !autoOver){
     let best=null, bd=Infinity;
     if (poseName){ best={name:poseName}; }
     else {
@@ -3180,9 +3433,14 @@ function drawTargets(t){
   const items=TGT.map(tg=>({tg, p:tgtPos(tg,t)})).sort((a,b)=>b.p.z-a.p.z);
   const discs=[];
   for (const {tg,p} of items){
-    if (tg.found) continue;
+    if (tg.found && !autoMode) continue;
+    if (autoMode && tg.cleared && !(tg.breakT>0 && tg.breakT<1)) continue;
     const pr=project(p.x,p.y,p.z);
     if (!pr) continue;
+    if (autoMode && tg.breakT>0 && tg.breakT<1){
+      drawAutoBreak(tg, p, pr);
+      continue;
+    }
     if (tg.jolt) pr.sy += Math.sin(tg.jolt*Math.PI)*3.2;
     drawStand(p, tg.r, pr.sc);
     const R=tg.r*pr.sc;
@@ -3248,6 +3506,7 @@ function drawTargets(t){
 
 function labelSafeTop(){
   const mobile=W<700 || H>W*1.2;
+  if (autoMode && mode==='play') return mobile? 204 : 86;
   return mobile? 92 : 52; // below the skip / HUD on a tall phone
 }
 function ensureLabelsVisible(discs, occluders, placed){
@@ -3319,6 +3578,10 @@ function drawBits(){
       ctx.strokeStyle=`rgba(200,180,150,${clamp(b.life,0,1)})`;
       ctx.lineWidth=Math.max(1, 2*b.life);
       ctx.beginPath(); ctx.arc(0,0,R*(2-b.life),0,TAU); ctx.stroke();
+    } else if (b.kind==='post'){
+      ctx.fillStyle='#2a2428';
+      const pw=Math.max(2, R*0.7), ph=Math.max(8, (b.len||0.5)*pr.sc);
+      ctx.fillRect(-pw/2, 0, pw, ph);
     } else {
       ctx.fillStyle=b.col||'#c41e1e';
       ctx.fillRect(-R, -b.r*0.6*pr.sc, R*2, b.r*1.2*pr.sc);
@@ -3665,15 +3928,61 @@ if (btnAuto){
   btnAuto.addEventListener('pointerdown', ev => { ev.stopPropagation(); unlockAudio(); });
   btnAuto.addEventListener('click', onAuto);
 }
+const btnAgain=document.getElementById('btnAgain');
+if (btnAgain){
+  const onAgain=ev=>{ ev.preventDefault(); ev.stopPropagation(); if (autoMode) resetAutoRound(); };
+  btnAgain.addEventListener('pointerdown', ev => { ev.stopPropagation(); });
+  btnAgain.addEventListener('click', onAgain);
+}
+const roundCardEl=document.getElementById('roundCard');
+if (roundCardEl){
+  roundCardEl.addEventListener('pointerdown', ev => ev.stopPropagation());
+  roundCardEl.addEventListener('click', ev => ev.stopPropagation());
+}
 syncAutoUI();
 if (qs.has('auto')){ startPlay(); setAutoMode(true); }
 
 window.__pov = {
-  get state(){ return { mode, yaw:cam.yaw, pitch:cam.pitch, auto:!!autoMode, autoHold:!!autoHold, autoShots, autoHits, autoNice, autoPanelBlocked, panel:panelOpen, panelId: panelOpen?(pbody.querySelector('#ph')?.textContent||''):null, hits:hitCount, hitIds:TGT.filter(t=>t.hit).map(t=>t.id), discovered:[...discovered], pending:!!pendingOpen, tracers:tracers.length, bits:bits.length, started:mode==='play', ads, adsT, mag, frog:!!frogOpen, mascot:false, muted:!!audioMuted, audio: actx?actx.state:null, audioUnlocked:!!audioUnlocked, foc:FOC, baseFOC, silent:!!(silentEl&&!silentEl.paused), session:(navigator.audioSession&&navigator.audioSession.type)||null, sfxFiles:{shot:!!sfxBufs.shot,hit:!!sfxBufs.hit,reload:!!sfxBufs.reload,nice:!!sfxBufs.nice}, lastSfx:sfxLog.length?sfxLog[sfxLog.length-1]:null, lastShot, flash, recoil, fxHold:!!fxHold, holes:TGT.reduce((n,t)=>n+((t.holes&&t.holes.length)||0),0), debris:bits.length, W, H, dpr }; },
+  get state(){ return { mode, yaw:cam.yaw, pitch:cam.pitch, auto:!!autoMode, autoHold:!!autoHold, autoShots, autoHits, autoNice, autoPanelBlocked, autoTime, autoTiming:!!autoTiming, autoOver:!!autoOver, autoCard, autoBest, autoNewBest:!!autoNewBest, autoResetT, timerText:fmtClock(autoTime), cleared:TGT.filter(t=>t.cleared).map(t=>t.id), clearedN:autoCleared(), accuracy:autoAccuracy(), panel:panelOpen, panelId: panelOpen?(pbody.querySelector('#ph')?.textContent||''):null, hits:hitCount, hitIds:TGT.filter(t=>t.hit).map(t=>t.id), discovered:[...discovered], pending:!!pendingOpen, tracers:tracers.length, bits:bits.length, started:mode==='play', ads, adsT, mag, frog:!!frogOpen, mascot:false, muted:!!audioMuted, audio: actx?actx.state:null, audioUnlocked:!!audioUnlocked, foc:FOC, baseFOC, silent:!!(silentEl&&!silentEl.paused), session:(navigator.audioSession&&navigator.audioSession.type)||null, sfxFiles:{shot:!!sfxBufs.shot,hit:!!sfxBufs.hit,reload:!!sfxBufs.reload,nice:!!sfxBufs.nice}, lastSfx:sfxLog.length?sfxLog[sfxLog.length-1]:null, lastShot, flash, recoil, fxHold:!!fxHold, holes:TGT.reduce((n,t)=>n+((t.holes&&t.holes.length)||0),0), debris:bits.length, W, H, dpr }; },
   start: startPlay,
   setAutoMode,
   toggleAuto(){ return setAutoMode(!autoMode); },
   holdAuto(on){ if (on) armAutoFire('test', true); else { autoHoldSrc.clear(); autoHold=false; } return !!autoHold; },
+  resetRound: resetAutoRound,
+  playAgain: resetAutoRound,
+  expireRound(){ if (!autoMode) setAutoMode(true); if (!autoTiming && autoTime<=0) { autoTime=0; startAutoClock(); } autoTime=AUTO_LIMIT; finishAutoRound('timesup'); },
+  setAutoTime(sec){ autoTime=Math.max(0, Number(sec)||0); if (autoMode && !autoOver && autoTime>0) autoTiming=true; if (autoTime>=AUTO_LIMIT){ autoTime=AUTO_LIMIT; finishAutoRound('timesup'); } syncAutoTimer(); return autoTime; },
+  holdClock(sec){ if (sec!=null) autoTime=Math.max(0, Number(sec)||0); autoTiming=false; syncAutoTimer(); return autoTime; },
+  holdCard(){ autoResetT=0; return !!autoOver; },
+  autoBreak(id){
+    if (!autoMode || autoOver) return false;
+    const t=TGT.find(x=>x.id===id); if(!t || t.cleared) return false;
+    startAutoClock();
+    const p=tgtPos(t,lastT), pr=project(p.x,p.y,p.z);
+    t.hit=true;
+    if (pr) spawnTargetImpact(t,p,pr,pr.sx,pr.sy);
+    beginAutoBreak(t,p,pr);
+    autoHits++; autoShots++; syncAutoScore();
+    if (!autoOver && autoCleared()>=TGT.length) finishAutoRound('complete');
+    return true;
+  },
+  autoClearAll(){
+    if (!autoMode || autoOver) return 0;
+    startAutoClock();
+    let n=0;
+    for (const t of TGT){
+      if (t.cleared) continue;
+      const p=tgtPos(t,lastT), pr=project(p.x,p.y,p.z);
+      t.hit=true;
+      if (pr) spawnTargetImpact(t,p,pr,pr.sx,pr.sy);
+      beginAutoBreak(t,p,pr);
+      autoHits++; autoShots++; n++;
+    }
+    syncAutoScore();
+    if (!autoOver && autoCleared()>=TGT.length) finishAutoRound('complete');
+    return n;
+  },
+  clearBest(){ autoBest=null; autoNewBest=false; try{ localStorage.removeItem(BEST_KEY); }catch(e){} },
   unlockAudio,
   resumeAudio: resumeAudioSync,
   setMuted,
@@ -3794,7 +4103,7 @@ window.__pov = {
   },
   unlockPose(){ poseLock=false; poseName=null; },
   close: closePanel,
-  reset(){ if (autoMode) setAutoMode(false); autoHold=false; autoHoldSrc.clear(); autoShots=0; autoHits=0; autoNice=0; autoPanelBlocked=0; lastNiceAt=0; TGT.forEach(t=>{ t.hit=false; t.found=false; t.shards=[]; t.holes=[]; t.jolt=0; }); bits.length=0; tracers.length=0; pendingOpen=null; hitCount=0; hitsHud.textContent='0/'+TGT.length+' targets hit'; discovered.clear(); allToast=false; poseLock=false; poseName=null; mag=30; reserve=90; reloading=0; ads=0; adsT=0; toggleAds(false); brass.length=0; hitMark=0; flash=0; recoil=0; fxHold=false; fireCD=0; lastShot=null; syncAmmo(); closePanel(true); }
+  reset(){ if (autoMode) setAutoMode(false); autoHold=false; autoHoldSrc.clear(); autoShots=0; autoHits=0; autoNice=0; autoPanelBlocked=0; lastNiceAt=0; autoTime=0; autoTiming=false; autoOver=false; autoNewBest=false; autoResetT=0; hideRoundCard(); restoreTargets(); bits.length=0; tracers.length=0; pendingOpen=null; hitCount=0; hitsHud.textContent='0/'+TGT.length+' targets hit'; discovered.clear(); allToast=false; poseLock=false; poseName=null; mag=30; reserve=90; reloading=0; ads=0; adsT=0; toggleAds(false); brass.length=0; hitMark=0; flash=0; recoil=0; fxHold=false; fireCD=0; lastShot=null; syncAmmo(); syncAutoUI(); closePanel(true); }
 };
 })();
 </script>
