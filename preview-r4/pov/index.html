@@ -6,6 +6,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Jorge Arellano · Data Scientist · Researcher</title>
 <meta name="description" content="Jorge Arellano, data scientist and researcher based in San Diego, California.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jorge Arellano · Data Scientist · Researcher">
+<meta property="og:description" content="Jorge Arellano, data scientist and researcher based in San Diego, California.">
+<meta property="og:url" content="https://jorellano.github.io/preview-r4/pov/">
+<meta property="og:image" content="https://jorellano.github.io/preview-r4/pov/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="A green clown frog with rainbow hair and a polka-dot bow tie.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jorge Arellano · Data Scientist · Researcher">
+<meta name="twitter:description" content="Jorge Arellano, data scientist and researcher based in San Diego, California.">
+<meta name="twitter:image" content="https://jorellano.github.io/preview-r4/pov/assets/og-image.jpg">
+<meta name="twitter:image:alt" content="A green clown frog with rainbow hair and a polka-dot bow tie.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -193,7 +207,7 @@ html.play #aimlock.on{display:block}
 
 /* page mode */
 #page{display:none;position:relative;z-index:2}
-html.page #game,html.page .vig,html.page #title,html.page #hud,html.page #pads,html.page #prompt,html.page #veil,html.page #toast,html.page #ammo,html.page #frogpop{display:none!important}
+html.page #game,html.page .vig,html.page #title,html.page #hud,html.page #pads,html.page #prompt,html.page #veil,html.page #toast,html.page #ammo,html.page #frogpop,html.page #timeline-pop,html.page #btnTime{display:none!important}
 html.page #page{display:block}
 html.page body{overflow:auto}
 html.play,html.play body{overflow:hidden;height:100%;touch-action:none}
@@ -211,6 +225,68 @@ html.play #page{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect
 .proj-index .py{flex:0 0 6.5em;font:700 13px Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
 .proj-index .pn{font:500 16px/1.35 Inter,system-ui,sans-serif}
 .proj-index .pt{margin-left:auto;font:700 11px Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+/* Resume / skills */
+.resume{display:grid;gap:22px}
+.rh{font:700 12px Rajdhani,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.rv{display:grid;grid-template-columns:7.2em 1fr;gap:14px 18px;align-items:start}
+.ry{font:700 11px/1.35 Rajdhani,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);padding-top:4px}
+.rn{font:650 16px/1.3 Inter,system-ui,sans-serif;margin:0 0 4px;color:#f4f1ea}
+.rd{margin:0;color:#c9c5bd;font:15px/1.5 Inter,system-ui,sans-serif}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skills span{padding:7px 12px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line);font:600 13px Rajdhani;letter-spacing:.12em;text-transform:uppercase;color:#d6d1c8}
+.perks{margin-top:0}
+#panel .resume{margin-top:4px}
+#panel .bio{font-size:clamp(18px,2vw,24px);margin-bottom:22px}
+
+/* Timeline */
+#btnTime{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 10px;margin-left:4px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(8,9,16,.5);color:#ffe9c7;cursor:pointer;font:700 11px/1 Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;flex:0 0 auto}
+#btnTime:hover,#btnTime:focus-visible,#btnTime[aria-pressed="true"]{border-color:rgba(255,211,110,.6);box-shadow:0 0 16px -6px rgba(255,211,110,.7);background:rgba(24,18,10,.62)}
+#timeline-pop{position:fixed;inset:0;z-index:35;display:none;align-items:flex-end;justify-content:center;background:rgba(4,5,10,.45);backdrop-filter:blur(6px);padding:0;pointer-events:none}
+html.play:has(#timeline-pop.on) #pads,html.play:has(#timeline-pop.on) #ammo{opacity:0;visibility:hidden;pointer-events:none!important}
+#timeline-pop.on{display:flex;pointer-events:auto}
+.tl-sheet{width:min(680px,100%);max-height:min(72vh,640px);background:#0c0d16;border-radius:18px 18px 0 0;box-shadow:0 0 0 1px var(--line),0 -30px 80px -20px rgba(0,0,0,.8);display:flex;flex-direction:column;padding:18px 20px calc(16px + env(safe-area-inset-bottom,0px));pointer-events:auto}
+@media (min-width:901px){
+  #timeline-pop{align-items:center;padding:24px}
+  .tl-sheet{border-radius:16px;max-height:min(78vh,680px);padding:22px 24px 18px;box-shadow:0 0 0 1px var(--line),0 50px 100px -30px rgba(0,0,0,.9)}
+}
+.tl-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.tl-head h2{font-size:clamp(36px,7vw,56px);margin:0}
+.tl-head .tag{font:700 12px Rajdhani;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+.tl-head .xh{width:40px;height:40px;border-radius:8px;font:700 18px Rajdhani;color:var(--mut);flex:0 0 auto;background:transparent;border:0;cursor:pointer}
+.tl-head .xh:hover{color:#fff;background:rgba(255,255,255,.06)}
+.tl-body{overflow:auto;min-height:0;flex:1}
+.tl-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.tl-foot button{pointer-events:auto;padding:8px 12px;border-radius:6px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:transparent;color:#d6d1c8;font:700 12px Rajdhani;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.tl-foot button:hover{background:rgba(255,211,110,.1);color:#ffe9c7}
+.tl-controls{margin-bottom:18px}
+.tl-years{display:flex;gap:4px;overflow-x:auto;padding-bottom:10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tl-years::-webkit-scrollbar{display:none}
+.tl-years button{flex:0 0 auto;padding:7px 11px;border-radius:999px;border:0;background:transparent;color:var(--mut);font:700 12px Rajdhani,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.tl-years button[aria-selected="true"]{background:rgba(255,211,110,.14);color:#ffe9c7;box-shadow:inset 0 0 0 1px rgba(255,211,110,.45)}
+.tl-scrub{appearance:none;-webkit-appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;margin:0}
+.tl-scrub:focus-visible{outline:none}
+.tl-scrub::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--acc),rgba(255,255,255,.16));border-radius:2px}
+.tl-scrub::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:#ffe9c7;border:0;margin-top:-7px;box-shadow:0 0 16px rgba(255,154,60,.65)}
+.tl-scrub::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--acc),rgba(255,255,255,.16));border-radius:2px;border:0}
+.tl-scrub::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#ffe9c7;border:0;box-shadow:0 0 16px rgba(255,154,60,.65)}
+.tl-track{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl-block{display:grid;grid-template-columns:7.2em 1fr;gap:10px 18px;padding:0 0 22px;position:relative}
+.tl-block:last-child{padding-bottom:0}
+.tl-block .tl-y{font:700 13px/1 Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);padding-top:8px}
+.tl-block ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tl-block a,.tl-item{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding:10px 12px;border-radius:8px;color:#f4f1ea;text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);background:rgba(255,255,255,.02);cursor:pointer;border:0;width:100%;text-align:left;text-transform:none;letter-spacing:normal;font:16px/1.35 Inter,system-ui,sans-serif}
+.tl-block a:hover,.tl-item:hover{background:rgba(255,211,110,.08);color:#ffe9c7}
+.tl-block .tn{flex:1 1 auto;font:500 16px/1.35 Inter,system-ui,sans-serif;text-transform:none;letter-spacing:normal}
+.tl-block .tt{margin-left:auto;font:700 11px Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);flex:0 0 auto}
+.tl-block .td{flex:1 0 100%;margin:0;color:#b9b4ab;font:13px/1.45 Inter,system-ui,sans-serif;text-transform:none;letter-spacing:normal}
+.sheet-tl .tl-block{display:none;grid-template-columns:1fr}
+.sheet-tl .tl-block.on{display:grid}
+.sheet-tl .tl-block .tl-y{padding-top:0;margin-bottom:6px}
+.page-tl .tl-block{border-left:1px solid var(--line);margin-left:8px;padding-left:22px;padding-bottom:26px}
+.page-tl .tl-block .tl-y{position:relative}
+.page-tl .tl-block .tl-y::before{content:"";position:absolute;left:-27px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(255,154,60,.2)}
+.page-tl .tl-block.on a,.page-tl .tl-block.on .tl-item{box-shadow:inset 0 0 0 1px rgba(255,211,110,.4);background:rgba(255,211,110,.06)}
+
 .m .bd .yr,.p-year{font:700 12px/1 Rajdhani,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#c4a27a;margin:0 0 6px}
 .draft-flag{display:inline-block;font:700 11px Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#1a120c;background:rgba(255,211,110,.85);padding:3px 8px;border-radius:4px;margin:0 0 8px}
 .ecom-art{display:flex;align-items:flex-end;justify-content:flex-start;padding:18px;background:linear-gradient(160deg,#1a1614,#0e1016 60%);min-height:140px}
@@ -246,6 +322,11 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
   #hud .bar{justify-content:center;gap:10px}
   #btnMute{width:auto;height:30px;padding:0 8px 0 6px}
   #btnMute .mute-lab{font-size:10px}
+  #btnTime{height:30px;padding:0 8px;font-size:10px}
+  .rv{grid-template-columns:1fr;gap:4px}
+  .ry{padding-top:8px}
+  .tl-sheet{max-height:min(68vh,580px);padding:16px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+  .page-tl .tl-block{grid-template-columns:1fr;padding-left:20px}
   #prompt,#prompt.on,#prompt.low,#prompt.low.on{top:96px!important;bottom:auto!important;left:50%!important;transform:translate(-50%,0)!important}
   #ammo{right:16px;bottom:calc(122px + env(safe-area-inset-bottom,0px))}
   #ammo b{font-size:28px}
@@ -280,6 +361,7 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
   <span>© <span data-year></span> Jorge Arellano</span>
   <span id="hits">0/11 targets hit</span>
   <span class="hints" id="hints"><span><span class="k">Mouse</span>Aim</span><span><span class="k">Hold</span>ADS</span><span><span class="k">Release</span>Fire</span></span>
+  <button type="button" id="btnTime" aria-pressed="false" aria-haspopup="dialog">Timeline</button>
   <button type="button" id="btnMute" aria-label="Sound on" aria-pressed="false" title="Sound on">
     <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h3.2L12 19.2V4.8L7.2 9H4zm11.2 1.05a3.2 3.2 0 0 1 0 3.9l1.5 1.5a5.4 5.4 0 0 0 0-6.9l-1.5 1.5zM17.7 7.1a6.8 6.8 0 0 1 0 9.8l1.55 1.55a9 9 0 0 0 0-12.9L17.7 7.1z"/></svg>
     <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h3.2L12 19.2V4.8L7.2 9H4zm11.5-3.1 1.4 1.4L5.4 19.8l-1.4-1.4 11.5-12.5z"/></svg>
@@ -298,6 +380,22 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
 </div>
 
 <div id="toast" role="status"><span id="tt">All projects discovered</span><small>All 11 targets hit</small></div>
+
+<div id="timeline-pop" role="dialog" aria-modal="true" aria-labelledby="tl-title" hidden>
+  <div class="tl-sheet">
+    <div class="tl-head">
+      <div><div class="tag">History</div><h2 class="A" id="tl-title">Timeline</h2></div>
+      <button type="button" class="xh" id="tl-x" aria-label="Close">✕</button>
+    </div>
+    <div class="tl-body" id="tl-body"></div>
+    <div class="tl-foot">
+      <button type="button" data-jump="about">About</button>
+      <button type="button" data-jump="contact">Contact</button>
+      <button type="button" data-jump="github">GitHub</button>
+    </div>
+  </div>
+</div>
+
 
 
 <div id="frogpop" role="dialog" aria-modal="true" aria-labelledby="frog-say">
@@ -324,6 +422,66 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
       <div class="sub">San Diego, California</div>
     </div>
   </header>
+
+  <section class="scr" id="timeline" aria-labelledby="h-tl"><div class="wrap">
+    <div class="sh"><div><div class="tag">History</div><h2 class="A" id="h-tl">Timeline</h2></div></div>
+    <div class="tl page-tl" id="page-tl">
+      <div class="tl-controls">
+        <div class="tl-years" role="tablist" aria-label="Years, newest first">
+          <button type="button" role="tab" aria-selected="true" data-i="0">2026</button>
+          <button type="button" role="tab" aria-selected="false" data-i="1">2019–2020</button>
+          <button type="button" role="tab" aria-selected="false" data-i="2">2019</button>
+          <button type="button" role="tab" aria-selected="false" data-i="3">2018</button>
+          <button type="button" role="tab" aria-selected="false" data-i="4">2016–2019</button>
+          <button type="button" role="tab" aria-selected="false" data-i="5">2015</button>
+        </div>
+        <input class="tl-scrub" type="range" min="0" max="5" value="0" step="1" aria-label="Scrub years, newest first">
+      </div>
+      <ol class="tl-track">
+        <li class="tl-block on" data-i="0" id="tl-y-2026">
+          <div class="tl-y">2026</div>
+          <ul>
+            <li><a href="#src-guide" data-target="guide"><span class="tn">Roof Guide</span><span class="tt">Web app</span></a></li>
+            <li><a href="#src-measure" data-target="measure"><span class="tn">Roof Measure</span><span class="tt">Web app</span></a></li>
+            <li><a href="#src-ig" data-target="ig"><span class="tn">AI Instagram content</span><span class="tt">Community</span></a></li>
+            <li><a href="#about" data-target="about"><span class="tn">Solar sales</span><span class="tt">Work</span><span class="td">San Diego. Public work from this period includes the tools above and @powerhouse.ray.</span></a></li>
+          </ul>
+        </li>
+        <li class="tl-block" data-i="1" id="tl-y-2019-2020">
+          <div class="tl-y">2019–2020</div>
+          <ul>
+            <li><a href="#src-ecom" data-target="ecom"><span class="tn">E-commerce</span><span class="tt">Notebook · Python</span></a></li>
+          </ul>
+        </li>
+        <li class="tl-block" data-i="2" id="tl-y-2019">
+          <div class="tl-y">2019</div>
+          <ul>
+            <li><a href="#src-titanic" data-target="titanic"><span class="tn">The Titanic</span><span class="tt">Notebook · Python</span></a></li>
+            <li><a href="#src-fmm" data-target="fmm"><span class="tn">Fast Multipole Method</span><span class="tt">Research</span></a></li>
+          </ul>
+        </li>
+        <li class="tl-block" data-i="3" id="tl-y-2018">
+          <div class="tl-y">2018</div>
+          <ul>
+            <li><a href="#src-house" data-target="house"><span class="tn">US House Tweets</span><span class="tt">Dataset</span></a></li>
+          </ul>
+        </li>
+        <li class="tl-block" data-i="4" id="tl-y-2016-2019">
+          <div class="tl-y">2016–2019</div>
+          <ul>
+            <li><a href="#src-kaggle" data-target="kaggle"><span class="tn">Kaggle videos</span><span class="tt">Community</span></a></li>
+            <li><a href="#src-kaggle" data-target="kaggle"><span class="tn">Kaggle Noobs community</span><span class="tt">Community</span><span class="td">Started a Slack channel for new data scientists who use Kaggle. It grew to ~11k members.</span></a></li>
+          </ul>
+        </li>
+        <li class="tl-block" data-i="5" id="tl-y-2015">
+          <div class="tl-y">2015</div>
+          <ul>
+            <li><a href="https://github.com/jorellano" data-target="github" target="_blank" rel="noopener"><span class="tn">GitHub</span><span class="tt">Code</span><span class="td">Public account opened October 2015.</span></a></li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </div></section>
 
   <section class="scr" id="work" aria-labelledby="h-work"><div class="wrap">
     <div class="sh"><div><div class="tag">Missions</div><h2 class="A" id="h-work">Projects, newest first</h2></div></div>
@@ -402,15 +560,41 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
       </div>
       <div>
         <p class="bio">Born and raised in San Diego, California. <em>I found my true passion for data when I studied Economics, Political Science &amp; Math.</em></p>
-        <div class="stats">
-          <div class="st"><span>Machine learning</span><i style="--v:90%"></i><b>90</b></div>
-          <div class="st"><span>High-perf. computing</span><i style="--v:80%"></i><b>80</b></div>
-          <div class="st"><span>NLP</span><i style="--v:75%"></i><b>75</b></div>
-          <div class="st"><span>Data visualization</span><i style="--v:85%"></i><b>85</b></div>
-          <div class="st"><span>Cryptography</span><i style="--v:65%"></i><b>65</b></div>
+        <div class="resume">
+          <div>
+            <h4 class="rh">Selected work</h4>
+            <div class="rv">
+              <div class="ry">2026 — Present</div>
+              <div>
+                <p class="rn">Solar sales</p>
+                <p class="rd">San Diego. Public work from this period includes Roof Guide, Roof Measure, and the @powerhouse.ray AI Instagram channel.</p>
+              </div>
+              <div class="ry">2018</div>
+              <div>
+                <p class="rn">US House tweet research</p>
+                <p class="rd">A project with the SDSU HDMA Center and UCSD, collecting and organizing U.S. House members&rsquo; tweets.</p>
+              </div>
+              <div class="ry">2016 — Present</div>
+              <div>
+                <p class="rn">Kaggle Noobs community</p>
+                <p class="rd">Started a Slack channel for new data scientists who use Kaggle. It grew to ~11k members. Later appeared in public walkthroughs, including Kaggle Days Paris and CareerCon 2019.</p>
+              </div>
+              <div class="ry">2015 — Present</div>
+              <div>
+                <p class="rn">Open work on GitHub</p>
+                <p class="rd">Public account since October 2015. Notebooks, research notes, and the tools above.</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h4 class="rh">From public work</h4>
+            <div class="skills" aria-label="Skills shown in public work"><span>Python</span><span>Machine learning</span><span>NLP</span><span>Data visualization</span><span>Web apps</span></div>
+          </div>
+          <div>
+            <h4 class="rh">Interests</h4>
+            <div class="perks"><span>High-performance computing</span><span>Cryptography</span><span>Blockchain</span><span>Math</span><span>Physics</span><span>Political economy</span><span>Psychology</span><span>Philosophy</span></div>
+          </div>
         </div>
-        <p class="ph">* Stat values are placeholders</p>
-        <div class="perks"><span>Blockchain</span><span>Math</span><span>Physics</span><span>Political economy</span><span>Psychology</span><span>Philosophy</span></div>
       </div>
     </div>
   </div></section>
@@ -452,6 +636,137 @@ const pageMode = qs.has('page');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
 
+/* Timeline (page + play). Defined before the page-mode early return. */
+function selectTimelineYear(root, idx, scroll){
+  if (!root) return;
+  const tabs = [...root.querySelectorAll('.tl-years [data-i]')];
+  const blocks = [...root.querySelectorAll('.tl-block')];
+  const scrub = root.querySelector('.tl-scrub');
+  const max = Math.max(0, tabs.length-1);
+  idx = Math.max(0, Math.min(max, idx|0));
+  tabs.forEach(btn => {
+    const on = Number(btn.dataset.i)===idx;
+    btn.setAttribute('aria-selected', on?'true':'false');
+    if (on && btn.scrollIntoView) btn.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
+  });
+  blocks.forEach(b => b.classList.toggle('on', Number(b.dataset.i)===idx));
+  if (scrub && Number(scrub.value)!==idx) scrub.value = String(idx);
+  if (scroll){
+    const on = blocks.find(b => Number(b.dataset.i)===idx);
+    if (on && root.classList.contains('page-tl')) on.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  root.dataset.i = String(idx);
+}
+function bindTimeline(root, mode){
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+  const scrub = root.querySelector('.tl-scrub');
+  root.querySelectorAll('.tl-years [data-i]').forEach(btn => {
+    btn.addEventListener('click', ev => {
+      ev.preventDefault();
+      selectTimelineYear(root, Number(btn.dataset.i), mode==='page');
+    });
+  });
+  if (scrub){
+    const go = () => selectTimelineYear(root, Number(scrub.value), mode==='page');
+    scrub.addEventListener('input', go);
+    scrub.addEventListener('change', go);
+  }
+  root.addEventListener('click', ev => {
+    const a = ev.target.closest('[data-target]');
+    if (!a || !root.contains(a)) return;
+    const id = a.getAttribute('data-target');
+    if (mode==='page' || document.documentElement.classList.contains('page')){
+      if (id==='github') return; // normal external link
+      ev.preventDefault();
+      const href = a.getAttribute('href');
+      if (href && href.startsWith('#')){
+        const el = document.querySelector(href);
+        if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        try{ history.replaceState(null,'',href); }catch(e){}
+      }
+      return;
+    }
+    ev.preventDefault();
+    ev.stopPropagation();
+    closeTimeline();
+    if (window.__pov && typeof __pov.openTarget==='function') __pov.openTarget(id);
+  });
+}
+function ensurePlayTimeline(){
+  const body = document.getElementById('tl-body');
+  const src = document.getElementById('page-tl');
+  if (!body || !src) return null;
+  let clone = document.getElementById('play-tl');
+  if (!clone){
+    clone = src.cloneNode(true);
+    clone.id = 'play-tl';
+    clone.classList.remove('page-tl');
+    clone.classList.add('sheet-tl');
+    clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    clone.removeAttribute('data-bound');
+    clone.querySelectorAll('[data-bound]').forEach(el => el.removeAttribute('data-bound'));
+    body.append(clone);
+    bindTimeline(clone, 'play');
+  }
+  return clone;
+}
+function openTimeline(idx){
+  const pop = document.getElementById('timeline-pop');
+  const btn = document.getElementById('btnTime');
+  if (!pop) return;
+  const root = ensurePlayTimeline();
+  if (idx==null) idx = root && root.dataset.i!=null ? Number(root.dataset.i) : 0;
+  selectTimelineYear(root, idx, false);
+  pop.hidden = false;
+  pop.classList.add('on');
+  if (btn) btn.setAttribute('aria-pressed','true');
+  document.getElementById('tl-x')?.focus();
+}
+function closeTimeline(){
+  const pop = document.getElementById('timeline-pop');
+  const btn = document.getElementById('btnTime');
+  if (pop){ pop.classList.remove('on'); pop.hidden = true; }
+  if (btn){ btn.setAttribute('aria-pressed','false'); }
+}
+function setupTimelines(){
+  bindTimeline(document.getElementById('page-tl'), 'page');
+  const pop = document.getElementById('timeline-pop');
+  const btn = document.getElementById('btnTime');
+  const x = document.getElementById('tl-x');
+  if (btn){
+    btn.addEventListener('pointerdown', ev => ev.stopPropagation());
+    btn.addEventListener('click', ev => {
+      ev.preventDefault(); ev.stopPropagation();
+      if (pop && pop.classList.contains('on')) closeTimeline();
+      else openTimeline();
+    });
+  }
+  if (x) x.addEventListener('click', ev => { ev.stopPropagation(); closeTimeline(); });
+  if (pop){
+    pop.addEventListener('click', ev => { if (ev.target===pop) closeTimeline(); });
+    pop.addEventListener('pointerdown', ev => ev.stopPropagation());
+    pop.addEventListener('click', ev => {
+      const j = ev.target.closest('[data-jump]');
+      if (!j) return;
+      ev.preventDefault(); ev.stopPropagation();
+      closeTimeline();
+      const id = j.getAttribute('data-jump');
+      if (document.documentElement.classList.contains('page')){
+        const el = document.getElementById(id==='github'?'': (id==='about'?'about':'contact'));
+        if (id==='github') window.open('https://github.com/jorellano','_blank','noopener');
+        else if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        return;
+      }
+      if (window.__pov && typeof __pov.openTarget==='function') __pov.openTarget(id);
+    });
+  }
+  document.addEventListener('keydown', ev => {
+    if (ev.key==='Escape' && pop && pop.classList.contains('on')) closeTimeline();
+  });
+}
+
+
 const formEl = document.getElementById('contact-form');
 const formSlot = document.getElementById('form-slot');
 function parkForm(){ formSlot.appendChild(formEl); }
@@ -465,10 +780,12 @@ if (pageMode){
   parkForm();
   document.getElementById('skip').href = './';
   document.getElementById('skip').textContent = 'Play the range';
+  setupTimelines();
   return;
 }
 
 root.classList.add('play');
+setupTimelines();
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -775,7 +1092,14 @@ try{
    License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
    Real outdoor close recording of a Colt M4A1 SOCOM, 5.56×45mm NATO.
    Trimmed, faded, and normalized from the official HQ preview. */
-const SFX_URLS={ shot:'assets/sfx-shot.mp3', hit:'assets/sfx-hit.mp3', reload:'assets/sfx-reload.mp3' };
+/* Hit: "MetalGong 01.wav" by Department64 (Freesound 547282).
+   https://freesound.org/people/Department64/sounds/547282/
+   License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+   Close sheet-metal impact. Official HQ preview, pitched down slightly,
+   EQ'd for low weight, faded to about 0.9 s, and peak-normalized to sit
+   under the gunshot. (A heavier steel-plate/gong clang than the v11 ping.)
+   Alternates (also CC0) are documented in sfx-sources/steel-clang-candidates.txt. */
+const SFX_URLS={ shot:'assets/sfx-shot.mp3', hit:'assets/sfx-hit.mp3?v=13', reload:'assets/sfx-reload.mp3' };
 const sfxRaw={}, sfxBufs={};
 const sfxLog=[];
 let silentEl=null;
@@ -941,34 +1265,46 @@ function biquad(type, freq, q){
   if (q!=null) f.Q.value=q;
   return f;
 }
-function playBuf(name, rate){
+function playBuf(name, rate, when, gain){
   if (!actx || !sfxBufs[name] || !master) return false;
   try{
     const src=actx.createBufferSource();
     src.buffer=sfxBufs[name];
     src.playbackRate.value=rate||1;
-    src.connect(master);
-    src.start(0);
+    const g=actx.createGain();
+    g.gain.value=(gain==null?1:gain);
+    src.connect(g); g.connect(master);
+    const t0=actx.currentTime;
+    const startAt=Math.max(t0, when==null?t0:when);
+    src.start(startAt);
     return true;
   }catch(e){ return false; }
 }
-function playHtmlSfx(name, rate){
+function playHtmlSfx(name, rate, gain){
   try{
     const a=new Audio(SFX_URLS[name]);
     a.playsInline=true;
     a.setAttribute('playsinline','');
     if (rate && rate!==1) a.playbackRate=rate;
+    if (gain!=null) a.volume=Math.max(0, Math.min(1, gain));
     const p=a.play();
     if (p && p.catch) p.catch(()=>{});
     return true;
   }catch(e){ return false; }
 }
-function playSfx(name, rate, synth){
+function playSfx(name, rate, synth, when, gain){
   resumeAudioSync();
   if (audioMuted) return 'muted';
-  if (actx && actx.state!=='suspended' && actx.state!=='interrupted' && playBuf(name, rate)) return 'webaudio-file';
+  const delayMs=when && actx ? Math.max(0, (when-actx.currentTime)*1000) : 0;
+  if (actx && actx.state!=='suspended' && actx.state!=='interrupted' && playBuf(name, rate, when, gain)) return 'webaudio-file';
   if (actx && actx.state==='running' && synth){ synth(); return 'webaudio-synth'; }
-  if (SFX_URLS[name] && playHtmlSfx(name, rate)) return 'html-audio';
+  if (SFX_URLS[name]){
+    if (delayMs>5){
+      setTimeout(()=>{ if (!audioMuted) playHtmlSfx(name, rate, gain); }, delayMs);
+      return 'html-audio';
+    }
+    if (playHtmlSfx(name, rate, gain)) return 'html-audio';
+  }
   if (actx && synth){ synth(); return 'webaudio-synth-anyway'; }
   return 'failed';
 }
@@ -1025,19 +1361,29 @@ function playShotSynth(pitch){
     src.start(t1); src.stop(t1+0.08);
   });
 }
-function playHitSynth(p){
-  const t0=actx.currentTime+0.001;
-  const n=actx.createBufferSource(); n.buffer=noiseBuf(0.03); n.playbackRate.value=p;
-  const hp=biquad('highpass', 1800*p, 0.8);
-  const g=envGain(t0, 0.0003, 0.014, 0.16);
-  n.connect(hp); hp.connect(g); g.connect(master);
-  n.start(t0); n.stop(t0+0.03);
-  const o=actx.createOscillator(); o.type='sine';
-  o.frequency.setValueAtTime(220*p, t0);
-  o.frequency.exponentialRampToValueAtTime(80*p, t0+0.05);
-  const tg=envGain(t0, 0.0006, 0.045, 0.14);
-  o.connect(tg); tg.connect(master);
-  o.start(t0); o.stop(t0+0.07);
+function playHitSynth(p, when){
+  const t0=(when==null?actx.currentTime:Math.max(actx.currentTime, when))+0.001;
+  // Steel-plate fallback: a short strike plus inharmonic partials in the
+  // 1.8–4 kHz band, decaying over about 0.65 s. Gain stays modest so it
+  // does not clip against the gunshot.
+  const tick=actx.createBufferSource(); tick.buffer=noiseBuf(0.02); tick.playbackRate.value=p;
+  const thp=biquad('highpass', 1800*p, 0.9);
+  const tbp=biquad('bandpass', 2800*p, 1.2);
+  const tg=envGain(t0, 0.0002, 0.012, 0.10);
+  tick.connect(thp); thp.connect(tbp); tbp.connect(tg); tg.connect(master);
+  tick.start(t0); tick.stop(t0+0.02);
+  // Inharmonic ratios, not a harmonic series — closer to a struck plate.
+  const modes=[[1880,0.70,0.055],[2310,0.64,0.070],[2560,0.60,0.080],[2790,0.50,0.048],[3240,0.44,0.032],[3910,0.38,0.028]];
+  modes.forEach(([f,dec,vol])=>{
+    const o=actx.createOscillator(); o.type='sine';
+    o.frequency.value=f*p;
+    const g=actx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0+0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0+dec);
+    o.connect(g); g.connect(master);
+    o.start(t0); o.stop(t0+dec+0.02);
+  });
 }
 function playReloadSynth(pitch){
   const t0=actx.currentTime+0.002;
@@ -1076,20 +1422,30 @@ function playReloadSynth(pitch){
   o3.connect(og3); og3.connect(master);
   o3.start(t3+0.07); o3.stop(t3+0.12);
 }
-function playShot(hit){
+function hitDelaySec(dist){
+  // 60 ms on a close target (~6 m), 120 ms on a far one (~30 m).
+  const d=Math.max(0, +dist||0);
+  const k=Math.max(0, Math.min(1, (d-6)/(30-6)));
+  return 0.06 + k*0.06;
+}
+function playShot(hit, dist){
   resumeAudioSync();
-  if (audioMuted){ noteSfx('shot', {hit:!!hit, via:'muted'}); return; }
+  if (audioMuted){ noteSfx('shot', {hit:!!hit, via:'muted', dist:dist||null}); return; }
   const pitch=0.97+Math.random()*0.07;
   const via=playSfx('shot', pitch, ()=>playShotSynth(pitch));
-  noteSfx('shot', {hit:!!hit, via, pitch});
-  if (hit) setTimeout(()=>playHit(pitch), 30);
+  const delay=hit?hitDelaySec(dist):null;
+  noteSfx('shot', {hit:!!hit, via, pitch, dist:dist||null, pingDelay:delay});
+  if (hit) playHit(null, dist);
 }
-function playHit(pitch){
+function playHit(pitch, dist){
   resumeAudioSync();
-  if (audioMuted) return;
-  const p=pitch||1;
-  const via=playSfx('hit', p, ()=>playHitSynth(p));
-  noteSfx('hit', {via});
+  const delay=hitDelaySec(dist);
+  // Slight per-hit pitch variation, independent of the gunshot take.
+  const p=(pitch==null)?(0.97+Math.random()*0.08):pitch;
+  if (audioMuted){ noteSfx('hit', {via:'muted', pitch:p, delay, dist:dist||null}); return; }
+  const when=(actx?actx.currentTime:0)+delay;
+  const via=playSfx('hit', p, ()=>playHitSynth(p, when), when, 0.62);
+  noteSfx('hit', {via, pitch:p, delay, dist:dist||null});
 }
 function playReload(){
   resumeAudioSync();
@@ -1276,13 +1632,16 @@ function tryShoot(kind, sx, sy){
     holeY=hit.pr.sy-hole.v*hit.pr.sc;
     dist=Math.hypot(holeX-aimX, holeY-aimY);
   }
+  const range=hit?Math.hypot(hit.p.x, hit.p.z):null;
   lastShot={
     kind:scoped?'ads':'hip', hit:!!hit, id:hit?hit.t.id:null,
     aimX, aimY, holeX, holeY, dist,
+    range,
+    pingDelay:hit?hitDelaySec(range):null,
     boardR:hit?hit.rr:null, aimOff:hit?hit.d:null,
     yaw:cam.yaw, pitch:cam.pitch, foc:FOC, ads, W, H, dpr
   };
-  playShot(!!hit);
+  playShot(!!hit, range);
   // Subtle camera kick after the ray is resolved, skipped when a test holds FX
   // so the hole stays under the reticle. Viewmodel recoil still applies.
   if (!fxHold){
@@ -1332,6 +1691,7 @@ function maybeAll(){
 
 function openPanel(st){
   if (!st || panelOpen) return;
+  closeTimeline();
   cancelHoldAim();
   panelOpen=true;
   st.found=true;
@@ -1421,7 +1781,6 @@ function openPanel(st){
     const wrap=document.createElement('div');
     const clone=document.getElementById('src-about').cloneNode(true); clone.id='';
     wrap.append(clone); pbody.append(wrap);
-    requestAnimationFrame(()=>wrap.querySelectorAll('.st i').forEach((i,k)=>{i.style.setProperty('--go',0); setTimeout(()=>i.style.setProperty('--go',1),80+k*90)}));
   } else if (st.id==='contact'){
     const clone=document.getElementById('src-contact').cloneNode(true); clone.id='';
     pbody.append(clone);
@@ -2544,6 +2903,23 @@ window.__pov = {
   underReticle(){ const h=boardHitAt(W/2,H/2); return h?{id:h.t.id,d:h.d,r:h.rr}:null; },
   get lastShot(){ return lastShot; },
   labels(){ return lastLabels.slice(); },
+  openTarget(id){
+    const t=TGT.find(x=>x.id===id); if(!t) return false;
+    closeTimeline();
+    closePanel(true);
+    this.aimAt(id,0,0);
+    openPanel(t);
+    return true;
+  },
+  openTimeline,
+  closeTimeline,
+  scrubYear(i){ const root=ensurePlayTimeline(); if(root){ openTimeline(i); selectTimelineYear(root,i,false);} },
+  get timeline(){
+    const pop=document.getElementById('timeline-pop');
+    const root=document.getElementById('play-tl')||document.getElementById('page-tl');
+    return { open:!!(pop&&pop.classList.contains('on')), year: root&&root.dataset.i!=null?Number(root.dataset.i):0 };
+  },
+
   targetScreen(id){
     const t=TGT.find(x=>x.id===id); if(!t) return null;
     const p=tgtPos(t,lastT); const pr=project(p.x,p.y,p.z);
