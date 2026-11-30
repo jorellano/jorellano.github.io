@@ -1,1 +1,16 @@
-node_modules
+# Dependencies
+node_modules/
+
+# OS junk
+.DS_Store
+*.webarchive
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.db
+*.jsonl
+config.py
+credentials*
+__pycache__/
