@@ -49,6 +49,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .start{margin-top:6vh;font:700 clamp(16px,1.5vw,20px) Rajdhani;letter-spacing:.5em;text-transform:uppercase;color:#fff;animation:pulse 2.2s ease-in-out infinite;padding:12px 24px}
 .start i{display:block;width:120px;height:1px;margin:12px auto 0;background:linear-gradient(90deg,transparent,#fff,transparent)}
 @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+body:has(#veil.on) .skip{visibility:hidden;pointer-events:none}
 .skip{position:fixed;top:14px;right:16px;z-index:60;font:700 12px Rajdhani;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:rgba(5,6,12,.6);backdrop-filter:blur(8px)}
 .skip:hover{color:#fff}
 /* play HUD */
@@ -241,29 +242,73 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .obj li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px;border-radius:8px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line)}
 .obj b{font:400 22px Anton;letter-spacing:.02em;color:var(--sun3);white-space:nowrap;flex:0 0 auto}
 .obj span{color:#c9c5bd;font-size:14px;align-self:center;text-align:right}
-/* US House Tweets case-study panel + skip-to-page card.
-   Paste into the existing <style> block (for example after the .obj rules). */
-.house-rs{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin-top:36px}
-.house-rs .house-card-copy p{color:#c9c5bd;max-width:36em}
-#panel .house-study p.blurb{color:#d6d1c8;margin-bottom:16px;max-width:38em}
-#panel .house-study .obj{margin:4px 0 20px}
-.house-chart{margin:0}
-.house-chart figcaption,#panel .house-chart figcaption{font:600 13px/1.4 Rajdhani,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
-.house-bars{display:grid;gap:7px}
-.house-bar{display:grid;grid-template-columns:minmax(92px,32%) 1fr auto;gap:10px;align-items:center}
-.house-bar-lab{font:600 13px/1.2 Inter,system-ui,sans-serif;color:#e8e4dc;text-align:right}
-.house-bar-track{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
-.house-bar-fill{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--sun2),var(--sun3))}
-.house-bar-n{font:700 12px/1 Rajdhani,sans-serif;letter-spacing:.04em;color:#c9c6d4;min-width:4.8em}
-#panel .house-chart{margin-top:8px}
-@media (max-width:700px){
-  .house-rs,#panel .house-study .house-grid{grid-template-columns:1fr;gap:22px}
-  .house-bar{grid-template-columns:minmax(72px,30%) 1fr auto}
+/* US House Tweets analysis panel — Spend Lab rhythm, party colors distinct */
+.house-study{margin:0;max-width:100%;min-width:0}
+#work .house-study{margin:28px 0 8px;padding:28px 26px;border-radius:16px;background:#0c0d16;box-shadow:0 0 0 1px var(--line)}
+.house-study .yr{font:700 12px/1 Rajdhani,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#c4a27a;margin:0 0 8px}
+#panel .house-study{margin:0;padding:0;background:transparent;box-shadow:none}
+#panel:has(.house-study){padding:26px 32px 20px}
+#panel:has(.house-study) h2{font-size:clamp(36px,5vw,56px);margin-bottom:10px}
+.house-study>h3{font:400 28px Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;margin:0 0 10px}
+#panel .house-study>h3,#panel .house-study .yr{display:none}
+.house-lead{color:#d6d1c8;font:16px/1.5 Inter,system-ui,sans-serif;margin:0 0 8px;max-width:38em}
+.house-credit{font:500 14px/1.55 Inter,system-ui,sans-serif;color:#b9b4ab;letter-spacing:.01em;margin:0 0 16px;max-width:38em;text-wrap:pretty}
+.house-hero{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin:0 0 14px}
+.house-total{font:400 clamp(40px,6.4vw,68px)/.9 Anton,Impact,sans-serif;letter-spacing:.01em;color:var(--sun3)}
+.house-split{font:700 13px/1.4 Rajdhani,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.house-split b{color:#f4f1ea;font-weight:700}
+.house-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
+@media (min-width:800px){
+  .house-facts,#panel .house-facts{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-#panel .house-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-.house-credit,#panel .house-study .house-credit{font:500 14px/1.55 Inter,system-ui,sans-serif;color:#b9b4ab;letter-spacing:.01em;margin:10px 0 4px;max-width:38em;text-wrap:pretty}
-#src-house .house-credit{margin-top:-4px;margin-bottom:16px}
-#panel .house-study .house-credit{margin:0 0 14px}
+.house-fact{padding:10px 12px 8px;border-radius:10px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.house-fact span{display:block;font:700 11px Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.house-fact b{display:block;font:400 22px/1.05 Anton,Impact,sans-serif;color:var(--sun3);letter-spacing:.01em}
+.house-fact i{display:block;font:500 12px/1.35 Inter,system-ui,sans-serif;color:#d6d1c8;font-style:normal;margin-top:3px}
+.house-cols{display:grid;grid-template-columns:1fr;gap:16px;min-width:0;margin:0 0 16px}
+@media (min-width:800px){
+  .house-cols,#panel .house-cols{grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+}
+.house-chart{margin:0;padding:14px 14px 10px;border-radius:12px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.house-chart figcaption{font:700 12px Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 12px}
+.house-chart ol{list-style:none;display:grid;gap:7px;margin:0;padding:0}
+.house-chart li{display:grid;grid-template-columns:2.6em 1fr auto;gap:10px;align-items:center;min-width:0}
+.house-chart .lab{font:700 12px Rajdhani,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);text-align:right}
+.house-chart .track{display:flex;height:9px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;min-width:0}
+.house-chart .bar{display:block;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,var(--sun2),var(--sun3));flex:0 0 auto}
+.house-chart li.peak .bar{background:linear-gradient(90deg,var(--sun1),var(--sun2) 40%,var(--sun3))}
+.house-chart li.partial .bar{background:linear-gradient(90deg,#c4a27a,var(--sun3))}
+.house-chart .n{font:700 12px/1 Rajdhani,sans-serif;letter-spacing:.04em;color:#e8e4dc;min-width:4.8em;font-variant-numeric:tabular-nums}
+.house-chart li.peak .n{color:var(--sun3)}
+.house-chart .seg{display:block;height:100%;flex:0 0 auto}
+.house-chart .seg.d{background:#5ad2ff}
+.house-chart .seg.r{background:#ff4d7d}
+.house-chart .seg.u{background:#c4a27a}
+.house-legend{display:flex;flex-wrap:wrap;gap:10px 14px;margin:10px 0 0;padding:0;list-style:none}
+.house-legend li{font:700 11px Rajdhani,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:6px}
+.house-legend i{width:8px;height:8px;border-radius:99px;display:block}
+.house-legend i.d{background:#5ad2ff}
+.house-legend i.r{background:#ff4d7d}
+.house-tags .lab{font-size:11px;letter-spacing:.04em;text-transform:none;text-align:left}
+.house-tags ol{gap:6px}
+.house-tags li{grid-template-columns:7.2em 1fr auto}
+.house-tags.d .bar{background:#5ad2ff}
+.house-tags.r .bar{background:#ff4d7d}
+.house-hours{padding:14px 14px 8px}
+.house-hours .clock{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;align-items:end;height:88px;margin:0 0 6px}
+.house-hours .hb{display:block;width:100%;border-radius:2px 2px 0 0;background:linear-gradient(180deg,var(--sun1),var(--sun2));min-height:2px}
+.house-hours .hb.peak{background:linear-gradient(180deg,var(--sun3),var(--sun1))}
+.house-hours .hlab{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;margin:0}
+.house-hours .hlab span{font:700 9px/1 Rajdhani,sans-serif;letter-spacing:.04em;color:var(--mut);text-align:center}
+.house-hours .hlab span:empty{visibility:hidden}
+.house-note{font:500 13px/1.45 Inter,system-ui,sans-serif;color:var(--mut);margin:4px 0 0}
+@media (max-width:700px){
+  .house-facts,#panel .house-facts{grid-template-columns:1fr 1fr}
+  .house-chart li{grid-template-columns:2.4em 1fr auto;gap:8px}
+  .house-tags li{grid-template-columns:6.2em 1fr auto;gap:8px}
+  .house-total{font-size:44px}
+  #panel:has(.house-study){padding:22px 20px 16px}
+}
 .pf{display:grid;grid-template-columns:5fr 7fr;gap:36px;align-items:start}
 .card{padding:28px 26px;border-radius:16px;background:linear-gradient(180deg,rgba(255,154,60,.10),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px var(--line)}
 .card .cls{font:700 12px Rajdhani;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:12px;line-height:1.45;text-wrap:balance}
@@ -772,34 +817,118 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
     </div>
     <p style="max-width:540px;color:#c9c5bd;margin:14px 0 0">In 2016, I started a Slack channel for new data scientists who use Kaggle. It grew to ~11k members.</p>
 
-    <div class="rs house-rs" id="src-house">
-  <div class="house-card-copy">
-    <div class="yr">2018</div>
-    <h3 class="A">US House Tweets</h3>
-    <p>A 2018 project that scrapes and formats US House members&rsquo; tweets into per-state, per-district CSVs. The roadmap was scrape, then CSV, a database, and a clean pass.</p>
-    <p class="house-credit">In collaboration with the SDSU HDMA Center and UCSD (2018).</p>
-    <ul class="obj">
-      <li><b>1,305,439</b><span>tweet rows in the member CSVs</span></li>
-      <li><b>423</b><span>member files, across 50 states</span></li>
-      <li><b>2008&ndash;2018</b><span>dates found in the CSVs</span></li>
-    </ul>
-  </div>
-  <figure class="house-chart" aria-labelledby="house-chart-cap">
-    <figcaption id="house-chart-cap">Tweets per state, counted from the project&rsquo;s member CSVs. The ten states with the most tweets; the other 40 states add 562,397.</figcaption>
-    <div class="house-bars" role="list">
-          <div class="house-bar" role="listitem"><span class="house-bar-lab">California</span><span class="house-bar-track"><span class="house-bar-fill" style="width:100.00%"></span></span><span class="house-bar-n">176,110</span></div>
-          <div class="house-bar" role="listitem"><span class="house-bar-lab">Texas</span><span class="house-bar-track"><span class="house-bar-fill" style="width:67.11%"></span></span><span class="house-bar-n">118,180</span></div>
-          <div class="house-bar" role="listitem"><span class="house-bar-lab">Florida</span><span class="house-bar-track"><span class="house-bar-fill" style="width:57.80%"></span></span><span class="house-bar-n">101,791</span></div>
-          <div class="house-bar" role="listitem"><span class="house-bar-lab">New York</span><span class="house-bar-track"><span class="house-bar-fill" style="width:42.78%"></span></span><span class="house-bar-n">75,342</span></div>
-          <div class="house-bar" role="listitem"><span class="house-bar-lab">Illinois</span><span class="house-bar-track"><span class="house-bar-fill" style="width:39.48%"></span></span><span class="house-bar-n">69,523</span></div>
-          <div class="house-bar" role="listitem"><span class="house-bar-lab">Ohio</span><span class="house-bar-track"><span class="house-bar-fill" style="width:32.32%"></span></span><span class="house-bar-n">56,920</span></div>
-          <div class="house-bar" role="listitem"><span class="house-bar-lab">Michigan</span><span class="house-bar-track"><span class="house-bar-fill" style="width:21.99%"></span></span><span class="house-bar-n">38,730</span></div>
-          <div class="house-bar" role="listitem"><span class="house-bar-lab">Pennsylvania</span><span class="house-bar-track"><span class="house-bar-fill" style="width:20.37%"></span></span><span class="house-bar-n">35,876</span></div>
-          <div class="house-bar" role="listitem"><span class="house-bar-lab">New Jersey</span><span class="house-bar-track"><span class="house-bar-fill" style="width:20.10%"></span></span><span class="house-bar-n">35,391</span></div>
-          <div class="house-bar" role="listitem"><span class="house-bar-lab">Washington</span><span class="house-bar-track"><span class="house-bar-fill" style="width:19.98%"></span></span><span class="house-bar-n">35,179</span></div>
-    </div>
-  </figure>
-</div>
+    <article class="house-study" id="src-house">
+      <div class="yr">2018</div>
+      <h3>US House Tweets</h3>
+      <p class="house-lead">In 2018, with the SDSU HDMA Center and UCSD, I collected official tweets from U.S. House members and measured how the chamber posted for a decade.</p>
+      <div class="house-hero">
+        <div class="house-total">1,262,873</div>
+        <div class="house-split"><b>unique tweets</b> from 421 member accounts</div>
+      </div>
+      <div class="house-facts">
+        <div class="house-fact"><span>Years</span><b>2008–2018</b></div>
+        <div class="house-fact"><span>Median per member</span><b>2,271</b></div>
+        <div class="house-fact"><span>Most active</span><b>@RosLehtinen</b><i>25,681 tweets</i></div>
+        <div class="house-fact"><span>Busiest day</span><b>Jan 30, 2018</b><i>State of the Union, 3,070</i></div>
+      </div>
+      <div class="house-cols">
+        <figure class="house-chart">
+          <figcaption>Tweets per year</figcaption>
+          <ol>
+            <li><span class="lab">’08</span><span class="track"><span class="bar" style="--w:0.16%"></span></span><span class="n">424</span></li>
+            <li><span class="lab">’09</span><span class="track"><span class="bar" style="--w:5.29%"></span></span><span class="n">14,014</span></li>
+            <li><span class="lab">’10</span><span class="track"><span class="bar" style="--w:10.15%"></span></span><span class="n">26,875</span></li>
+            <li><span class="lab">’11</span><span class="track"><span class="bar" style="--w:28.08%"></span></span><span class="n">74,362</span></li>
+            <li><span class="lab">’12</span><span class="track"><span class="bar" style="--w:32.75%"></span></span><span class="n">86,732</span></li>
+            <li><span class="lab">’13</span><span class="track"><span class="bar" style="--w:56.06%"></span></span><span class="n">148,436</span></li>
+            <li><span class="lab">’14</span><span class="track"><span class="bar" style="--w:55.58%"></span></span><span class="n">147,169</span></li>
+            <li><span class="lab">’15</span><span class="track"><span class="bar" style="--w:62.44%"></span></span><span class="n">165,332</span></li>
+            <li><span class="lab">’16</span><span class="track"><span class="bar" style="--w:64.19%"></span></span><span class="n">169,978</span></li>
+            <li class="peak"><span class="lab">’17</span><span class="track"><span class="bar" style="--w:100%"></span></span><span class="n">264,799 peak</span></li>
+            <li class="partial"><span class="lab">’18</span><span class="track"><span class="bar" style="--w:62.22%"></span></span><span class="n">164,750 partial</span></li>
+          </ol>
+        </figure>
+        <figure class="house-chart">
+          <figcaption>Party split over time</figcaption>
+          <ol>
+            <li><span class="lab">’08</span><span class="track"><span class="seg d" style="width:0.04%"></span><span class="seg r" style="width:0.12%"></span></span><span class="n">424</span></li>
+            <li><span class="lab">’09</span><span class="track"><span class="seg d" style="width:0.94%"></span><span class="seg r" style="width:4.35%"></span></span><span class="n">14,014</span></li>
+            <li><span class="lab">’10</span><span class="track"><span class="seg d" style="width:2.72%"></span><span class="seg r" style="width:7.43%"></span></span><span class="n">26,875</span></li>
+            <li><span class="lab">’11</span><span class="track"><span class="seg d" style="width:9.38%"></span><span class="seg r" style="width:18.70%"></span></span><span class="n">74,362</span></li>
+            <li><span class="lab">’12</span><span class="track"><span class="seg d" style="width:13.91%"></span><span class="seg r" style="width:18.85%"></span></span><span class="n">86,732</span></li>
+            <li><span class="lab">’13</span><span class="track"><span class="seg d" style="width:25.69%"></span><span class="seg r" style="width:30.37%"></span></span><span class="n">148,436</span></li>
+            <li><span class="lab">’14</span><span class="track"><span class="seg d" style="width:27.40%"></span><span class="seg r" style="width:28.18%"></span></span><span class="n">147,169</span></li>
+            <li><span class="lab">’15</span><span class="track"><span class="seg d" style="width:30.99%"></span><span class="seg r" style="width:31.45%"></span></span><span class="n">165,332</span></li>
+            <li><span class="lab">’16</span><span class="track"><span class="seg d" style="width:32.48%"></span><span class="seg r" style="width:31.71%"></span></span><span class="n">169,978</span></li>
+            <li class="peak"><span class="lab">’17</span><span class="track"><span class="seg d" style="width:59.58%"></span><span class="seg r" style="width:40.17%"></span><span class="seg u" style="width:0.25%"></span></span><span class="n">264,799</span></li>
+            <li class="partial"><span class="lab">’18</span><span class="track"><span class="seg d" style="width:35.50%"></span><span class="seg r" style="width:26.55%"></span><span class="seg u" style="width:0.17%"></span></span><span class="n">164,750</span></li>
+          </ol>
+          <ul class="house-legend" aria-label="Party colors">
+            <li><i class="d"></i> Democratic offices</li>
+            <li><i class="r"></i> Republican offices</li>
+          </ul>
+        </figure>
+      </div>
+      <div class="house-cols">
+        <figure class="house-chart house-tags r">
+          <figcaption>Top hashtags, Republican offices</figcaption>
+          <ol>
+            <li><span class="lab">#tcot</span><span class="track"><span class="bar" style="--w:100%"></span></span><span class="n">13,998</span></li>
+            <li><span class="lab">#obamacare</span><span class="track"><span class="bar" style="--w:82.46%"></span></span><span class="n">11,543</span></li>
+            <li><span class="lab">#taxreform</span><span class="track"><span class="bar" style="--w:39.84%"></span></span><span class="n">5,577</span></li>
+            <li><span class="lab">#smallbiz</span><span class="track"><span class="bar" style="--w:33.40%"></span></span><span class="n">4,676</span></li>
+            <li><span class="lab">#sotu</span><span class="track"><span class="bar" style="--w:32.79%"></span></span><span class="n">4,590</span></li>
+            <li><span class="lab">#gop</span><span class="track"><span class="bar" style="--w:31.85%"></span></span><span class="n">4,459</span></li>
+            <li><span class="lab">#jobs</span><span class="track"><span class="bar" style="--w:31.20%"></span></span><span class="n">4,368</span></li>
+            <li><span class="lab">#irs</span><span class="track"><span class="bar" style="--w:22.62%"></span></span><span class="n">3,166</span></li>
+          </ol>
+        </figure>
+        <figure class="house-chart house-tags d">
+          <figcaption>Top hashtags, Democratic offices</figcaption>
+          <ol>
+            <li><span class="lab">#aca</span><span class="track"><span class="bar" style="--w:100%"></span></span><span class="n">7,169</span></li>
+            <li><span class="lab">#trumpcare</span><span class="track"><span class="bar" style="--w:80.02%"></span></span><span class="n">5,737</span></li>
+            <li><span class="lab">#goptaxscam</span><span class="track"><span class="bar" style="--w:58.01%"></span></span><span class="n">4,159</span></li>
+            <li><span class="lab">#sotu</span><span class="track"><span class="bar" style="--w:53.66%"></span></span><span class="n">3,847</span></li>
+            <li><span class="lab">#p2</span><span class="track"><span class="bar" style="--w:52.11%"></span></span><span class="n">3,736</span></li>
+            <li><span class="lab">#bringbackourgirls</span><span class="track"><span class="bar" style="--w:46.34%"></span></span><span class="n">3,322</span></li>
+            <li><span class="lab">#protectourcare</span><span class="track"><span class="bar" style="--w:40.06%"></span></span><span class="n">2,872</span></li>
+            <li><span class="lab">#getcovered</span><span class="track"><span class="bar" style="--w:36.98%"></span></span><span class="n">2,651</span></li>
+          </ol>
+        </figure>
+      </div>
+      <figure class="house-chart house-hours" aria-labelledby="house-hour-cap">
+        <figcaption id="house-hour-cap">Hour of day, as stored · peak 08:00–08:59</figcaption>
+        <div class="clock" aria-hidden="true">
+          <span class="hb" style="height:0.99%"></span>
+          <span class="hb" style="height:0.55%"></span>
+          <span class="hb" style="height:0.76%"></span>
+          <span class="hb" style="height:3.18%"></span>
+          <span class="hb" style="height:9.83%"></span>
+          <span class="hb" style="height:22.35%"></span>
+          <span class="hb" style="height:63.21%"></span>
+          <span class="hb" style="height:93.56%"></span>
+          <span class="hb peak" style="height:100%"></span>
+          <span class="hb" style="height:96.55%"></span>
+          <span class="hb" style="height:94.03%"></span>
+          <span class="hb" style="height:99.16%"></span>
+          <span class="hb" style="height:96.65%"></span>
+          <span class="hb" style="height:94.96%"></span>
+          <span class="hb" style="height:83.75%"></span>
+          <span class="hb" style="height:56.43%"></span>
+          <span class="hb" style="height:37.29%"></span>
+          <span class="hb" style="height:28.51%"></span>
+          <span class="hb" style="height:25.56%"></span>
+          <span class="hb" style="height:18.08%"></span>
+          <span class="hb" style="height:10.35%"></span>
+          <span class="hb" style="height:5.57%"></span>
+          <span class="hb" style="height:3.06%"></span>
+          <span class="hb" style="height:1.75%"></span>
+        </div>
+        <div class="hlab" aria-hidden="true"><span>00</span><span></span><span></span><span></span><span></span><span></span><span>06</span><span></span><span>08</span><span></span><span></span><span></span><span>12</span><span></span><span></span><span></span><span></span><span></span><span>18</span><span></span><span></span><span></span><span></span><span>23</span></div>
+      </figure>
+      <p class="house-note">Unique tweets, 14 February 2008 through 18 August 2018. 2018 is a partial year.</p>
+    </article>
   </div></section>
 
   <section class="scr" id="about" aria-labelledby="h-ab"><div class="wrap">
@@ -2029,21 +2158,8 @@ function openPanel(st){
     pbody.append(wrap);
   } else if (st.id==='house'){
     const src=document.getElementById('src-house');
-    const wrap=document.createElement('div'); wrap.className='house-study';
-    const bl=document.createElement('p'); bl.className='blurb';
-    bl.textContent=src.querySelector('p').textContent;
-    const cred=src.querySelector('.house-credit');
-    const grid=document.createElement('div'); grid.className='house-grid';
-    const copy=document.createElement('div');
-    const obj=src.querySelector('ul.obj');
-    if (obj) copy.append(obj.cloneNode(true));
-    const chart=src.querySelector('figure.house-chart');
-    grid.append(copy);
-    if (chart) grid.append(chart.cloneNode(true));
-    wrap.append(bl);
-    if (cred) wrap.append(cred.cloneNode(true));
-    wrap.append(grid);
-    pbody.append(wrap);
+    const clone=src.cloneNode(true); clone.id='';
+    pbody.append(clone);
   } else if (st.id==='about'){
     const wrap=document.createElement('div');
     const clone=document.getElementById('src-about').cloneNode(true); clone.id='';
