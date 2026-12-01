@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .A{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.88}
 .k{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:6px;border:1px solid rgba(255,255,255,.35);font:700 12px Rajdhani;margin-right:8px;background:rgba(255,255,255,.06)}
 .wrap{width:min(1240px,100% - 40px);margin-inline:auto}
-#game{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;background:var(--bg)}
+#game{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;background:var(--bg);touch-action:none}
 .vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.7))}
 /* title */
 #title{position:fixed;inset:0;z-index:4;display:grid;place-items:center;text-align:center;pointer-events:none;transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
@@ -42,6 +42,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #title .inner{pointer-events:auto;padding:20px;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
 .hero>div{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
 #title.off{opacity:0;transform:scale(1.04);pointer-events:none;visibility:hidden;transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1),visibility 0s .7s}
+#title.off, #title.off *{pointer-events:none!important}
 .eyebrow{font:600 13px Rajdhani;letter-spacing:.18em;text-transform:uppercase;color:#e8dccb;margin-bottom:18px;line-height:1.5;max-width:100%;padding:0 8px;text-wrap:balance;box-sizing:border-box;min-width:0}
 #title h1{font-size:clamp(76px,13.5vw,220px);background:linear-gradient(180deg,#fff 0%,#ffe9c7 45%,#ff9a3c 78%,#ff4d7d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35)) drop-shadow(0 0 40px rgba(255,120,80,.35))}
 #title h1 span{display:block}
@@ -163,76 +164,150 @@ body:has(#veil.on) .skip{visibility:hidden;pointer-events:none}
 }
 
 /* Swipe-deck design-review mock — site palette only, no brand marks */
-.swipe-lab{display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 8px 4px;min-width:0}
-.swipe-phone{position:relative;width:208px;height:292px;border-radius:30px;padding:11px 9px 14px;background:linear-gradient(165deg,#2c2e3a,#12131b 55%,#0c0d14);box-shadow:0 0 0 1px rgba(255,211,110,.2),0 22px 40px -18px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08)}
-.swipe-phone:before{content:"";position:absolute;top:6px;left:50%;width:56px;height:6px;margin-left:-28px;border-radius:99px;background:#07080c;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
-.swipe-stack{position:relative;height:100%;border-radius:20px}
-.swipe-card{position:absolute;inset:0;border-radius:20px;overflow:hidden;background:#14151e;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 10px 24px -12px rgba(0,0,0,.6)}
-.swipe-card.back{transform:scale(.94) translateY(10px);opacity:.45;z-index:1}
-.swipe-card.mid{transform:scale(.97) translateY(5px);opacity:.75;z-index:2}
-.swipe-card.top{z-index:3;transform-origin:60% 100%;animation:swipeTilt 4.2s ease-in-out infinite}
-@keyframes swipeTilt{
-  0%,16%{transform:translate(0) rotate(0)}
-  40%,58%{transform:translateX(46px) translateY(-8px) rotate(12deg)}
-  84%,100%{transform:translate(0) rotate(0)}
+/* Design-review mock — swipe deck in a phone frame, no logos */
+.rv-lab{display:flex;flex-direction:column;gap:10px;width:100%;min-width:0}
+.rv-chips{display:flex;flex-wrap:wrap;gap:8px}
+.rv-chip{display:flex;flex-direction:column;gap:2px;padding:6px 10px 5px;border-radius:10px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line);min-width:5.2em}
+.rv-chip b{font:400 20px/1 Anton,Impact,sans-serif;color:var(--sun3);letter-spacing:.01em}
+.rv-chip span{font:700 9px/1.2 Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.rv-chip.on b{color:#7dffa8}
+.rv-sample{align-self:center;font:700 9px/1 Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#1a120c;background:rgba(255,211,110,.85);padding:4px 8px;border-radius:4px}
+.rv-stage{display:grid;grid-template-columns:248px minmax(0,1fr);gap:16px;align-items:start;min-width:0}
+.rv-hero{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+.rv-phone{position:relative;width:248px;height:428px;border-radius:38px;padding:12px 10px 14px;background:linear-gradient(165deg,#3a3d4a,#16171f 42%,#0a0b10);box-shadow:0 0 0 1px rgba(255,211,110,.28),0 28px 50px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 2px rgba(0,0,0,.45);flex:0 0 auto}
+.rv-phone:after{content:"";position:absolute;left:0;top:72px;width:3px;height:46px;border-radius:0 3px 3px 0;background:rgba(255,255,255,.08);box-shadow:0 70px 0 0 rgba(255,255,255,.06)}
+.rv-island{position:absolute;top:16px;left:50%;width:78px;height:14px;margin-left:-39px;border-radius:99px;background:#05060a;box-shadow:0 0 0 1px rgba(255,255,255,.08),inset 0 0 0 3px #05060a;z-index:5}
+.rv-status{position:absolute;top:16px;left:22px;right:22px;z-index:4;display:flex;justify-content:space-between;align-items:center;font:700 9px/1 Rajdhani,sans-serif;letter-spacing:.08em;color:#f4f1ea;pointer-events:none}
+.rv-status i{display:flex;gap:3px;align-items:center;font-style:normal}
+.rv-status i s{display:block;width:3px;height:6px;border-radius:1px;background:#f4f1ea}
+.rv-status i s:nth-child(2){height:8px}
+.rv-status i s:nth-child(3){height:10px}
+.rv-status i em{display:block;width:14px;height:7px;margin-left:3px;border-radius:2px;border:1px solid rgba(244,241,234,.85);position:relative;font-style:normal}
+.rv-status i em:after{content:"";position:absolute;left:1px;top:1px;right:4px;bottom:1px;border-radius:1px;background:#7dffa8}
+.rv-screen{position:relative;height:100%;border-radius:28px;overflow:hidden;background:#0c0d14;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.rv-stack{position:absolute;inset:36px 10px 28px;border-radius:18px}
+.rv-card{position:absolute;inset:0;border-radius:18px;overflow:hidden;background:#14151e;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 14px 28px -14px rgba(0,0,0,.75)}
+.rv-card.deep{transform:scale(.90) translateY(16px);opacity:.32;z-index:1}
+.rv-card.back{transform:scale(.94) translateY(10px);opacity:.55;z-index:2}
+.rv-card.mid{transform:scale(.97) translateY(5px);opacity:.82;z-index:3}
+.rv-card.top{z-index:4;transform-origin:70% 110%;animation:rvSwipe 5.2s ease-in-out infinite}
+@keyframes rvSwipe{
+  0%,12%{transform:translate(0,0) rotate(0)}
+  32%,54%{transform:translateX(26px) translateY(-8px) rotate(9deg)}
+  78%,100%{transform:translate(0,0) rotate(0)}
 }
-.stamp{position:absolute;top:16px;font:700 15px/1 Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:5px 8px;border-radius:5px;border:2.5px solid;pointer-events:none;z-index:4}
-.stamp.like{right:10px;color:var(--sun3);border-color:var(--sun3);transform:rotate(16deg);opacity:0;animation:likeIn 4.2s ease-in-out infinite}
-.stamp.nope{left:10px;color:#c8c3bb;border-color:#c8c3bb;transform:rotate(-14deg);opacity:.18;animation:nopeOut 4.2s ease-in-out infinite}
-@keyframes likeIn{
-  0%,16%{opacity:0;transform:rotate(18deg) scale(.85)}
-  38%,60%{opacity:1;transform:rotate(14deg) scale(1)}
-  84%,100%{opacity:0;transform:rotate(18deg) scale(.85)}
+.rv-home{position:absolute;left:50%;bottom:8px;width:86px;height:4px;margin-left:-43px;border-radius:99px;background:rgba(255,255,255,.28);z-index:6}
+.stamp{position:absolute;top:52px;font:700 14px/1 Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:5px 8px;border-radius:6px;border:2.5px solid;pointer-events:none;z-index:5;background:rgba(8,9,14,.82);backdrop-filter:blur(6px)}
+.stamp.like{right:64px;color:var(--sun3);border-color:var(--sun3);transform:rotate(14deg);opacity:0;animation:rvLike 5.2s ease-in-out infinite;text-shadow:0 0 18px rgba(255,211,110,.45)}
+.stamp.nope{left:16px;color:#ff8a96;border-color:#ff8a96;transform:rotate(-14deg);opacity:.15;animation:rvNope 5.2s ease-in-out infinite}
+@keyframes rvLike{
+  0%,12%{opacity:0;transform:rotate(18deg) scale(.85)}
+  30%,56%{opacity:1;transform:rotate(14deg) scale(1)}
+  78%,100%{opacity:0;transform:rotate(18deg) scale(.85)}
 }
-@keyframes nopeOut{
-  0%,16%{opacity:.2}
-  38%,60%{opacity:0}
-  84%,100%{opacity:.2}
+@keyframes rvNope{
+  0%,12%{opacity:.28}
+  30%,56%{opacity:0}
+  78%,100%{opacity:.28}
 }
-.d-ui{height:100%;padding:14px 12px 12px;display:flex;flex-direction:column;gap:8px;background:radial-gradient(120% 80% at 20% 0%,rgba(255,211,110,.1),transparent 50%),#15161f;color:#ece8e0}
-.d-ui header{font:700 10px/1 Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sun3);margin:2px 0 4px}
-.d-row{display:grid;grid-template-columns:36px 1fr;gap:8px;align-items:center}
-.d-sw{display:block;width:36px;height:36px;border-radius:8px;background:linear-gradient(160deg,var(--sun2),#c46a2a)}
-.d-sw.b{background:linear-gradient(160deg,#6ea0c8,#2d4a62)}
-.d-sw.c{background:linear-gradient(160deg,#d6c4a0,#7a6240)}
-.d-lines{display:grid;gap:5px}
-.d-lines b,.d-lines s{display:block;height:6px;border-radius:99px;background:rgba(255,255,255,.16)}
-.d-lines b{width:78%}
-.d-lines s{width:52%;opacity:.7}
-.d-pay{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line)}
-.d-pay span{font:700 12px Rajdhani,sans-serif;letter-spacing:.06em;color:#f4f1ea}
-.d-pay em{font:700 10px Rajdhani,sans-serif;letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:#1a120c;background:var(--sun3);padding:5px 9px;border-radius:99px}
-.d-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.d-kpi{padding:7px 6px 6px;border-radius:8px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line)}
-.d-kpi i{display:block;height:4px;width:60%;border-radius:99px;background:rgba(255,255,255,.2);margin-bottom:6px}
-.d-kpi b{display:block;font:400 13px/1 Anton,Impact,sans-serif;color:var(--sun3)}
-.d-bars{display:flex;align-items:flex-end;gap:6px;flex:1;padding:4px 2px 0;min-height:70px}
-.d-bars i{flex:1;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,var(--sun3),var(--sun2));opacity:.9}
-.d-set{display:grid;gap:7px;margin-top:2px;margin-left:0;padding:0}
-.d-set li{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;padding:7px 8px;border-radius:8px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line)}
-.d-set li s{display:block;height:5px;width:48%;border-radius:99px;background:rgba(255,255,255,.2)}
+.rv-ui{height:100%;padding:16px 14px 14px;display:flex;flex-direction:column;gap:9px;color:#ece8e0}
+.rv-ui.checkout{background:radial-gradient(120% 70% at 10% 0%,rgba(255,211,110,.16),transparent 52%),linear-gradient(180deg,#1b1712,#12141c)}
+.rv-ui.dash{background:radial-gradient(120% 70% at 90% 0%,rgba(110,180,255,.12),transparent 50%),#12141c}
+.rv-ui.settings{background:radial-gradient(120% 70% at 50% 0%,rgba(125,255,168,.08),transparent 50%),#13151d}
+.rv-ui.notes{background:radial-gradient(120% 80% at 20% 0%,rgba(255,154,60,.14),transparent 48%),#14131b}
+.rv-ui header{font:700 11px/1 Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--sun3);margin:0 0 2px}
+.rv-hero-block{height:84px;border-radius:14px;background:linear-gradient(135deg,#ffe29a 0%,#ff9a3c 48%,#ff4d7d 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 10px 20px -12px rgba(255,154,60,.7);position:relative;overflow:hidden}
+.rv-hero-block:after{content:"";position:absolute;right:-12px;bottom:-16px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.18)}
+.rv-row{display:grid;grid-template-columns:36px 1fr auto;gap:8px;align-items:center}
+.rv-sw{display:block;width:36px;height:36px;border-radius:9px;background:linear-gradient(160deg,var(--sun2),#c46a2a);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.rv-sw.b{background:linear-gradient(160deg,#8eb8d8,#2d4a62)}
+.rv-sw.c{background:linear-gradient(160deg,#e6d3ae,#7a6240)}
+.rv-lines{display:grid;gap:5px}
+.rv-lines b,.rv-lines s{display:block;height:6px;border-radius:99px;background:rgba(255,255,255,.16)}
+.rv-lines b{width:78%}
+.rv-lines s{width:52%;opacity:.7}
+.rv-price{font:700 11px/1 Rajdhani,sans-serif;letter-spacing:.04em;color:#f4f1ea}
+.rv-pay{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding:9px 10px;border-radius:12px;background:linear-gradient(180deg,rgba(255,211,110,.16),rgba(255,211,110,.06));box-shadow:inset 0 0 0 1px rgba(255,211,110,.35)}
+.rv-pay span{font:700 13px Rajdhani,sans-serif;letter-spacing:.06em;color:#f4f1ea}
+.rv-pay em{font:700 10px Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:#1a120c;background:var(--sun3);padding:6px 10px;border-radius:99px}
+.rv-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rv-kpi{padding:8px 6px 7px;border-radius:10px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line)}
+.rv-kpi i{display:block;height:4px;width:60%;border-radius:99px;background:rgba(255,255,255,.22);margin-bottom:6px}
+.rv-kpi b{display:block;font:400 16px/1 Anton,Impact,sans-serif;color:var(--sun3)}
+.rv-kpi span{display:block;margin-top:3px;font:700 8px/1 Rajdhani,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.rv-bars{display:flex;align-items:flex-end;gap:6px;flex:1;padding:6px 2px 0;min-height:86px}
+.rv-bars i{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--sun3),var(--sun2));opacity:.95;box-shadow:0 6px 12px -8px rgba(255,211,110,.8)}
+.rv-set{display:grid;gap:7px;margin:2px 0 0;padding:0}
+.rv-set li{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;padding:8px 9px;border-radius:10px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line);font:700 10px/1 Rajdhani,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#d6d1c8}
 .tog{width:26px;height:14px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;flex:0 0 auto;box-shadow:inset 0 0 0 1px var(--line)}
 .tog:after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#c8c3bb}
-.tog.on{background:rgba(255,211,110,.28)}
-.tog.on:after{left:auto;right:2px;background:var(--sun3)}
-.swipe-acts{display:flex;align-items:center;justify-content:center;gap:16px}
-.swipe-btn{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#16171f;box-shadow:inset 0 0 0 1px var(--line),0 8px 16px -10px rgba(0,0,0,.7);color:#e8e4dc;border:0;padding:0}
-.swipe-btn.neu{width:42px;height:42px;color:var(--mut)}
-.swipe-btn.ok{color:#1a120c;background:linear-gradient(180deg,var(--sun3),#e0a84a);box-shadow:0 8px 18px -8px rgba(255,211,110,.55),inset 0 0 0 1px rgba(255,255,255,.15)}
-.swipe-btn svg{display:block}
-.swipe-labs{display:flex;justify-content:center;gap:18px;margin-top:-2px}
-.swipe-labs span{font:700 9px/1 Rajdhani,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);width:50px;text-align:center}
-.swipe-labs span:nth-child(2){width:42px}
-.swipe-tally{font:700 10px/1.3 Rajdhani,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:center}
-.swipe-tally b{color:#e8e4dc;font-weight:700}
-#work .review-art{background:radial-gradient(80% 90% at 50% 30%,rgba(255,211,110,.1),transparent 60%),#0b0c14;display:grid;place-items:center}
-#work .review-art .swipe-lab{transform:scale(.78);transform-origin:center center}
-#panel .review-art{aspect-ratio:auto;overflow:visible;background:radial-gradient(120% 80% at 50% 0%,rgba(255,211,110,.08),transparent 55%),#0a0b12;display:grid;place-items:center;padding:10px 8px 8px;min-height:0}
-#panel .review-grid{align-items:center;gap:24px}
+.tog.on{background:rgba(125,255,168,.28)}
+.tog.on:after{left:auto;right:2px;background:#7dffa8}
+.rv-notes{display:grid;gap:7px;margin-top:6px}
+.rv-note{padding:10px 10px 9px;border-radius:12px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line)}
+.rv-note:nth-child(1){background:rgba(255,211,110,.1)}
+.rv-note:nth-child(2){background:rgba(255,77,125,.08)}
+.rv-note:nth-child(3){background:rgba(125,200,255,.08)}
+.rv-note b,.rv-note s{display:block;height:5px;border-radius:99px;background:rgba(255,255,255,.22)}
+.rv-note b{width:70%;margin-bottom:6px}
+.rv-note s{width:46%;opacity:.7}
+.rv-acts{display:flex;align-items:center;justify-content:center;gap:16px}
+.rv-btn{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#16171f;box-shadow:inset 0 0 0 1px rgba(255,138,150,.35),0 10px 18px -10px rgba(0,0,0,.7);color:#ff8a96;border:0;padding:0}
+.rv-btn.neu{width:44px;height:44px;color:var(--mut);box-shadow:inset 0 0 0 1px var(--line),0 8px 16px -10px rgba(0,0,0,.7)}
+.rv-btn.ok{width:54px;height:54px;color:#1a120c;background:linear-gradient(180deg,#efe6d6,var(--sun3) 55%,#e0a84a);box-shadow:0 10px 20px -8px rgba(255,211,110,.7),inset 0 0 0 1px rgba(255,255,255,.2)}
+.rv-btn svg{display:block}
+.rv-labs{display:flex;justify-content:center;gap:14px;margin-top:-4px}
+.rv-labs span{font:700 9px/1 Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);width:54px;text-align:center}
+.rv-labs span:nth-child(2){width:44px}
+.rv-log{border-radius:16px;padding:12px 12px 10px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line);min-width:0;display:flex;flex-direction:column;gap:8px}
+.rv-log-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 2px 4px}
+.rv-log-top b{font:700 11px/1 Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f4f1ea}
+.rv-log-top i{font:700 9px/1 Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-style:normal}
+.rv-votes{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rv-votes li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px;border-radius:11px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line)}
+.rv-votes strong{font:600 12px/1.2 Inter,system-ui,sans-serif;color:#f4f1ea}
+.rv-votes em{font:700 9px/1 Rajdhani,sans-serif;letter-spacing:.12em;text-transform:uppercase;font-style:normal;padding:4px 7px;border-radius:99px;flex:0 0 auto}
+.rv-votes em.ok{color:#08110f;background:linear-gradient(180deg,#d8fff8,#7dffa8)}
+.rv-votes em.neu{color:#e8e4dc;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line)}
+.rv-votes em.no{color:#ffd0d4;background:rgba(255,77,125,.16);box-shadow:inset 0 0 0 1px rgba(255,138,150,.3)}
+.rv-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.rv-step{padding:6px 6px 5px;border-radius:10px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line);text-align:center;position:relative}
+.rv-step:not(:last-child):after{content:"";position:absolute;right:-5px;top:50%;width:6px;height:6px;border-right:1.5px solid rgba(255,211,110,.55);border-top:1.5px solid rgba(255,211,110,.55);transform:translateY(-50%) rotate(45deg);pointer-events:none}
+.rv-step b{display:block;font:700 9px/1 Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sun3);margin-bottom:3px}
+.rv-step span{font:700 10px/1.2 Rajdhani,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#e8e4dc}
+#work .review-art{background:radial-gradient(80% 90% at 50% 30%,rgba(255,211,110,.1),transparent 60%),#0b0c14;display:grid;place-items:center;overflow:hidden}
+#work .review-art .rv-lab{transform:scale(.7);transform-origin:center 28%;width:142%}
+#work .review-art .rv-flow,#work .review-art .rv-log,#work .review-art .rv-chips{display:none}
+#panel .review-art{aspect-ratio:auto;overflow:visible;background:transparent;box-shadow:none;padding:0;min-height:0;display:block}
+#panel .review-grid{grid-template-columns:1fr;align-items:stretch;gap:14px}
+#panel:has(.review-art){padding:20px 26px 16px}
+#panel:has(.review-art) h2{font-size:clamp(30px,4.4vw,48px);margin-bottom:8px}
+@media (max-width:700px){
+  .rv-lab{gap:8px}
+  .rv-stage,#panel .rv-stage{grid-template-columns:1fr;gap:8px}
+  .rv-hero{width:100%;gap:8px}
+  .rv-phone{width:min(200px,68vw);height:292px;border-radius:32px;padding:10px 8px 12px}
+  .rv-stack{inset:30px 8px 22px}
+  .rv-hero-block{height:54px}
+  .rv-bars{min-height:58px}
+  .rv-chip{padding:5px 8px 4px}
+  .rv-chip b{font-size:16px}
+  .rv-log{padding:8px 8px 7px;gap:6px}
+  .rv-votes li{padding:6px 8px}
+  .rv-acts{gap:12px}
+  .rv-btn,.rv-btn.ok{width:48px;height:48px}
+  .rv-btn.neu{width:40px;height:40px}
+  .rv-flow{gap:4px}
+  .rv-step{padding:5px 4px 4px}
+  #panel:has(.review-art){padding:16px 14px 12px}
+  #panel:has(.review-art) h2{font-size:30px;margin-bottom:4px}
+  #panel .review-grid{gap:10px}
+  #panel .review-grid .blurb{margin-bottom:0;font-size:14px;line-height:1.45}
+}
 @media (prefers-reduced-motion:reduce){
-  .swipe-card.top,.stamp.like,.stamp.nope{animation:none!important}
-  .swipe-card.top{transform:translateX(28px) translateY(-6px) rotate(8deg)}
-  .stamp.like{opacity:1;transform:rotate(14deg)}
+  .rv-card.top,.stamp.like,.stamp.nope{animation:none!important}
+  .rv-card.top{transform:translateX(26px) translateY(-8px) rotate(9deg)}
+  .stamp.like{opacity:1;transform:rotate(14deg) scale(1)}
   .stamp.nope{opacity:0}
 }
 
@@ -303,6 +378,65 @@ body:has(#veil.on) .skip{visibility:hidden;pointer-events:none}
   #panel .blackout-grid{gap:12px}
   #panel .blackout-grid .blurb{margin-bottom:0;font-size:15px}
 }
+
+/* Permit Lead Map v2 — sample aggregates only, no raw rows */
+.pm-lab{display:flex;flex-direction:column;gap:12px;width:100%;min-width:0}
+.pm-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pm-window{font:700 10px/1.3 Rajdhani,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.pm-sample{font:700 9px/1 Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#1a120c;background:rgba(255,211,110,.85);padding:4px 8px;border-radius:4px}
+.pm-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pm-chip{display:flex;flex-direction:column;gap:2px;padding:7px 10px 6px;border-radius:10px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line);min-width:5.4em}
+.pm-chip b{font:400 20px/1 Anton,Impact,sans-serif;color:var(--sun3);letter-spacing:.01em}
+.pm-chip span{font:700 9px/1.2 Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.pm-chip.hi b{color:#7dffa8}
+.pm-use{display:flex;flex-wrap:wrap;gap:6px 14px;padding:2px 2px 0}
+.pm-use span{font:700 10px/1.3 Rajdhani,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#bdb6ac}
+.pm-use b{color:var(--sun3);font-weight:700}
+.pm-charts{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0;align-items:stretch}
+.pm-card{margin:0;padding:10px 12px 12px;border-radius:14px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.pm-card h4{font:700 10px/1 Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--sun3);margin:0 0 8px}
+.pm-areas{grid-column:1/-1}
+.pm-pair{display:flex;align-items:flex-end;gap:18px;height:96px;padding:0 8px}
+.pm-col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;gap:6px;min-width:0}
+.pm-bar{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;min-height:0}
+.pm-bar i{display:block;width:100%;max-width:76px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#c9a46a,var(--sun2));box-shadow:0 8px 16px -12px rgba(255,154,60,.5)}
+.pm-col.hot .pm-bar i{background:linear-gradient(180deg,#ffe9c7,var(--sun2));box-shadow:0 10px 20px -10px rgba(255,154,60,.9)}
+.pm-col b{font:400 18px/1 Anton,Impact,sans-serif;color:#f4f1ea}
+.pm-col span{font:700 9px/1 Rajdhani,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.pm-note{margin:8px 0 0;font:700 10px/1.35 Rajdhani,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7dffa8}
+.pm-batt{display:grid;gap:8px}
+.pm-batt-row{display:grid;grid-template-columns:42px minmax(0,1fr) 36px;gap:8px;align-items:center}
+.pm-batt-row span{font:700 10px/1 Rajdhani,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.pm-batt-row b{font:400 16px/1 Anton,Impact,sans-serif;color:#7dffa8;text-align:right}
+.pm-track{height:10px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+.pm-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#4ecdb8,#7dffa8);box-shadow:0 0 12px rgba(125,255,168,.25)}
+.pm-fine{margin:2px 0 0;font:600 12px/1.45 Inter,system-ui,sans-serif;color:#d6d1c8}
+.pm-area{display:grid;grid-template-columns:minmax(8.2em,32%) minmax(0,1fr) auto;gap:8px;align-items:center}
+.pm-area + .pm-area{margin-top:8px}
+.pm-area .name{font:700 11px/1.25 Rajdhani,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ece8e0}
+.pm-area .n{font:400 16px/1 Anton,Impact,sans-serif;color:var(--sun3);min-width:2.2em;text-align:right}
+.pm-area .pm-track i{background:linear-gradient(90deg,var(--sun3),var(--sun2));box-shadow:0 0 12px rgba(255,211,110,.2)}
+.pm-why{padding:10px 14px 12px;border-radius:14px;background:linear-gradient(180deg,rgba(255,211,110,.11),rgba(255,211,110,.03));box-shadow:inset 3px 0 0 var(--sun3),inset 0 0 0 1px rgba(255,211,110,.22)}
+.pm-why h4{font:700 10px/1 Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--sun3);margin:0}
+.pm-why p{margin:6px 0 0;font:15px/1.45 Inter,system-ui,sans-serif;color:#ece8e0}
+.m .art.permit-art{aspect-ratio:auto;overflow:visible;background:transparent;box-shadow:none;padding:0;min-height:0}
+#panel .permit-art{aspect-ratio:auto;overflow:visible;background:transparent;box-shadow:none;padding:0;min-height:0;display:block}
+#panel .permit-grid{grid-template-columns:1fr;gap:14px;align-items:stretch}
+#panel:has(.permit-art){padding:20px 26px 16px}
+#panel:has(.permit-art) h2{font-size:clamp(30px,4.4vw,48px);margin-bottom:8px}
+@media (max-width:700px){
+  .pm-lab{gap:9px}
+  .pm-charts,#panel .pm-charts{grid-template-columns:1fr;gap:8px}
+  .pm-pair{height:80px;gap:14px}
+  .pm-chip{padding:5px 8px 4px}
+  .pm-chip b{font-size:16px}
+  .pm-why p{font-size:14px;line-height:1.4}
+  #panel:has(.permit-art){padding:16px 14px 12px}
+  #panel:has(.permit-art) h2{font-size:30px;margin-bottom:4px}
+  #panel .permit-grid{gap:10px}
+  #panel .permit-grid .blurb{margin-bottom:0;font-size:14px;line-height:1.45}
+}
+
 @media (prefers-reduced-motion:reduce){
   .bo-map .out.active,.bo-msgs li.fresh{animation:none!important}
 }
@@ -476,7 +610,7 @@ body:has(#veil.on) .skip{visibility:hidden;pointer-events:none}
 #froggo:hover{filter:brightness(1.06)}
 #froggo:focus-visible{outline:2px solid #ffe9c7;outline-offset:3px}
 #froggo:active{transform:translateY(1px)}
-#aimlock{position:fixed;inset:0;z-index:3;display:none;cursor:crosshair}
+#aimlock{position:fixed;inset:0;z-index:3;display:none;cursor:crosshair;touch-action:none}
 html.play #aimlock.on{display:block}
 
 /* page mode */
@@ -932,47 +1066,87 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
       </article>
       <article class="m" id="src-review">
         <div class="art review-art" aria-hidden="true">
-          <div class="swipe-lab">
-            <div class="swipe-phone">
-              <div class="swipe-stack">
-                <div class="swipe-card back">
-                  <div class="d-ui">
-                    <header>Lumen Settings</header>
-                    <ul class="d-set">
-                      <li><s></s><span class="tog on"></span></li>
-                      <li><s></s><span class="tog"></span></li>
-                      <li><s></s><span class="tog on"></span></li>
-                      <li><s></s><span class="tog"></span></li>
-                    </ul>
+          <div class="rv-lab">
+            <div class="rv-chips">
+              <div class="rv-chip"><b>15</b><span>Demo votes</span></div>
+              <div class="rv-chip on"><b>60%</b><span>Approve rate</span></div>
+              <div class="rv-chip"><b>12</b><span>Designs reviewed</span></div>
+              <span class="rv-sample">Sample data</span>
+            </div>
+            <div class="rv-stage">
+              <div class="rv-hero">
+                <div class="rv-phone">
+                  <span class="rv-island" aria-hidden="true"></span>
+                  <div class="rv-status" aria-hidden="true"><span>9:41</span><i><s></s><s></s><s></s><em></em></i></div>
+                  <div class="rv-screen">
+                    <div class="rv-stack">
+                      <div class="rv-card deep">
+                        <div class="rv-ui notes">
+                          <header>Field Notes</header>
+                          <div class="rv-notes"><div class="rv-note"><b></b><s></s></div><div class="rv-note"><b></b><s></s></div><div class="rv-note"><b></b><s></s></div></div>
+                        </div>
+                      </div>
+                      <div class="rv-card back">
+                        <div class="rv-ui settings">
+                          <header>Lumen Settings</header>
+                          <ul class="rv-set">
+                            <li>Alerts<span class="tog on"></span></li>
+                            <li>Compact list<span class="tog"></span></li>
+                            <li>Auto-save<span class="tog on"></span></li>
+                            <li>Sounds<span class="tog"></span></li>
+                          </ul>
+                        </div>
+                      </div>
+                      <div class="rv-card mid">
+                        <div class="rv-ui dash">
+                          <header>Northwind Dashboard</header>
+                          <div class="rv-kpis">
+                            <div class="rv-kpi"><i></i><b>128</b><span>Orders</span></div>
+                            <div class="rv-kpi"><i></i><b>46</b><span>Open</span></div>
+                            <div class="rv-kpi"><i></i><b>9.2</b><span>Score</span></div>
+                          </div>
+                          <div class="rv-bars"><i style="height:42%"></i><i style="height:70%"></i><i style="height:54%"></i><i style="height:88%"></i><i style="height:36%"></i></div>
+                        </div>
+                      </div>
+                      <div class="rv-card top">
+                        <span class="stamp nope">NOPE</span>
+                        <span class="stamp like">LIKE</span>
+                        <div class="rv-ui checkout">
+                          <header>Harbor Checkout</header>
+                          <div class="rv-hero-block" aria-hidden="true"></div>
+                          <div class="rv-row"><i class="rv-sw"></i><div class="rv-lines"><b></b><s></s></div><span class="rv-price">$24</span></div>
+                          <div class="rv-row"><i class="rv-sw b"></i><div class="rv-lines"><b></b><s></s></div><span class="rv-price">$16</span></div>
+                          <div class="rv-row"><i class="rv-sw c"></i><div class="rv-lines"><b></b><s></s></div><span class="rv-price">$8</span></div>
+                          <div class="rv-pay"><span>$48.00</span><em>Pay</em></div>
+                        </div>
+                      </div>
+                    </div>
+                    <span class="rv-home" aria-hidden="true"></span>
                   </div>
                 </div>
-                <div class="swipe-card mid">
-                  <div class="d-ui">
-                    <header>Northwind Dashboard</header>
-                    <div class="d-kpis"><div class="d-kpi"><i></i><b>128</b></div><div class="d-kpi"><i></i><b>46</b></div><div class="d-kpi"><i></i><b>9.2</b></div></div>
-                    <div class="d-bars"><i style="height:42%"></i><i style="height:70%"></i><i style="height:54%"></i><i style="height:88%"></i><i style="height:36%"></i></div>
-                  </div>
+                <div class="rv-acts">
+                  <button class="rv-btn" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M7 7l10 10M17 7L7 17"/></svg></button>
+                  <button class="rv-btn neu" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 12h12"/></svg></button>
+                  <button class="rv-btn ok" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M6 12.5l4 4 8-9"/></svg></button>
                 </div>
-                <div class="swipe-card top">
-                  <span class="stamp nope">Nope</span>
-                  <span class="stamp like">Like</span>
-                  <div class="d-ui">
-                    <header>Harbor Checkout</header>
-                    <div class="d-row"><i class="d-sw"></i><div class="d-lines"><b></b><s></s></div></div>
-                    <div class="d-row"><i class="d-sw b"></i><div class="d-lines"><b></b><s></s></div></div>
-                    <div class="d-row"><i class="d-sw c"></i><div class="d-lines"><b></b><s></s></div></div>
-                    <div class="d-pay"><span>$48.00</span><em>Pay</em></div>
-                  </div>
-                </div>
+                <div class="rv-labs"><span>Reject</span><span>Neutral</span><span>Approve</span></div>
+              </div>
+              <div class="rv-log">
+                <div class="rv-log-top"><b>Vote log</b><i>Sample session</i></div>
+                <ol class="rv-votes">
+                  <li><strong>Harbor Checkout</strong><em class="ok">Approve</em></li>
+                  <li><strong>Northwind Dashboard</strong><em class="neu">Neutral</em></li>
+                  <li><strong>Lumen Settings</strong><em class="no">Reject</em></li>
+                  <li><strong>Field Notes</strong><em class="ok">Approve</em></li>
+                </ol>
               </div>
             </div>
-            <div class="swipe-acts">
-              <button class="swipe-btn" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M7 7l10 10M17 7L7 17"/></svg></button>
-              <button class="swipe-btn neu" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 12h12"/></svg></button>
-              <button class="swipe-btn ok" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 20.4s-6.6-4.1-8.9-7.6C1.2 10.2 1.9 6.5 5 5.2c2.1-1 4.4-.2 5.4 1.8 1-2 3.3-2.8 5.4-1.8 3.1 1.3 3.8 5 1.9 7.6-2.3 3.5-8.7 7.6-8.7 7.6z"/></svg></button>
+            <div class="rv-flow">
+              <div class="rv-step"><b>01</b><span>Load designs</span></div>
+              <div class="rv-step"><b>02</b><span>Swipe</span></div>
+              <div class="rv-step"><b>03</b><span>Log vote</span></div>
+              <div class="rv-step"><b>04</b><span>Pick winner</span></div>
             </div>
-            <div class="swipe-labs"><span>Reject</span><span>Neutral</span><span>Approve</span></div>
-            <div class="swipe-tally">Demo votes · Reject <b>4</b> · Neutral <b>2</b> · Approve <b>9</b></div>
           </div>
           <span class="lv">Flask · JS</span>
         </div>
@@ -982,7 +1156,62 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
           <p>A design-review tool that works like a swipe deck. Flask local server and HTML viewer. Reject, Neutral, or Approve with a tap or a touch swipe; votes are logged to a file.</p>
         </div>
       </article>
-      <article class="m" id="src-permit"><div class="art"><img src="assets/mock-permit.webp" alt="Sample Permit Lead Map with fake addresses, scores, and a generic route on a street grid"><span class="lv">Python · Flask</span></div><div class="bd"><div class="yr">Jun–Oct 2026</div><h3>Permit Lead Map</h3><p>A California solar-permit map app. Multi-city permit scrapers (Accela, EnerGov, Socrata, ArcGIS), a scored lead feed, list and map with multi-select, bulk export, and an OSRM route builder. Built with Python, Flask, Selenium, Playwright, and OpenStreetMap.</p></div></article>
+      <article class="m" id="src-permit">
+        <div class="art permit-art" aria-hidden="true">
+          <div class="pm-lab">
+            <div class="pm-head">
+              <span class="pm-sample">Aggregate totals</span>
+              <span class="pm-window">Issued May 12–Jun 25, 2026 · SoCal + Central Valley</span>
+            </div>
+            <div class="pm-chips">
+              <div class="pm-chip hi"><b>1,504</b><span>Residential permits</span></div>
+              <div class="pm-chip"><b>52</b><span>Jurisdictions</span></div>
+              <div class="pm-chip"><b>26</b><span>Cities</span></div>
+              <div class="pm-chip"><b>597</b><span>Installers</span></div>
+              <div class="pm-chip"><b>7.9 MW</b><span>Total capacity</span></div>
+              <div class="pm-chip"><b>8.5 kW</b><span>Avg system</span></div>
+            </div>
+            <div class="pm-use" aria-label="App usage">
+              <span><b>~197k</b> requests served</span>
+              <span><b>466</b> lead actions</span>
+              <span><b>321</b> status updates</span>
+            </div>
+            <div class="pm-charts">
+              <figure class="pm-card" aria-label="Permits by month. May 464, June 1,040. June more than doubled May.">
+                <h4>Permits by month</h4>
+                <div class="pm-pair">
+                  <div class="pm-col"><div class="pm-bar"><i style="height:45%"></i></div><b>464</b><span>May</span></div>
+                  <div class="pm-col hot"><div class="pm-bar"><i style="height:100%"></i></div><b>1,040</b><span>June</span></div>
+                </div>
+                <p class="pm-note">June more than doubled May</p>
+              </figure>
+              <figure class="pm-card" aria-label="Battery share. May 40 percent, June 49 percent, 46 percent overall. Average battery 8.6 kilowatt-hours. Average system 8.3 to 8.6 kilowatts.">
+                <h4>Battery share</h4>
+                <div class="pm-batt">
+                  <div class="pm-batt-row"><span>May</span><div class="pm-track"><i style="width:40%"></i></div><b>40%</b></div>
+                  <div class="pm-batt-row"><span>June</span><div class="pm-track"><i style="width:49%"></i></div><b>49%</b></div>
+                </div>
+                <p class="pm-fine">46% overall · avg battery 8.6 kWh · avg size 8.3 → 8.6 kW</p>
+              </figure>
+              <figure class="pm-card pm-areas" aria-label="Top areas. LA City 458, SD County unincorporated 167, Chula Vista 94.">
+                <h4>Top areas</h4>
+                <div class="pm-area"><span class="name">LA City</span><div class="pm-track"><i style="width:100%"></i></div><span class="n">458</span></div>
+                <div class="pm-area"><span class="name">SD County (unincorporated)</span><div class="pm-track"><i style="width:36.5%"></i></div><span class="n">167</span></div>
+                <div class="pm-area"><span class="name">Chula Vista</span><div class="pm-track"><i style="width:20.5%"></i></div><span class="n">94</span></div>
+              </figure>
+            </div>
+            <div class="pm-why">
+              <h4>Why it matters</h4>
+              <p>Shows where solar demand is happening week by week, batteries becoming standard, and installer competition by area.</p>
+            </div>
+          </div>
+        </div>
+        <div class="bd">
+          <div class="yr">Jun–Oct 2026</div>
+          <h3>Permit Lead Map</h3>
+          <p>A California solar-permit map app. Multi-city permit scrapers (Accela, EnerGov, Socrata, ArcGIS), a scored lead feed, list and map with multi-select, bulk export, and an OSRM route builder. Built with Python, Flask, Selenium, Playwright, and OpenStreetMap.</p>
+        </div>
+      </article>
     </div>
 
     <div class="ms" style="margin-top:22px">
@@ -1446,7 +1675,8 @@ function resize(){
   canvas.height = Math.max(1, Math.round(H*dpr));
   ctx.setTransform(dpr,0,0,dpr,0,0);
   baseFOC = Math.min(W,H) * 0.95;
-  FOC = baseFOC * (1 + 0.5*(typeof ads==='number'?ads:0));
+  FOC = baseFOC * adsZoom();
+  syncAimCenter();
 }
 addEventListener('resize', resize);
 if (window.visualViewport){
@@ -1457,6 +1687,28 @@ function eventToCanvas(e){
   const r=canvas.getBoundingClientRect();
   const rw=r.width||W, rh=r.height||H;
   return { x:(e.clientX-r.left)*(W/rw), y:(e.clientY-r.top)*(H/rh) };
+}
+// Visual reticle in the same CSS-pixel space the 2D context uses after setTransform(dpr).
+// Prefer the center of the canvas ∩ visualViewport so iPhone chrome cannot desync aim.
+let aimCX=0, aimCY=0;
+function syncAimCenter(){
+  const r=reticleXY();
+  aimCX=r.x; aimCY=r.y;
+}
+function adsZoom(){ return 1 + 0.2*(typeof ads==='number'?ads:0); }
+
+function reticleXY(){
+  const r=canvas.getBoundingClientRect();
+  const rw=r.width||W||1, rh=r.height||H||1;
+  let cx=(r.left+r.right)/2, cy=(r.top+r.bottom)/2;
+  const vv=window.visualViewport;
+  if (vv && vv.width>1 && vv.height>1){
+    const vx=vv.offsetLeft, vy=vv.offsetTop, vx2=vx+vv.width, vy2=vy+vv.height;
+    const ix=Math.max(r.left, vx), iy=Math.max(r.top, vy);
+    const ix2=Math.min(r.right, vx2), iy2=Math.min(r.bottom, vy2);
+    if (ix2>ix && iy2>iy){ cx=(ix+ix2)/2; cy=(iy+iy2)/2; }
+  }
+  return { x:(cx-r.left)*(W/rw), y:(cy-r.top)*(H/rh) };
 }
 
 function isTouchUI(){
@@ -1513,13 +1765,48 @@ function project(x,y,z){
   const cp=Math.cos(cam.pitch), sp=Math.sin(cam.pitch);
   const y1=dy*cp - z1*sp, z2=dy*sp + z1*cp;
   if (z2 < 0.2) return null;
-  return { sx: W/2 + x1/z2*FOC, sy: H/2 - y1/z2*FOC, z:z2, sc: FOC/z2 };
+  return { sx: aimCX + x1/z2*FOC, sy: aimCY - y1/z2*FOC, z:z2, sc: FOC/z2 };
 }
 
 /* ---------------- input ---------------- */
 const mouse = { x:W/2, y:H/2, down:false };
 let locked=false, shootQ=false, clickX=null, clickY=null, dragging=false, dragId=null, lastPX=0, lastPY=0;
 let lastShot=null;
+// Multi-touch: each pointer is tracked by ID. The fire-pad pointer never
+// replaces the aim pointer, and aim never captures, so a second finger can
+// steer the reticle while AUTO is held down.
+const aimDrag=new Map();
+let firePtr=null;
+function lookSensitivity(){ return (isTouchUI()||W<700?0.00235:0.0022)/adsZoom(); }
+function isChromeTarget(el){
+  return !!(el && el.closest && el.closest('#btnF,#btns,#hud button,#btnAuto,#btnMute,#btnTime,#skip,#veil,#roundCard,#timeline-pop,#frogpop,#px,a.skip,#pads button,#toast'));
+}
+function aimFromDelta(dx, dy){
+  const k=lookSensitivity();
+  applyLookDelta(dx*k, -dy*k);
+}
+function isFirePointer(id){ return !!(firePtr && firePtr.id===id); }
+function beginAimDrag(id, x, y){
+  aimDrag.set(id, {x,y});
+  dragging=true; dragId=id; lastPX=x; lastPY=y; dragDist=0;
+}
+function moveAimDrag(id, x, y){
+  const prev=aimDrag.get(id);
+  if (!prev) return false;
+  const dx=x-prev.x, dy=y-prev.y;
+  prev.x=x; prev.y=y;
+  dragDist += Math.hypot(dx,dy);
+  lastPX=x; lastPY=y;
+  if (locked) return true;
+  aimFromDelta(dx, dy);
+  return true;
+}
+function endAimDrag(id){
+  aimDrag.delete(id);
+  if (dragId===id){ dragging=aimDrag.size>0; dragId=aimDrag.size?([...aimDrag.keys()][aimDrag.size-1]):null; }
+  if (!aimDrag.size) dragging=false;
+}
+
 function applyLookDelta(dyaw, dpitch){
   // Move the look target and the live camera by the same delta so aim has
   // no eased lag. Leftover recoil offset on cam.yaw/pitch is preserved.
@@ -1571,7 +1858,7 @@ addEventListener('mousemove', e => {
   mouse.x=e.clientX; mouse.y=e.clientY;
   if (mode!=='play' || panelOpen) return;
   if (locked){
-    const lookK=SENS*(1-0.25*ads);
+    const lookK=SENS/adsZoom();
     applyLookDelta(e.movementX*lookK, -e.movementY*lookK);
   }
 });
@@ -1586,7 +1873,8 @@ const ADS_HOLD_MS = 140;
 let holdAim=null;
 function beginHoldAim(pointerId, from){
   if (mode!=='play' || panelOpen || frogOpen || autoOver) return;
-  if (holdAim) endHoldAim(holdAim.pointerId, false);
+  if (holdAim && holdAim.pointerId!==pointerId) endHoldAim(holdAim.pointerId, false);
+  if (holdAim && holdAim.pointerId===pointerId) return;
   holdAim = { pointerId, from, adsOn:false };
   resumeAudioSync();
   if (btnF && from==='btn') btnF.classList.add('down');
@@ -1607,6 +1895,7 @@ function endHoldAim(pointerId, fire){
   clearTimeout(holdAim.timer);
   holdAim=null;
   if (btnF) btnF.classList.remove('down');
+  if (from==='btn' && firePtr && firePtr.id===pointerId) firePtr=null;
   if (autoMode){
     armAutoFire(from||'hold', false);
     toggleAds(false);
@@ -1623,65 +1912,132 @@ function endHoldAim(pointerId, fire){
   }
 }
 function cancelHoldAim(){
-  if (!holdAim) return;
-  endHoldAim(holdAim.pointerId, false);
+  if (holdAim) endHoldAim(holdAim.pointerId, false);
+  firePtr=null;
+  aimDrag.clear();
+  dragging=false; dragId=null;
+}
+
+function startFirePad(ev){
+  firePtr={ id:ev.pointerId, x:ev.clientX, y:ev.clientY, from:'btn', steered:false, dist:0 };
+  // Capture only this pointer so sliding off the pad still holds fire, and a
+  // second finger on the canvas can keep aiming.
+  try { ev.currentTarget.setPointerCapture && ev.currentTarget.setPointerCapture(ev.pointerId); } catch(err){}
+  beginHoldAim(ev.pointerId, 'btn');
+}
+function steerFromFirePad(ev){
+  if (!autoMode || !firePtr || firePtr.id!==ev.pointerId) return;
+  const dx=ev.clientX-firePtr.x, dy=ev.clientY-firePtr.y;
+  firePtr.x=ev.clientX; firePtr.y=ev.clientY;
+  firePtr.dist += Math.hypot(dx,dy);
+  const r=btnF.getBoundingClientRect();
+  const off=ev.clientX<r.left-2 || ev.clientX>r.right+2 || ev.clientY<r.top-2 || ev.clientY>r.bottom+2;
+  if (!firePtr.steered && (off || firePtr.dist>14)) firePtr.steered=true;
+  if (firePtr.steered && !locked) aimFromDelta(dx, dy);
 }
 
 aimlock.addEventListener('pointerdown', e => {
   if (frogOpen) return;
   if (mode==='title'){ startPlay(); return; }
-  if (mode!=='play' || panelOpen) return;
+  if (mode!=='play' || panelOpen || autoOver) return;
   if (e.button===2){ e.preventDefault(); return; }
   if (e.button!==0 && e.pointerType==='mouse') return;
-  dragging=true; dragId=e.pointerId; dragDist=0; lastPX=e.clientX; lastPY=e.clientY;
+  if (isFirePointer(e.pointerId)) return;
   const p0=eventToCanvas(e); clickX=p0.x; clickY=p0.y;
-  try { e.target.setPointerCapture && e.target.setPointerCapture(e.pointerId); } catch(err){}
-  // Mobile: drag on the canvas only aims. The single button holds to ADS / releases to fire.
+  beginAimDrag(e.pointerId, e.clientX, e.clientY);
+  // Do not setPointerCapture on the full-screen aim layer: that would risk
+  // eating a second finger. Pad capture is the only capture we take.
+  // Desktop AUTO/MANUAL: the same mouse button both aims and holds (fire or ADS).
   if (e.pointerType==='touch' || isTouchUI()) return;
   beginHoldAim(e.pointerId, 'mouse');
 });
-aimlock.addEventListener('pointermove', e => {
-  if (!dragging || e.pointerId!==dragId) return;
-  if (locked) return;
-  const dx=e.clientX-lastPX, dy=e.clientY-lastPY;
-  lastPX=e.clientX; lastPY=e.clientY;
-  dragDist += Math.hypot(dx,dy);
-  // Was 0.0038 (×1.15 on narrow screens): a short swipe could swing past a
-  // target, and with look easing the view kept drifting after release.
-  const k = (isTouchUI()||W<700?0.00235:0.0022) * (1-0.25*ads);
-  applyLookDelta(dx*k, -dy*k);
-});
-function endAimPointer(e){
-  if (e.button===2){ if (e.pointerId===dragId){ dragging=false; dragId=null; } return; }
+
+function onPlayPointerMove(e){
+  if (mode!=='play' || panelOpen || frogOpen) return;
+  if (isFirePointer(e.pointerId)){
+    if (firePtr.from==='btn') steerFromFirePad(e);
+    else if (autoMode && !locked && aimDrag.has(e.pointerId)) moveAimDrag(e.pointerId, e.clientX, e.clientY);
+    return;
+  }
+  if (aimDrag.has(e.pointerId)) moveAimDrag(e.pointerId, e.clientX, e.clientY);
+}
+function endPlayPointer(e, cancelled){
+  if (e.button===2){ endAimDrag(e.pointerId); return; }
   const id=e.pointerId;
-  if (dragId===id){ dragging=false; dragId=null; }
+  const wasAim=aimDrag.has(id);
+  endAimDrag(id);
+  if (isFirePointer(id) && firePtr.from==='btn'){
+    // pad pointerup is handled on the button; leave it to those listeners
+    return;
+  }
   if (holdAim && holdAim.pointerId===id){
-    endHoldAim(id, true);
-    if (!locked && !isTouchUI()){
+    endHoldAim(id, !cancelled);
+    if (!cancelled && !locked && !isTouchUI() && holdAim==null){
       try { aimlock.requestPointerLock && aimlock.requestPointerLock(); } catch(err){}
     }
   }
 }
-aimlock.addEventListener('pointerup', endAimPointer);
-aimlock.addEventListener('pointercancel', e => {
-  if (e.pointerId===dragId){ dragging=false; dragId=null; }
-  if (holdAim && holdAim.pointerId===e.pointerId) endHoldAim(e.pointerId, false);
-});
+
+document.addEventListener('pointermove', onPlayPointerMove, {capture:true, passive:true});
+aimlock.addEventListener('pointerup', e => endPlayPointer(e, false));
+aimlock.addEventListener('pointercancel', e => endPlayPointer(e, true));
+document.addEventListener('pointerup', e => {
+  if (mode!=='play') return;
+  if (aimDrag.has(e.pointerId) && e.target!==aimlock) endPlayPointer(e, false);
+}, {capture:true});
+document.addEventListener('pointercancel', e => {
+  if (mode!=='play') return;
+  if (aimDrag.has(e.pointerId) && e.target!==aimlock) endPlayPointer(e, true);
+}, {capture:true});
+
+// A second touch may not retarget to #aimlock on iOS while the pad holds
+// capture, so also accept aim-finger downs on the document (capture phase).
+document.addEventListener('pointerdown', e => {
+  if (mode!=='play' || panelOpen || frogOpen || autoOver) return;
+  if (e.button===2 || (e.button!==0 && e.pointerType==='mouse')) return;
+  if (isFirePointer(e.pointerId) || isChromeTarget(e.target)) return;
+  if (aimDrag.has(e.pointerId)) return;
+  if (e.target===aimlock || (e.target && aimlock.contains(e.target)) || e.target===canvas) return; // aimlock handler already ran
+  // Touches that land on the vignette, HUD empty space, or pads gutter.
+  if (e.target && (e.target.id==='pads' || e.target.classList.contains('vig') || e.target===document.body || e.target===root || e.target===hudEl)){
+    beginAimDrag(e.pointerId, e.clientX, e.clientY);
+  }
+}, {capture:true});
 
 if (btnF){
   btnF.addEventListener('pointerdown', ev => {
     ev.preventDefault(); ev.stopPropagation();
     resumeAudioSync();
-    try { ev.currentTarget.setPointerCapture && ev.currentTarget.setPointerCapture(ev.pointerId); } catch(err){}
-    if (mode==='play'&&!panelOpen&&!frogOpen) beginHoldAim(ev.pointerId, 'btn');
+    if (mode==='play'&&!panelOpen&&!frogOpen) startFirePad(ev);
   });
-  btnF.addEventListener('pointerup', ev => { ev.preventDefault(); ev.stopPropagation(); endHoldAim(ev.pointerId, true); });
+  btnF.addEventListener('pointermove', ev => {
+    if (isFirePointer(ev.pointerId)) steerFromFirePad(ev);
+  });
+  btnF.addEventListener('pointerup', ev => {
+    ev.preventDefault(); ev.stopPropagation();
+    if (firePtr && firePtr.id===ev.pointerId) firePtr=null;
+    endHoldAim(ev.pointerId, true);
+  });
+  btnF.addEventListener('lostpointercapture', ev => {
+    if (firePtr && firePtr.id===ev.pointerId && !(holdAim && holdAim.pointerId===ev.pointerId && ev.isPrimary===false)) {
+      // Keep holding if the pointer is still down; iOS can emit this when a
+      // second finger starts. Only end if the pointer is gone.
+      if (ev.relatedTarget==null && ev.buttons===0){
+        firePtr=null;
+        endHoldAim(ev.pointerId, false);
+      }
+    }
+  });
   btnF.addEventListener('touchend', ev => {
     ev.preventDefault(); ev.stopPropagation();
-    const id=holdAim?holdAim.pointerId:ev.pointerId;
+    const id=firePtr?firePtr.id:(holdAim?holdAim.pointerId:ev.pointerId);
+    firePtr=null;
     endHoldAim(id, true);
   }, {passive:false});
-  btnF.addEventListener('pointercancel', ev => { endHoldAim(ev.pointerId, false); });
+  btnF.addEventListener('pointercancel', ev => {
+    if (firePtr && firePtr.id===ev.pointerId) firePtr=null;
+    endHoldAim(ev.pointerId, false);
+  });
 }
 
 /* ---------------- targets ---------------- */
@@ -2167,7 +2523,7 @@ function ejectBrass(){
     life:1, w:12, h:4.4
   });
 }
-let lastEject=null, lastMuzzle=null, pendingBrass=false;
+let lastEject=null, lastMuzzle=null, pendingBrass=false, lastGunDrawn=null;
 
 const discovered=new Set();
 
@@ -2304,10 +2660,11 @@ function tryShoot(kind, sx, sy, src){
   ejectBrass();
   if (mag<=0) startReload();
 
-  // Always fire along the live reticle (screen center / lookDir) using the
-  // exact camera already drawn. Hip and ADS share that point; no click offset,
+  // Always fire along the live reticle using the camera as it is this frame
+  // (not the press-time aim). Hip and ADS share that point; no click offset,
   // no assist magnet, no spread.
-  const aimX=W/2, aimY=H/2;
+  const ret=reticleXY();
+  const aimX=ret.x, aimY=ret.y;
   const scoped = kind==='ads' || ads>=0.7;
   const hit=boardHitAt(aimX, aimY);
   if (autoMode) startAutoClock();
@@ -2455,6 +2812,7 @@ function finishAutoRound(kind){
   if (!autoMode || autoOver) return;
   autoOver=true;
   autoTiming=false;
+  toggleAds(false);
   if (kind==='timesup') autoTime=AUTO_LIMIT;
   autoHold=false; autoHoldSrc.clear();
   pendingOpen=null;
@@ -2469,6 +2827,7 @@ function finishAutoRound(kind){
 }
 function resetAutoRound(){
   autoHold=false; autoHoldSrc.clear();
+  toggleAds(false); ads=adsT=0;
   autoShots=0; autoHits=0; autoNice=0;
   autoTime=0; autoTiming=false; autoOver=false; autoNewBest=false; autoResetT=0;
   hideRoundCard();
@@ -2574,12 +2933,14 @@ function armAutoFire(src, on){
   const next=autoHoldSrc.size>0;
   if (next && !autoHold && autoMode && mode==='play' && !panelOpen && !frogOpen && !autoOver){
     autoHold=true;
+    toggleAds(true);
     if (reloading<=0 && fireCD<=0){
       if (mag<=0){ if (reserve<=0) reserve=90; startReload(); }
       else tryShoot((ads>=0.7)?'ads':'center');
     }
   } else {
     autoHold=next && autoMode;
+    if (autoMode && !autoHold) toggleAds(false);
   }
 }
 function setAutoMode(on){
@@ -2758,7 +3119,31 @@ function openPanel(st){
     const wrap=document.createElement('div');
     const grid=document.createElement('div'); grid.className='grid review-grid';
     const art=src.querySelector('.review-art');
-    if (art) grid.append(art.cloneNode(true));
+    if (art){
+      const cloned=art.cloneNode(true);
+      cloned.removeAttribute('aria-hidden');
+      grid.append(cloned);
+    }
+    const copy=document.createElement('div'); copy.className='copy';
+    const p=src.querySelector('.bd p');
+    if (p){
+      const bl=document.createElement('p'); bl.className='blurb';
+      bl.textContent=p.textContent;
+      copy.append(bl);
+    }
+    grid.append(copy);
+    wrap.append(grid);
+    pbody.append(wrap);
+  } else if (st.id==='permit'){
+    const src=document.getElementById('src-permit');
+    const wrap=document.createElement('div');
+    const grid=document.createElement('div'); grid.className='grid permit-grid';
+    const art=src.querySelector('.permit-art');
+    if (art){
+      const cloned=art.cloneNode(true);
+      cloned.removeAttribute('aria-hidden');
+      grid.append(cloned);
+    }
     const copy=document.createElement('div'); copy.className='copy';
     const p=src.querySelector('.bd p');
     if (p){
@@ -2909,8 +3294,10 @@ function update(dt, t){
     if (fxHold) flash=Math.max(flash, 0.88);
     else flash=Math.max(0,flash-dt*16);
     for (const tg of TGT){ if (tg.jolt) tg.jolt=Math.max(0, tg.jolt-dt*7); }
-    ads += (adsT-ads)*(1-Math.exp(-(reduce?14:10)*dt));
-    FOC = baseFOC * (1 + 0.5*ads);
+    syncAimCenter();
+    ads += (adsT-ads)*(1-Math.exp(-dt/((reduce?0.06:0.12)/3)));
+    if (Math.abs(adsT-ads)<0.002) ads=adsT;
+    FOC = baseFOC * adsZoom();
     hitMark=Math.max(0,hitMark-dt*4.2);
     if (reloading>0){
       reloading-=dt;
@@ -2981,7 +3368,7 @@ function update(dt, t){
         if (tg.hit) continue;
         const p=tgtPos(tg,t); const pr=project(p.x,p.y,p.z);
         if (!pr) continue;
-        const d=Math.hypot(pr.sx-W/2, pr.sy-H/2);
+        const d=Math.hypot(pr.sx-aimCX, pr.sy-aimCY);
         const rr=tg.r*pr.sc + grace;
         if (d<rr && d<bd){ bd=d; best=tg; }
       }
@@ -3483,7 +3870,7 @@ function drawTargets(t){
   const coneCap=mobile?2:3;
   const cone=nearerFirst.filter(d=>d.p.z>9.5 && angOf(d)<0.46).slice(0, coneCap);
   const coneIds=new Set(cone.map(d=>d.tg.id));
-  const under=boardHitAt(W/2,H/2);
+  const under=boardHitAt(aimCX, aimCY);
   const want=d=>{
     if (d.p.z<=9.5) return true;
     if (under && under.t.id===d.tg.id) return true;
@@ -3626,7 +4013,7 @@ function drawBrass(){
 function drawHitMarker(){
   if (hitMark<=0 || (mode==='title' && !unlocked)) return;
   const a=clamp(hitMark,0,1);
-  const x=W/2, y=H/2, inn=14, out=32;
+  const x=aimCX, y=aimCY, inn=14, out=32;
   ctx.save();
   ctx.translate(x,y);
   ctx.globalAlpha=a;
@@ -3696,38 +4083,22 @@ function drawGun(t){
   const hipDy = (H/2 + hipMy) - hipMu[1]*VM_H*hipS;
   const hipRot = -0.015 - rk*0.08;
 
-  // ADS: punched optic locked to exact screen center; body fills the lower half.
-  const adsReady = vmAds.complete && vmAds.naturalWidth;
-  const adsOc=VM.ads.optic;
-  let adsS = (H*0.5 - (mobile?16:8)) / Math.max(200, (1-adsOc[1])*VM_H);
-  adsS = mobile? Math.min(1.22, Math.max(0.95, adsS)) : Math.min(1.28, Math.max(1.02, adsS));
-  adsS = adsS + rk*0.012;
-  const adsDx = W/2 - adsOc[0]*VM_W*adsS;
-  const adsDy = H/2 - adsOc[1]*VM_H*adsS;
-  const adsRot = 0;
-
-  // Straight path into ADS: a blended anchor travels in a straight line from
-  // the hip muzzle (just under the reticle) to the ADS optic (exact center).
-  const k=ads;
-  const kE=k*k*(3-2*k);
-  const s = hipS + (adsS-hipS)*kE;
-  const au = hipMu[0] + (adsOc[0]-hipMu[0])*kE;
-  const av = hipMu[1] + (adsOc[1]-hipMu[1])*kE;
-  const tx = W/2 + hipMx*(1-kE);
-  const ty = H/2 + hipMy*(1-kE);
-  let dx = tx - au*VM_W*s;
-  let dy = ty - av*VM_H*s;
-  const rot = hipRot + (adsRot-hipRot)*kE;
-  if (kE<0.85){
-    const top=dy + VM.hip.top*VM_H*s;
-    const minTop=H*0.52;
-    if (top<minTop) dy += (minTop-top);
-  }
-
+  // Light ADS: the rifle stays on-screen, rises and centers slightly so the
+  // hip optic sits under a blue-dot reflex sight at the reticle.
+  const k=ads*ads*(3-2*ads);
+  const adsS=hipS*(mobile?1.06:1.08);
+  const s=hipS+(adsS-hipS)*k;
+  const oc=VM.hip.optic;
+  const adsDx=(aimCX + rk*3) - oc[0]*VM_W*s;
+  const adsDy=(aimCY + rk*5) - oc[1]*VM_H*s;
+  let dx=hipDx+(adsDx-hipDx)*k;
+  let dy=hipDy+(adsDy-hipDy)*k;
+  const rot=hipRot*(1-k);
+  const hide=0;
   const px = dx + 0.72*VM_W*s;
   const py = dy + 0.78*VM_H*s;
 
-  const mz = (k>0.5) ? VM.ads.muzzle : VM.hip.muzzle;
+  const mz = VM.hip.muzzle;
   const ej = VM.hip.eject;
   const M = vmMap(mz[0], mz[1], dx,dy,s,rot,px,py);
   const E = vmMap(ej[0], ej[1], dx,dy,s,rot,px,py);
@@ -3744,49 +4115,27 @@ function drawGun(t){
     }
   }
 
-  ctx.save();
-  if (rot){
-    ctx.translate(px,py);
-    ctx.rotate(rot);
-    ctx.translate(-px,-py);
-  }
-  ctx.save();
-  ctx.globalAlpha=0.28*(1-k*0.4);
-  ctx.fillStyle='#000';
-  const shx=dx+VM_W*s*0.58, shy=dy+VM_H*s*0.86;
-  ctx.beginPath(); ctx.ellipse(shx, shy, VM_W*s*0.22, 16+8*s, -0.08, 0, TAU); ctx.fill();
-  ctx.restore();
-
-  if (k<0.97 && vmHip.naturalWidth){
-    ctx.globalAlpha=1-k;
-    ctx.drawImage(vmHip, dx, dy, VM_W*s, VM_H*s);
-  }
-  if (k>0.03 && adsReady){
-    ctx.globalAlpha=k;
-    ctx.drawImage(vmAds, dx, dy, VM_W*s, VM_H*s);
-  }
-  ctx.globalAlpha=1;
-  ctx.restore();
-
-  // Red dot is the aim point: always screen center, matching the hit ray.
-  if (k>0.2 && adsReady){
-    const oc={x:W/2, y:H/2};
-    const a=clamp((k-0.2)/0.45, 0, 1);
-    const rr=Math.max(2.1, 3.15*s);
+  if (vmHip.naturalWidth){
     ctx.save();
-    ctx.globalAlpha=a;
-    ctx.fillStyle='rgba(255,40,36,.28)';
-    ctx.beginPath(); ctx.arc(oc.x, oc.y, rr*2.1, 0, TAU); ctx.fill();
-    ctx.fillStyle='#ff2a22';
-    ctx.beginPath(); ctx.arc(oc.x, oc.y, rr, 0, TAU); ctx.fill();
-    ctx.fillStyle='#ffd0c8';
-    ctx.beginPath(); ctx.arc(oc.x-rr*0.22, oc.y-rr*0.22, rr*0.28, 0, TAU); ctx.fill();
+    if (rot){
+      ctx.translate(px,py);
+      ctx.rotate(rot);
+      ctx.translate(-px,-py);
+    }
+    ctx.globalAlpha=0.28;
+    ctx.fillStyle='#000';
+    const shx=dx+VM_W*s*0.58, shy=dy+VM_H*s*0.86;
+    ctx.beginPath(); ctx.ellipse(shx, shy, VM_W*s*0.22, 16+8*s, -0.08, 0, TAU); ctx.fill();
+    ctx.globalAlpha=1;
+    ctx.drawImage(vmHip, dx, dy, VM_W*s, VM_H*s);
     ctx.restore();
   }
+  lastGunDrawn={ visible:true, alpha:1, x:dx, y:dy, s, rot, ads, k, inView:(dy<H-20 && dy+VM_H*s>20) };
+
 
   // Muzzle flash at the barrel tip, aimed at the screen-center reticle.
   if (flash>0){
-    const mx=M.x, my=M.y, f=flash, adsFlash=k>0.5;
+    const mx=M.x, my=M.y, f=flash, adsFlash=false;
     ctx.save();
     ctx.translate(mx, my);
     if (adsFlash){
@@ -3830,9 +4179,87 @@ function drawGun(t){
 }
 
 
+function drawBlueSight(){
+  if (ads<=0.02 || (mode==='title' && !unlocked)) return;
+  const x=aimCX, y=aimCY;
+  const a=ads*ads*(3-2*ads);
+  const mobile=W<700 || H>W*1.2;
+  ctx.save();
+  ctx.globalAlpha=a;
+
+  // Faint electric-blue laser from the muzzle toward the dot.
+  if (lastMuzzle){
+    const mx=lastMuzzle.x, my=lastMuzzle.y;
+    const ldx=x-mx, ldy=y-my, len=Math.hypot(ldx,ldy);
+    if (len>16){
+      const ux=ldx/len, uy=ldy/len;
+      const x2=x-ux*9, y2=y-uy*9;
+      const lg=ctx.createLinearGradient(mx,my,x2,y2);
+      lg.addColorStop(0,'rgba(30,160,255,0)');
+      lg.addColorStop(0.18,'rgba(30,180,255,0.07)');
+      lg.addColorStop(0.7,'rgba(70,220,255,0.34)');
+      lg.addColorStop(1,'rgba(200,250,255,0.06)');
+      ctx.strokeStyle=lg;
+      ctx.lineWidth=2.4;
+      ctx.lineCap='round';
+      ctx.beginPath(); ctx.moveTo(mx,my); ctx.lineTo(x2,y2); ctx.stroke();
+      ctx.strokeStyle='rgba(210,250,255,0.5)';
+      ctx.lineWidth=0.85;
+      ctx.beginPath(); ctx.moveTo(mx,my); ctx.lineTo(x2,y2); ctx.stroke();
+    }
+  }
+
+  // Minimal reflex-sight glass, sitting on the optic around the aim point.
+  const gw=mobile?70:86, gh=mobile?46:56, rr=8;
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(-gw/2,-gh/2,gw,gh,rr);
+  else { ctx.rect(-gw/2,-gh/2,gw,gh); }
+  ctx.fillStyle='rgba(120,200,255,0.05)';
+  ctx.fill();
+  ctx.strokeStyle='rgba(18,24,32,0.88)';
+  ctx.lineWidth=2;
+  ctx.stroke();
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(-gw/2+1.4,-gh/2+1.4,gw-2.8,gh-2.8,rr-1.2);
+  else { ctx.rect(-gw/2+1.4,-gh/2+1.4,gw-2.8,gh-2.8); }
+  ctx.strokeStyle='rgba(200,230,255,0.38)';
+  ctx.lineWidth=1;
+  ctx.stroke();
+  const gl=ctx.createRadialGradient(-gw*0.22,-gh*0.28,1, -gw*0.08,-gh*0.1, gw*0.55);
+  gl.addColorStop(0,'rgba(255,255,255,0.22)');
+  gl.addColorStop(0.35,'rgba(180,230,255,0.06)');
+  gl.addColorStop(1,'rgba(180,230,255,0)');
+  ctx.fillStyle=gl;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(-gw/2,-gh/2,gw,gh,rr);
+  else { ctx.rect(-gw/2,-gh/2,gw,gh); }
+  ctx.fill();
+  ctx.restore();
+
+  // Vivid electric-blue dot with a soft halo — this is the shot origin.
+  const halo=ctx.createRadialGradient(x,y,0.4,x,y,15);
+  halo.addColorStop(0,'rgba(210,252,255,0.95)');
+  halo.addColorStop(0.16,'rgba(40,210,255,0.85)');
+  halo.addColorStop(0.42,'rgba(20,140,255,0.28)');
+  halo.addColorStop(1,'rgba(20,130,255,0)');
+  ctx.fillStyle=halo;
+  ctx.beginPath(); ctx.arc(x,y,15,0,TAU); ctx.fill();
+  ctx.fillStyle='#2ae0ff';
+  ctx.shadowColor='rgba(40,200,255,0.85)';
+  ctx.shadowBlur=8;
+  ctx.beginPath(); ctx.arc(x,y,3.15,0,TAU); ctx.fill();
+  ctx.shadowBlur=0;
+  ctx.fillStyle='#eaffff';
+  ctx.beginPath(); ctx.arc(x-0.55,y-0.6,1.05,0,TAU); ctx.fill();
+
+  ctx.restore();
+}
+
 function drawCrosshair(){
   if (mode==='title' && !unlocked) return;
-  const x=W/2, y=H/2, g=8, arm=11;
+  const ret=reticleXY(), x=ret.x, y=ret.y, g=8, arm=11;
   // hover?
   let on=false;
   if (mode==='play'){
@@ -3862,6 +4289,7 @@ function drawCrosshair(){
 }
 
 function render(t){
+  syncAimCenter();
   drawSky(t);
   drawMountains();
   drawFloor();
@@ -3876,6 +4304,7 @@ function render(t){
   drawGun(t);
   drawBrass();
   drawCrosshair();
+  drawBlueSight();
   drawHitMarker();
 }
 
@@ -3943,11 +4372,14 @@ syncAutoUI();
 if (qs.has('auto')){ startPlay(); setAutoMode(true); }
 
 window.__pov = {
-  get state(){ return { mode, yaw:cam.yaw, pitch:cam.pitch, auto:!!autoMode, autoHold:!!autoHold, autoShots, autoHits, autoNice, autoPanelBlocked, autoTime, autoTiming:!!autoTiming, autoOver:!!autoOver, autoCard, autoBest, autoNewBest:!!autoNewBest, autoResetT, timerText:fmtClock(autoTime), cleared:TGT.filter(t=>t.cleared).map(t=>t.id), clearedN:autoCleared(), accuracy:autoAccuracy(), panel:panelOpen, panelId: panelOpen?(pbody.querySelector('#ph')?.textContent||''):null, hits:hitCount, hitIds:TGT.filter(t=>t.hit).map(t=>t.id), discovered:[...discovered], pending:!!pendingOpen, tracers:tracers.length, bits:bits.length, started:mode==='play', ads, adsT, mag, frog:!!frogOpen, mascot:false, muted:!!audioMuted, audio: actx?actx.state:null, audioUnlocked:!!audioUnlocked, foc:FOC, baseFOC, silent:!!(silentEl&&!silentEl.paused), session:(navigator.audioSession&&navigator.audioSession.type)||null, sfxFiles:{shot:!!sfxBufs.shot,hit:!!sfxBufs.hit,reload:!!sfxBufs.reload,nice:!!sfxBufs.nice}, lastSfx:sfxLog.length?sfxLog[sfxLog.length-1]:null, lastShot, flash, recoil, fxHold:!!fxHold, holes:TGT.reduce((n,t)=>n+((t.holes&&t.holes.length)||0),0), debris:bits.length, W, H, dpr }; },
+  reticle: reticleXY,
+  scope(){ return { ads, adsT, zoom:adsZoom(), foc:FOC, baseFOC, cx:aimCX, cy:aimCY, sight:'bluedot', gun:lastGunDrawn&&{visible:!!lastGunDrawn.visible, alpha:lastGunDrawn.alpha, inView:!!lastGunDrawn.inView, ads:lastGunDrawn.ads} }; },
+  projectPoint(x,y,z){ return project(x,y,z); },
+  get state(){ return { mode, yaw:cam.yaw, pitch:cam.pitch, auto:!!autoMode, autoHold:!!autoHold, autoShots, autoHits, autoNice, autoPanelBlocked, reticle:reticleXY(), zoom:adsZoom(), aimPtrs:aimDrag.size, firePtr:firePtr&&{id:firePtr.id,steered:!!firePtr.steered}, autoTime, autoTiming:!!autoTiming, autoOver:!!autoOver, autoCard, autoBest, autoNewBest:!!autoNewBest, autoResetT, timerText:fmtClock(autoTime), cleared:TGT.filter(t=>t.cleared).map(t=>t.id), clearedN:autoCleared(), accuracy:autoAccuracy(), panel:panelOpen, panelId: panelOpen?(pbody.querySelector('#ph')?.textContent||''):null, hits:hitCount, hitIds:TGT.filter(t=>t.hit).map(t=>t.id), discovered:[...discovered], pending:!!pendingOpen, tracers:tracers.length, bits:bits.length, started:mode==='play', ads, adsT, mag, frog:!!frogOpen, mascot:false, muted:!!audioMuted, audio: actx?actx.state:null, audioUnlocked:!!audioUnlocked, foc:FOC, baseFOC, silent:!!(silentEl&&!silentEl.paused), session:(navigator.audioSession&&navigator.audioSession.type)||null, sfxFiles:{shot:!!sfxBufs.shot,hit:!!sfxBufs.hit,reload:!!sfxBufs.reload,nice:!!sfxBufs.nice}, lastSfx:sfxLog.length?sfxLog[sfxLog.length-1]:null, lastShot, flash, recoil, fxHold:!!fxHold, holes:TGT.reduce((n,t)=>n+((t.holes&&t.holes.length)||0),0), debris:bits.length, W, H, dpr }; },
   start: startPlay,
   setAutoMode,
   toggleAuto(){ return setAutoMode(!autoMode); },
-  holdAuto(on){ if (on) armAutoFire('test', true); else { autoHoldSrc.clear(); autoHold=false; } return !!autoHold; },
+  holdAuto(on){ if (on) armAutoFire('test', true); else { autoHoldSrc.clear(); autoHold=false; toggleAds(false); } return !!autoHold; },
   resetRound: resetAutoRound,
   playAgain: resetAutoRound,
   expireRound(){ if (!autoMode) setAutoMode(true); if (!autoTiming && autoTime<=0) { autoTime=0; startAutoClock(); } autoTime=AUTO_LIMIT; finishAutoRound('timesup'); },
@@ -3993,7 +4425,7 @@ window.__pov = {
   get sfxLog(){ return sfxLog.slice(); },
   hideMascot(){ setMascot('off'); mascotTime=0; },
   showMascot(which){ setMascot(which|| (mode==='play'?'ingame':'title')); mascotTime=0; },
-  setAds(on){ toggleAds(!!on); ads=adsT; },
+  setAds(on){ toggleAds(!!on); ads=adsT; FOC=baseFOC*adsZoom(); syncAimCenter(); },
   look(yaw,pitch){
     if (yaw!=null) cam.tyaw=cam.yaw=clamp(yaw,-MAX_YAW,MAX_YAW);
     if (pitch!=null) cam.tpitch=cam.pitch=clamp(pitch,-MAX_PITCH,MAX_PITCH);
@@ -4014,14 +4446,14 @@ window.__pov = {
       const t=TGT.find(x=>x.id===id); if(!t) return null;
       const p=tgtPos(t,lastT); const pr=project(p.x,p.y,p.z); if(!pr) return null;
       const ax=pr.sx+ox, ay=pr.sy+oy;
-      cam.tyaw=cam.yaw=clamp(cam.yaw+(ax-W/2)/FOC, -MAX_YAW, MAX_YAW);
-      cam.tpitch=cam.pitch=clamp(cam.pitch-(ay-H/2)/FOC, -MAX_PITCH, MAX_PITCH);
+      cam.tyaw=cam.yaw=clamp(cam.yaw+(ax-aimCX)/FOC, -MAX_YAW, MAX_YAW);
+      cam.tpitch=cam.pitch=clamp(cam.pitch-(ay-aimCY)/FOC, -MAX_PITCH, MAX_PITCH);
     }
     const t=TGT.find(x=>x.id===id); const p=tgtPos(t,lastT); const pr=project(p.x,p.y,p.z);
-    const under=boardHitAt(W/2,H/2);
-    return pr?{x:pr.sx,y:pr.sy,r:t.r*pr.sc,aimX:W/2,aimY:H/2,ox,oy, under:under&&under.t.id}:null;
+    const under=boardHitAt(aimCX, aimCY);
+    return pr?{x:pr.sx,y:pr.sy,r:t.r*pr.sc,aimX:aimCX,aimY:aimCY,ox,oy, under:under&&under.t.id}:null;
   },
-  underReticle(){ const h=boardHitAt(W/2,H/2); return h?{id:h.t.id,d:h.d,r:h.rr}:null; },
+  underReticle(){ const h=boardHitAt(aimCX, aimCY); return h?{id:h.t.id,d:h.d,r:h.rr}:null; },
   get lastShot(){ return lastShot; },
   labels(){ return lastLabels.slice(); },
   openTarget(id){
