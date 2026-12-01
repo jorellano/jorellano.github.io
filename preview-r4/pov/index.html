@@ -2527,31 +2527,51 @@ let lastEject=null, lastMuzzle=null, pendingBrass=false, lastGunDrawn=null;
 
 const discovered=new Set();
 
-function muzzleWorld(){
-  // approximate gun muzzle in world, slightly right and down from camera, forward a bit
+function unproject(sx, sy, depth){
+  const z2=Math.max(0.2, depth);
+  const x1=(sx-aimCX)*z2/FOC;
+  const y1=(aimCY-sy)*z2/FOC;
+  const cy=Math.cos(cam.yaw), syw=Math.sin(cam.yaw);
+  const cp=Math.cos(cam.pitch), sp=Math.sin(cam.pitch);
+  const dy=y1*cp + z2*sp;
+  const z1=-y1*sp + z2*cp;
+  const dx=x1*cy + z1*syw;
+  const dz=-x1*syw + z1*cy;
+  return {x:dx, y:dy+1.62, z:dz};
+}
+
+function lookDirPoint(dist){
   const d=lookDir();
-  // right vector
+  return {x:d.x*dist, y:1.62+d.y*dist, z:d.z*dist};
+}
+
+function muzzleWorld(){
+  // Unproject the visible barrel tip so the 3D muzzle matches the mesh.
+  const depth=0.55;
+  if (lastMuzzle) return unproject(lastMuzzle.x, lastMuzzle.y, depth);
+  const d=lookDir();
   const rx=Math.cos(cam.yaw), rz=-Math.sin(cam.yaw);
-  return {
-    x: d.x*0.35 + rx*0.28,
-    y: 1.62 + d.y*0.35 - 0.22,
-    z: d.z*0.35 + rz*0.28 + 0 // cam at z=0
-  };
+  return { x:d.x*depth + rx*0.08, y:1.62 + d.y*depth - 0.06, z:d.z*depth + rz*0.08 };
 }
 
 function spawnTracer(tx,ty,tz){
-  // Short, thin needle near the muzzle — not a beam from gun to target.
+  // Blue bolt from the visible muzzle, aimed at a point on the camera-forward
+  // ray so the trail leaves the barrel and converges on the reticle.
   if (reduce && autoMode) return;
   const m=muzzleWorld();
-  const dx=tx-m.x, dy=ty-m.y, dz=tz-m.z;
+  const aim=lookDirPoint(Math.hypot(tx, ty-1.62, tz)||18);
+  const dx=aim.x-m.x, dy=aim.y-m.y, dz=aim.z-m.z;
   const len=Math.hypot(dx,dy,dz)||1;
   const ux=dx/len, uy=dy/len, uz=dz/len;
-  const s0=0.42, s1=0.42+Math.min(1.7, len*0.2);
-  const life=autoMode?0.16:0.07;
+  const speed=autoMode?110:95;
+  const life=autoMode?0.18:0.14;
   tracers.push({
-    x:m.x+ux*s1, y:m.y+uy*s1, z:m.z+uz*s1,
-    tx:m.x+ux*s0, ty:m.y+uy*s0, tz:m.z+uz*s0,
-    vx:ux*90, vy:uy*90, vz:uz*90,
+    x:m.x+ux*0.12, y:m.y+uy*0.12, z:m.z+uz*0.12,
+    tx:m.x, ty:m.y, tz:m.z,
+    vx:ux*speed, vy:uy*speed, vz:uz*speed,
+    mx:lastMuzzle?lastMuzzle.x:null,
+    my:lastMuzzle?lastMuzzle.y:null,
+    pinTail:true,
     life, life0:life
   });
 }
@@ -2670,7 +2690,8 @@ function tryShoot(kind, sx, sy, src){
   if (autoMode) startAutoClock();
 
   if (hit){
-    spawnTracer(hit.p.x, hit.p.y, hit.p.z);
+    const aimP=lookDirPoint(Math.hypot(hit.p.x, hit.p.y-1.62, hit.p.z)||18);
+    spawnTracer(aimP.x, aimP.y, aimP.z);
     hit.t.hit=true;
     spawnTargetImpact(hit.t, hit.p, hit.pr, aimX, aimY);
     if (!autoMode) pendingOpen={ t:hit.t, wait:0.52 };
@@ -3338,10 +3359,12 @@ function update(dt, t){
     // shootQ is processed at the top of update, before recoil easing
     for (let i=tracers.length-1;i>=0;i--){
       const tr=tracers[i];
-      tr.x+=tr.vx*dt; tr.y+=tr.vy*dt; tr.z+=tr.vz*dt;
-      if (tr.tx!=null){ tr.tx+=tr.vx*dt; tr.ty+=tr.vy*dt; tr.tz+=tr.vz*dt; }
-      tr.life-=dt;
-      if (tr.life<=0 || tr.z>90) tracers.splice(i,1);
+      if (!fxHold){
+        tr.x+=tr.vx*dt; tr.y+=tr.vy*dt; tr.z+=tr.vz*dt;
+        if (tr.tx!=null){ tr.tx+=tr.vx*dt; tr.ty+=tr.vy*dt; tr.tz+=tr.vz*dt; }
+        tr.life-=dt;
+        if (tr.life<=0 || tr.z>90) tracers.splice(i,1);
+      }
     }
     for (let i=bits.length-1;i>=0;i--){
       const b=bits[i];
@@ -3981,14 +4004,25 @@ function drawBits(){
 function drawTracers(){
   for (const tr of tracers){
     const a=project(tr.x,tr.y,tr.z);
-    const tail=project(tr.tx!=null?tr.tx:tr.x-tr.vx*0.01, tr.ty!=null?tr.ty:tr.y-tr.vy*0.01, tr.tz!=null?tr.tz:tr.z-tr.vz*0.01);
+    let tail;
+    if (tr.pinTail && lastMuzzle){
+      tail={sx:lastMuzzle.x, sy:lastMuzzle.y};
+    } else if (tr.pinTail && tr.mx!=null){
+      tail={sx:tr.mx, sy:tr.my};
+    } else {
+      tail=project(tr.tx!=null?tr.tx:tr.x-tr.vx*0.01, tr.ty!=null?tr.ty:tr.y-tr.vy*0.01, tr.tz!=null?tr.tz:tr.z-tr.vz*0.01);
+    }
     if (!a||!tail) continue;
     const al=clamp(tr.life/Math.max(tr.life0||0.07,0.001), 0, 1);
     const g=ctx.createLinearGradient(tail.sx,tail.sy,a.sx,a.sy);
-    g.addColorStop(0,'rgba(255,220,150,0)');
-    g.addColorStop(0.65,`rgba(255,228,180,${0.5*al})`);
-    g.addColorStop(1,`rgba(255,252,240,${0.85*al})`);
-    ctx.strokeStyle=g; ctx.lineWidth=1.15; ctx.lineCap='butt';
+    g.addColorStop(0,'rgba(30,140,255,0)');
+    g.addColorStop(0.25,`rgba(40,180,255,${0.35*al})`);
+    g.addColorStop(0.7,`rgba(80,220,255,${0.75*al})`);
+    g.addColorStop(1,`rgba(230,250,255,${0.95*al})`);
+    ctx.strokeStyle=g; ctx.lineWidth=2.15; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(tail.sx,tail.sy); ctx.lineTo(a.sx,a.sy); ctx.stroke();
+    ctx.strokeStyle=`rgba(180,240,255,${0.45*al})`;
+    ctx.lineWidth=1.05;
     ctx.beginPath(); ctx.moveTo(tail.sx,tail.sy); ctx.lineTo(a.sx,a.sy); ctx.stroke();
   }
 }
@@ -4036,11 +4070,14 @@ const vmHip=new Image(), vmAds=new Image();
 vmHip.src='assets/m4-hip.webp?v=8';
 vmAds.src='assets/m4-ads.webp?v=8';
 const VM={
-  // v8 hip is a first-person over-the-gun pose: muzzle/front sight near mid-frame,
-  // stock in the lower right, barrel pointing at the image center.
-  hip:{ muzzle:[618/VM_W, 320/VM_H], eject:[800/VM_W, 545/VM_H], optic:[692/VM_W, 317/VM_H], top:277/VM_H, right:1074/VM_W, left:278/VM_W },
-  // ADS optic is the punched-lens centroid, locked to screen center.
-  ads:{ optic:[639/VM_W, 330/VM_H], muzzle:[639/VM_W, 318/VM_H] }
+  // Hip art is composed around the camera look-at (image center). We pin
+  // that aim point to the screen reticle so the bore, the aim ray and the
+  // shot all share one camera-forward vector. Muzzle is the bore front,
+  // just below the front sight on the handguard tube.
+  hip:{ muzzle:[612/VM_W, 374/VM_H], eject:[800/VM_W, 545/VM_H], optic:[692/VM_W, 317/VM_H], aim:[640/VM_W, 360/VM_H], top:277/VM_H, right:1074/VM_W, left:278/VM_W },
+  // ADS art looks down the sights: optic at the punched-lens centroid,
+  // barrel on the vertical centerline under the reticle.
+  ads:{ optic:[639/VM_W, 330/VM_H], muzzle:[639/VM_W, 348/VM_H], aim:[639/VM_W, 350/VM_H], lensR:32.6, rimR:41.2 }
 };
 
 function vmMap(u,v, dx,dy,s,rot,px,py){
@@ -4053,58 +4090,101 @@ function vmMap(u,v, dx,dy,s,rot,px,py){
   return {x,y};
 }
 
+function poseViewmodel(mz, aim, offX, offY, s, extraRot){
+  // Place the sprite so the muzzle sits at its offset from the reticle
+  // and the barrel axis (muzzle -> aim UV) is rotated onto the reticle.
+  // No rest cant: extraRot is recoil-only.
+  const muzX=aimCX+offX + (mz[0]-aim[0])*VM_W*s;
+  const muzY=aimCY+offY + (mz[1]-aim[1])*VM_H*s;
+  const sprDx=(aim[0]-mz[0])*VM_W*s, sprDy=(aim[1]-mz[1])*VM_H*s;
+  const sprLen=Math.hypot(sprDx,sprDy);
+  let rot=(extraRot||0);
+  // Skip alignment rotation when the authored axis is tiny (ADS is already
+  // looking down the bore). A 2px axis plus recoil would otherwise spin the mesh.
+  if (sprLen>6){
+    const sprAng=Math.atan2(sprDy, sprDx);
+    const destAng=Math.atan2(aimCY-muzY, aimCX-muzX);
+    rot=(destAng-sprAng)+(extraRot||0);
+  }
+  const dx=muzX - mz[0]*VM_W*s;
+  const dy=muzY - mz[1]*VM_H*s;
+  return {dx, dy, rot, px:muzX, py:muzY, muzX, muzY};
+}
+
+function drawVm(img, dx, dy, s, rot, px, py, alpha){
+  if (!img || !img.naturalWidth || alpha<=0.01) return;
+  ctx.save();
+  if (rot){
+    ctx.translate(px,py);
+    ctx.rotate(rot);
+    ctx.translate(-px,-py);
+  }
+  ctx.globalAlpha=0.28*alpha;
+  ctx.fillStyle='#000';
+  const shx=dx+VM_W*s*0.58, shy=dy+VM_H*s*0.86;
+  ctx.beginPath(); ctx.ellipse(shx, shy, VM_W*s*0.22, 16+8*s, -0.08, 0, TAU); ctx.fill();
+  ctx.globalAlpha=alpha;
+  ctx.drawImage(img, dx, dy, VM_W*s, VM_H*s);
+  ctx.restore();
+}
+
 function drawGun(t){
   if (mode==='title' && !unlocked) return;
   if (!vmHip.complete || !vmHip.naturalWidth) return;
   const mobile=W<700 || H>W*1.2;
-  const sway=(reduce||ads>0.7)?0:(1-ads*0.85);
+  const sway=(reduce||ads>0.55)?0:(1-ads*0.85);
   const bobX=(Math.sin(t*1.05)*4 + Math.sin(t*0.37)*2.2)*sway;
   const bobY=(Math.cos(t*1.22)*3 + Math.sin(t*0.7)*1.8)*sway;
   const rk=recoil;
+  const k=ads*ads*(3-2*ads);
 
-  // Hip: pin the barrel tip just below (and slightly right of) the screen-center
-  // crosshair, like a COD hip view. The rifle sits lower center/right and the
-  // bore points at the reticle. Scale keeps both hands on a 430px phone and
-  // the gun body under the mid-screen targets.
-  const hipMu=VM.hip.muzzle;
+  // Base scale keeps both hands on a 430px phone; the stock may clip
+  // slightly on the right, which is normal for an FPS viewmodel.
+  // On tall portrait screens the 720px art would otherwise end mid-frame
+  // and leave a hard crop line over empty ground — grow the mesh so the
+  // hands/gun reach or pass the bottom edge while the aim stays pinned
+  // to the reticle.
+  const tall=mobile && H>=W*1.5;
   let hipS;
   if (mobile){
-    hipS = Math.min(0.82, (W*0.5 + 110) / Math.max(120, (VM.hip.right - hipMu[0])*VM_W));
-    hipS = Math.max(0.62, hipS);
+    hipS = Math.min(0.78, (W*0.62) / Math.max(200, (VM.hip.right-0.5)*VM_W));
+    hipS = Math.max(0.58, hipS);
+    if (tall){
+      const need=(H-aimCY+16)/Math.max(80, (1-VM.hip.aim[1])*VM_H);
+      hipS=Math.max(hipS, need);
+      hipS=Math.min(hipS, 1.5);
+    }
   } else {
-    hipS = (H*0.46) / Math.max(200, (1-VM.hip.top)*VM_H);
-    hipS = Math.min(1.05, Math.max(0.82, hipS));
+    hipS = (H*0.50) / Math.max(200, (1-VM.hip.top)*VM_H);
+    hipS = Math.min(1.05, Math.max(0.78, hipS));
   }
-  const hipGap = mobile? 36 : 58;
-  const opticTopOff = (hipMu[1]-VM.hip.top)*VM_H*hipS;
-  const hipMx = (mobile? 6 : 14) + bobX + rk*8;
-  const hipMy = opticTopOff + hipGap + bobY + rk*16;
-  const hipDx = (W/2 + hipMx) - hipMu[0]*VM_W*hipS;
-  const hipDy = (H/2 + hipMy) - hipMu[1]*VM_H*hipS;
-  const hipRot = -0.015 - rk*0.08;
-
-  // Light ADS: the rifle stays on-screen, rises and centers slightly so the
-  // hip optic sits under a blue-dot reflex sight at the reticle.
-  const k=ads*ads*(3-2*ads);
   const adsS=hipS*(mobile?1.06:1.08);
-  const s=hipS+(adsS-hipS)*k;
-  const oc=VM.hip.optic;
-  const adsDx=(aimCX + rk*3) - oc[0]*VM_W*s;
-  const adsDy=(aimCY + rk*5) - oc[1]*VM_H*s;
-  let dx=hipDx+(adsDx-hipDx)*k;
-  let dy=hipDy+(adsDy-hipDy)*k;
-  const rot=hipRot*(1-k);
-  const hide=0;
-  const px = dx + 0.72*VM_W*s;
-  const py = dy + 0.78*VM_H*s;
+  const sHip=hipS;
+  const sAds=adsS;
 
-  const mz = VM.hip.muzzle;
-  const ej = VM.hip.eject;
-  const M = vmMap(mz[0], mz[1], dx,dy,s,rot,px,py);
-  const E = vmMap(ej[0], ej[1], dx,dy,s,rot,px,py);
-  lastMuzzle = M;
-  lastEject = E;
+  // Shared forward: barrel axis is rotated onto the screen-center reticle
+  // (camera forward). No rest yaw/pitch cant. Recoil is a brief kick.
+  // Hip uses the hip mesh with its authored look-at (image center) pinned
+  // to the reticle; ADS raises into the sights mesh so the barrel sits
+  // on the centerline under the red dot. Bob/recoil are the only offsets,
+  // and poseViewmodel rotates them out of the aim axis except a small
+  // recoil kick.
+  const recKick=-rk*0.06;
+  const hipPose=poseViewmodel(VM.hip.muzzle, VM.hip.aim, bobX+rk*8, bobY+rk*14, sHip, recKick);
+  const adsSpec=VM.ads;
+  const adsPose=poseViewmodel(adsSpec.muzzle, adsSpec.aim, rk*3, rk*5, sAds, recKick);
+  const haveAds=vmAds.complete && vmAds.naturalWidth;
+  const adsA=haveAds?k:0;
+  const hipA=haveAds?(1-k):1;
+
+  const usePose= (haveAds && k>0.5)?adsPose:hipPose;
+  const useS= (haveAds && k>0.5)?sAds:sHip;
+  const useVM= (haveAds && k>0.5)?adsSpec:VM.hip;
+
   if (pendingBrass){
+    const ejUV=VM.hip.eject;
+    const Epre=vmMap(ejUV[0], ejUV[1], hipPose.dx, hipPose.dy, sHip, hipPose.rot, hipPose.px, hipPose.py);
+    lastEject=Epre;
     pendingBrass=false;
     ejectBrass();
     if (brass[0]){
@@ -4115,152 +4195,132 @@ function drawGun(t){
     }
   }
 
-  if (vmHip.naturalWidth){
-    ctx.save();
-    if (rot){
-      ctx.translate(px,py);
-      ctx.rotate(rot);
-      ctx.translate(-px,-py);
-    }
-    ctx.globalAlpha=0.28;
-    ctx.fillStyle='#000';
-    const shx=dx+VM_W*s*0.58, shy=dy+VM_H*s*0.86;
-    ctx.beginPath(); ctx.ellipse(shx, shy, VM_W*s*0.22, 16+8*s, -0.08, 0, TAU); ctx.fill();
-    ctx.globalAlpha=1;
-    ctx.drawImage(vmHip, dx, dy, VM_W*s, VM_H*s);
-    ctx.restore();
-  }
-  lastGunDrawn={ visible:true, alpha:1, x:dx, y:dy, s, rot, ads, k, inView:(dy<H-20 && dy+VM_H*s>20) };
+  if (hipA>0.01) drawVm(vmHip, hipPose.dx, hipPose.dy, sHip, hipPose.rot, hipPose.px, hipPose.py, hipA);
+  if (adsA>0.01) drawVm(vmAds, adsPose.dx, adsPose.dy, sAds, adsPose.rot, adsPose.px, adsPose.py, adsA);
 
+  const M=vmMap(useVM.muzzle[0], useVM.muzzle[1], usePose.dx, usePose.dy, useS, usePose.rot, usePose.px, usePose.py);
+  const A=vmMap(useVM.aim[0], useVM.aim[1], usePose.dx, usePose.dy, useS, usePose.rot, usePose.px, usePose.py);
+  const ej=VM.hip.eject;
+  const E=vmMap(ej[0], ej[1], hipPose.dx, hipPose.dy, sHip, hipPose.rot, hipPose.px, hipPose.py);
+  lastMuzzle=M;
+  lastEject=E;
+  const ax=A.x-M.x, ay=A.y-M.y, alen=Math.hypot(ax,ay)||1;
+  const align=Math.abs((aimCX-M.x)*ay-(aimCY-M.y)*ax)/alen;
+  lastGunDrawn={
+    visible:true, alpha:1, x:usePose.dx, y:usePose.dy, s:useS, rot:usePose.rot, ads, k,
+    inView:(usePose.dy<H-20 && usePose.dy+VM_H*useS>20),
+    muzzle:{x:M.x,y:M.y}, aim:{x:A.x,y:A.y},
+    align, adsMesh:!!(haveAds && k>0.5), bottom:usePose.dy+VM_H*useS, tall:!!tall
+  };
 
-  // Muzzle flash at the barrel tip, aimed at the screen-center reticle.
+  // Muzzle flash at the barrel tip, aimed along the shared forward
+  // (camera center / reticle).
   if (flash>0){
-    const mx=M.x, my=M.y, f=flash, adsFlash=false;
+    const mx=M.x, my=M.y, f=flash;
     ctx.save();
     ctx.translate(mx, my);
-    if (adsFlash){
-      glow(ctx, 0, 0, 26, 'rgba(255,220,160,ALP)', 0.55*f);
-      glow(ctx, 0, 0, 11, 'rgba(255,255,240,ALP)', 0.95*f);
-      ctx.rotate(Math.atan2(H/2 - my, W/2 - mx));
-      ctx.fillStyle=`rgba(255,248,220,${0.95*f})`;
-      ctx.beginPath(); ctx.ellipse(3, 0, 7, 3.4, 0, 0, TAU); ctx.fill();
-      ctx.fillStyle=`rgba(255,190,80,${0.7*f})`;
-      ctx.beginPath(); ctx.moveTo(0,-2.4); ctx.lineTo(18*f,0); ctx.lineTo(0,2.4); ctx.closePath(); ctx.fill();
-      ctx.fillStyle=`rgba(255,140,40,${0.4*f})`;
-      ctx.beginPath(); ctx.moveTo(0,-1.4); ctx.lineTo(26*f,0); ctx.lineTo(0,1.4); ctx.closePath(); ctx.fill();
-    } else {
-      const ang=Math.atan2(H/2 - my, W/2 - mx);
-      ctx.rotate(ang);
-      glow(ctx, 4, 0, 28, 'rgba(255,190,100,ALP)', 0.5*f);
-      glow(ctx, 1, 0, 13, 'rgba(255,255,230,ALP)', 0.95*f);
-      ctx.fillStyle=`rgba(255,252,230,${0.96*f})`;
-      ctx.beginPath(); ctx.ellipse(4, 0, 7, 4, 0, 0, TAU); ctx.fill();
-      ctx.fillStyle=`rgba(255,214,140,${0.88*f})`;
-      ctx.beginPath();
-      ctx.moveTo(0,-5);
-      ctx.quadraticCurveTo(14*f, -1, 26*f, 0);
-      ctx.quadraticCurveTo(14*f, 1, 0, 5);
-      ctx.closePath(); ctx.fill();
-      ctx.fillStyle=`rgba(255,150,50,${0.5*f})`;
-      ctx.beginPath();
-      ctx.moveTo(2,-2.2);
-      ctx.lineTo(34*f, 0);
-      ctx.lineTo(2, 2.2);
-      ctx.closePath(); ctx.fill();
-      [[-0.4,18], [0.4,16], [-0.75,10], [0.75,10]].forEach(([a,len])=>{
-        ctx.save(); ctx.rotate(a);
-        ctx.fillStyle=`rgba(255,200,110,${0.7*f})`;
-        ctx.beginPath(); ctx.moveTo(0,-1.2); ctx.lineTo(len*f,0); ctx.lineTo(0,1.2); ctx.closePath(); ctx.fill();
-        ctx.restore();
-      });
-    }
+    const ang=Math.atan2(aimCY - my, aimCX - mx);
+    ctx.rotate(ang);
+    glow(ctx, 4, 0, 28, 'rgba(255,190,100,ALP)', 0.5*f);
+    glow(ctx, 1, 0, 13, 'rgba(255,255,230,ALP)', 0.95*f);
+    ctx.fillStyle=`rgba(255,252,230,${0.96*f})`;
+    ctx.beginPath(); ctx.ellipse(4, 0, 7, 4, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle=`rgba(255,214,140,${0.88*f})`;
+    ctx.beginPath();
+    ctx.moveTo(0,-5);
+    ctx.quadraticCurveTo(14*f, -1, 26*f, 0);
+    ctx.quadraticCurveTo(14*f, 1, 0, 5);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle=`rgba(255,150,50,${0.5*f})`;
+    ctx.beginPath();
+    ctx.moveTo(2,-2.2);
+    ctx.lineTo(34*f, 0);
+    ctx.lineTo(2, 2.2);
+    ctx.closePath(); ctx.fill();
+    [[-0.4,18], [0.4,16], [-0.75,10], [0.75,10]].forEach(([a,len])=>{
+      ctx.save(); ctx.rotate(a);
+      ctx.fillStyle=`rgba(255,200,110,${0.7*f})`;
+      ctx.beginPath(); ctx.moveTo(0,-1.2); ctx.lineTo(len*f,0); ctx.lineTo(0,1.2); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    });
     ctx.restore();
   }
 }
 
-
-function drawBlueSight(){
+function drawRedSight(){
   if (ads<=0.02 || (mode==='title' && !unlocked)) return;
   const x=aimCX, y=aimCY;
   const a=ads*ads*(3-2*ads);
   const mobile=W<700 || H>W*1.2;
+  const s=(lastGunDrawn && lastGunDrawn.s) ? lastGunDrawn.s : (mobile?0.7:0.95)*1.07;
+  const inner=(VM.ads.lensR||32.6)*s;
+  const rim=(VM.ads.rimR||41.2)*s;
+
   ctx.save();
   ctx.globalAlpha=a;
 
-  // Faint electric-blue laser from the muzzle toward the dot.
-  if (lastMuzzle){
-    const mx=lastMuzzle.x, my=lastMuzzle.y;
-    const ldx=x-mx, ldy=y-my, len=Math.hypot(ldx,ldy);
-    if (len>16){
-      const ux=ldx/len, uy=ldy/len;
-      const x2=x-ux*9, y2=y-uy*9;
-      const lg=ctx.createLinearGradient(mx,my,x2,y2);
-      lg.addColorStop(0,'rgba(30,160,255,0)');
-      lg.addColorStop(0.18,'rgba(30,180,255,0.07)');
-      lg.addColorStop(0.7,'rgba(70,220,255,0.34)');
-      lg.addColorStop(1,'rgba(200,250,255,0.06)');
-      ctx.strokeStyle=lg;
-      ctx.lineWidth=2.4;
-      ctx.lineCap='round';
-      ctx.beginPath(); ctx.moveTo(mx,my); ctx.lineTo(x2,y2); ctx.stroke();
-      ctx.strokeStyle='rgba(210,250,255,0.5)';
-      ctx.lineWidth=0.85;
-      ctx.beginPath(); ctx.moveTo(mx,my); ctx.lineTo(x2,y2); ctx.stroke();
-    }
-  }
-
-  // Minimal reflex-sight glass, sitting on the optic around the aim point.
-  const gw=mobile?70:86, gh=mobile?46:56, rr=8;
+  // Look through the weapon's circular lens: a light smoky tint, a soft
+  // rim vignette, and a thin glass edge. No second HUD frame — the mesh
+  // already has the housing.
+  ctx.beginPath(); ctx.arc(x,y,inner,0,TAU);
   ctx.save();
-  ctx.translate(x,y);
-  ctx.beginPath();
-  if (ctx.roundRect) ctx.roundRect(-gw/2,-gh/2,gw,gh,rr);
-  else { ctx.rect(-gw/2,-gh/2,gw,gh); }
-  ctx.fillStyle='rgba(120,200,255,0.05)';
-  ctx.fill();
-  ctx.strokeStyle='rgba(18,24,32,0.88)';
-  ctx.lineWidth=2;
-  ctx.stroke();
-  ctx.beginPath();
-  if (ctx.roundRect) ctx.roundRect(-gw/2+1.4,-gh/2+1.4,gw-2.8,gh-2.8,rr-1.2);
-  else { ctx.rect(-gw/2+1.4,-gh/2+1.4,gw-2.8,gh-2.8); }
-  ctx.strokeStyle='rgba(200,230,255,0.38)';
-  ctx.lineWidth=1;
-  ctx.stroke();
-  const gl=ctx.createRadialGradient(-gw*0.22,-gh*0.28,1, -gw*0.08,-gh*0.1, gw*0.55);
-  gl.addColorStop(0,'rgba(255,255,255,0.22)');
-  gl.addColorStop(0.35,'rgba(180,230,255,0.06)');
-  gl.addColorStop(1,'rgba(180,230,255,0)');
-  ctx.fillStyle=gl;
-  ctx.beginPath();
-  if (ctx.roundRect) ctx.roundRect(-gw/2,-gh/2,gw,gh,rr);
-  else { ctx.rect(-gw/2,-gh/2,gw,gh); }
-  ctx.fill();
+  ctx.clip();
+  const tint=ctx.createRadialGradient(x,y,inner*0.12,x,y,inner);
+  tint.addColorStop(0,'rgba(20,24,22,0.00)');
+  tint.addColorStop(0.55,'rgba(16,20,18,0.05)');
+  tint.addColorStop(0.84,'rgba(8,10,10,0.14)');
+  tint.addColorStop(1,'rgba(0,0,0,0.28)');
+  ctx.fillStyle=tint;
+  ctx.beginPath(); ctx.arc(x,y,inner,0,TAU); ctx.fill();
+  const glint=ctx.createRadialGradient(x-inner*0.30,y-inner*0.36,0, x-inner*0.08,y-inner*0.10, inner*0.72);
+  glint.addColorStop(0,'rgba(255,255,255,0.13)');
+  glint.addColorStop(0.32,'rgba(230,235,232,0.04)');
+  glint.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=glint;
+  ctx.beginPath(); ctx.arc(x,y,inner,0,TAU); ctx.fill();
   ctx.restore();
 
-  // Vivid electric-blue dot with a soft halo — this is the shot origin.
-  const halo=ctx.createRadialGradient(x,y,0.4,x,y,15);
-  halo.addColorStop(0,'rgba(210,252,255,0.95)');
-  halo.addColorStop(0.16,'rgba(40,210,255,0.85)');
-  halo.addColorStop(0.42,'rgba(20,140,255,0.28)');
-  halo.addColorStop(1,'rgba(20,130,255,0)');
+  // Inner glass lip
+  ctx.beginPath(); ctx.arc(x,y,inner-0.35,0,TAU);
+  ctx.strokeStyle='rgba(0,0,0,0.50)';
+  ctx.lineWidth=Math.max(1.1, 1.4*s);
+  ctx.stroke();
+  ctx.beginPath(); ctx.arc(x,y,inner+0.15,0,TAU);
+  ctx.strokeStyle='rgba(220,224,218,0.30)';
+  ctx.lineWidth=Math.max(0.8, 1.05*s);
+  ctx.stroke();
+  // Faint outer lip on the housing ring
+  ctx.beginPath(); ctx.arc(x,y,rim-0.4,0,TAU);
+  ctx.strokeStyle='rgba(255,255,255,0.08)';
+  ctx.lineWidth=Math.max(0.7, 0.9*s);
+  ctx.stroke();
+
+  // COD-style red dot: same size, thin dark outline and a hotter core
+  // so it stays readable on a red bullseye.
+  const hr=5.2, coreR=2.15;
+  const halo=ctx.createRadialGradient(x,y,0.4,x,y,hr);
+  halo.addColorStop(0,'rgba(255,64,48,0.50)');
+  halo.addColorStop(0.30,'rgba(255,30,22,0.22)');
+  halo.addColorStop(1,'rgba(180,0,0,0)');
   ctx.fillStyle=halo;
-  ctx.beginPath(); ctx.arc(x,y,15,0,TAU); ctx.fill();
-  ctx.fillStyle='#2ae0ff';
-  ctx.shadowColor='rgba(40,200,255,0.85)';
-  ctx.shadowBlur=8;
-  ctx.beginPath(); ctx.arc(x,y,3.15,0,TAU); ctx.fill();
+  ctx.beginPath(); ctx.arc(x,y,hr,0,TAU); ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,0.78)';
+  ctx.lineWidth=1.15;
+  ctx.beginPath(); ctx.arc(x,y,coreR,0,TAU); ctx.stroke();
+  ctx.fillStyle='#ff1f16';
+  ctx.shadowColor='rgba(255,24,16,0.50)';
+  ctx.shadowBlur=2.0;
+  ctx.beginPath(); ctx.arc(x,y,coreR,0,TAU); ctx.fill();
   ctx.shadowBlur=0;
-  ctx.fillStyle='#eaffff';
-  ctx.beginPath(); ctx.arc(x-0.55,y-0.6,1.05,0,TAU); ctx.fill();
+  ctx.fillStyle='#ffe0d4';
+  ctx.beginPath(); ctx.arc(x,y,0.72,0,TAU); ctx.fill();
 
   ctx.restore();
 }
 
 function drawCrosshair(){
   if (mode==='title' && !unlocked) return;
-  const ret=reticleXY(), x=ret.x, y=ret.y, g=8, arm=11;
-  // hover?
+  const ret=reticleXY(), x=ret.x, y=ret.y, g=7, arm=12;
   let on=false;
   if (mode==='play'){
     for (const tg of TGT){
@@ -4274,17 +4334,36 @@ function drawCrosshair(){
   ctx.save();
   ctx.translate(x,y);
   ctx.globalAlpha=vis;
-  const col=on?'#ffd36e':'rgba(244,241,234,.9)';
-  ctx.strokeStyle=col; ctx.lineWidth=1.6; ctx.lineCap='round';
-  ctx.beginPath();
-  ctx.moveTo(-g-arm,0); ctx.lineTo(-g,0);
-  ctx.moveTo(g,0); ctx.lineTo(g+arm,0);
-  ctx.moveTo(0,-g-arm); ctx.lineTo(0,-g);
-  ctx.moveTo(0,g); ctx.lineTo(0,g+arm);
-  ctx.stroke();
-  ctx.fillStyle=on?'#ffd36e':'#2de2c8';
-  ctx.beginPath(); ctx.arc(0,0,2,0,TAU); ctx.fill();
-  if (on){ ctx.strokeStyle='rgba(255,211,110,.35)'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(0,0,16,0,TAU); ctx.stroke(); }
+  const arms=()=>{
+    ctx.beginPath();
+    ctx.moveTo(-g-arm,0); ctx.lineTo(-g,0);
+    ctx.moveTo(g,0); ctx.lineTo(g+arm,0);
+    ctx.moveTo(0,-g-arm); ctx.lineTo(0,-g);
+    ctx.moveTo(0,g); ctx.lineTo(0,g+arm);
+    ctx.stroke();
+  };
+  ctx.lineCap='round';
+  ctx.strokeStyle='rgba(0,0,0,0.72)';
+  ctx.lineWidth=2.7;
+  arms();
+  ctx.strokeStyle=on?'rgba(255,246,236,0.98)':'rgba(244,241,234,0.95)';
+  ctx.lineWidth=1.3;
+  arms();
+  // Tiny crisp red center dot — same size, dark outline + hotter core
+  // so it stays readable on a red bullseye.
+  const hr=on?4.6:4.0, coreR=on?1.8:1.65;
+  const halo=ctx.createRadialGradient(0,0,0.25,0,0,hr);
+  halo.addColorStop(0, on?'rgba(255,70,55,0.40)':'rgba(255,55,45,0.32)');
+  halo.addColorStop(1,'rgba(200,0,0,0)');
+  ctx.fillStyle=halo;
+  ctx.beginPath(); ctx.arc(0,0,hr,0,TAU); ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,0.78)';
+  ctx.lineWidth=1.05;
+  ctx.beginPath(); ctx.arc(0,0,coreR,0,TAU); ctx.stroke();
+  ctx.fillStyle='#ff1f16';
+  ctx.beginPath(); ctx.arc(0,0,coreR,0,TAU); ctx.fill();
+  ctx.fillStyle='#ffe0d4';
+  ctx.beginPath(); ctx.arc(0,0,0.5,0,TAU); ctx.fill();
   ctx.restore();
 }
 
@@ -4304,7 +4383,7 @@ function render(t){
   drawGun(t);
   drawBrass();
   drawCrosshair();
-  drawBlueSight();
+  drawRedSight();
   drawHitMarker();
 }
 
@@ -4373,7 +4452,7 @@ if (qs.has('auto')){ startPlay(); setAutoMode(true); }
 
 window.__pov = {
   reticle: reticleXY,
-  scope(){ return { ads, adsT, zoom:adsZoom(), foc:FOC, baseFOC, cx:aimCX, cy:aimCY, sight:'bluedot', gun:lastGunDrawn&&{visible:!!lastGunDrawn.visible, alpha:lastGunDrawn.alpha, inView:!!lastGunDrawn.inView, ads:lastGunDrawn.ads} }; },
+  scope(){ return { ads, adsT, zoom:adsZoom(), foc:FOC, baseFOC, cx:aimCX, cy:aimCY, sight:'reddot', gun:lastGunDrawn&&{visible:!!lastGunDrawn.visible, alpha:lastGunDrawn.alpha, inView:!!lastGunDrawn.inView, ads:lastGunDrawn.ads, rot:lastGunDrawn.rot, align:lastGunDrawn.align, muzzle:lastGunDrawn.muzzle, aim:lastGunDrawn.aim, adsMesh:!!lastGunDrawn.adsMesh, bottom:lastGunDrawn.bottom, tall:!!lastGunDrawn.tall, s:lastGunDrawn.s}, muzzle:lastMuzzle&&{x:lastMuzzle.x,y:lastMuzzle.y}, tracers:tracers.map(tr=>{ const a=project(tr.x,tr.y,tr.z); return {hx:a&&a.sx, hy:a&&a.sy, tx:tr.pinTail&&lastMuzzle?lastMuzzle.x:null, ty:tr.pinTail&&lastMuzzle?lastMuzzle.y:null, life:tr.life}; }) }; },
   projectPoint(x,y,z){ return project(x,y,z); },
   get state(){ return { mode, yaw:cam.yaw, pitch:cam.pitch, auto:!!autoMode, autoHold:!!autoHold, autoShots, autoHits, autoNice, autoPanelBlocked, reticle:reticleXY(), zoom:adsZoom(), aimPtrs:aimDrag.size, firePtr:firePtr&&{id:firePtr.id,steered:!!firePtr.steered}, autoTime, autoTiming:!!autoTiming, autoOver:!!autoOver, autoCard, autoBest, autoNewBest:!!autoNewBest, autoResetT, timerText:fmtClock(autoTime), cleared:TGT.filter(t=>t.cleared).map(t=>t.id), clearedN:autoCleared(), accuracy:autoAccuracy(), panel:panelOpen, panelId: panelOpen?(pbody.querySelector('#ph')?.textContent||''):null, hits:hitCount, hitIds:TGT.filter(t=>t.hit).map(t=>t.id), discovered:[...discovered], pending:!!pendingOpen, tracers:tracers.length, bits:bits.length, started:mode==='play', ads, adsT, mag, frog:!!frogOpen, mascot:false, muted:!!audioMuted, audio: actx?actx.state:null, audioUnlocked:!!audioUnlocked, foc:FOC, baseFOC, silent:!!(silentEl&&!silentEl.paused), session:(navigator.audioSession&&navigator.audioSession.type)||null, sfxFiles:{shot:!!sfxBufs.shot,hit:!!sfxBufs.hit,reload:!!sfxBufs.reload,nice:!!sfxBufs.nice}, lastSfx:sfxLog.length?sfxLog[sfxLog.length-1]:null, lastShot, flash, recoil, fxHold:!!fxHold, holes:TGT.reduce((n,t)=>n+((t.holes&&t.holes.length)||0),0), debris:bits.length, W, H, dpr }; },
   start: startPlay,
@@ -4494,7 +4573,7 @@ window.__pov = {
     return { u:uu, v:vv, dx:bs.sx-ts.sx, dy:bs.sy-ts.sy, peakX:bs.sx, peakY:bs.sy, tgtX:ts.sx, tgtY:ts.sy, yaw:cam.yaw, pitch:cam.pitch, foc:FOC, ads };
   },
   shoot(kind,x,y){ return tryShoot(kind||'center', x, y); },
-  freezeFx(on){ fxHold=!!on; if (on) flash=Math.max(flash, 0.9); },
+  freezeFx(on){ fxHold=!!on; if (on){ flash=Math.max(flash, 0.9); for (const tr of tracers){ tr.life=Math.max(tr.life, 0.5); } } },
   shootAndHold(kind,x,y){
     fxHold=true;
     const h=tryShoot(kind||'center', x, y);
