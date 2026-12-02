@@ -1716,7 +1716,7 @@ function isTouchUI(){
 }
 
 /* ---------------- camera ---------------- */
-const cam = { yaw:0, pitch:-0.05, tyaw:0, tpitch:-0.05 };
+const cam = { yaw:0, pitch:0, tyaw:0, tpitch:0 };
 const MAX_YAW = 0.62, MAX_PITCH = 0.38, SENS = 0.0022;
 let mode = 'title', unlocked=false, panelOpen=false, worldA=0;
 let autoMode=false, autoHold=false, autoShots=0, autoHits=0, autoNice=0, autoPanelBlocked=0, lastNiceAt=0;
@@ -2064,16 +2064,54 @@ const TGT = [
   { id:'about',   name:'About',                   tag:'Character',        src:'src-about',  year:null,           x:-7.10, z:30.4, stand:2.45, r:0.78, ph:3.1, amp:0.07, spd:0.55, lab:'L', utility:true },
   { id:'contact', name:'Contact',                 tag:'Multiplayer',      src:'src-contact',year:null,           x:-2.40, z:40.0, stand:2.70, r:0.78, ph:0.4, amp:0.07, spd:0.7, lab:'dn', utility:true }
 ];
+
+// AUTO-only shooting-range strafe: each board slides on its own lane
+// (varied amplitude, period and phase) and stays inside the look cone.
+// MANUAL keeps the original tiny rest sway via t.amp / t.spd.
+function initAutoStrafe(){
+  TGT.forEach((t,i)=>{
+    const z=Math.max(6, t.z);
+    const reach=Math.tan(MAX_YAW)*z*0.86;
+    const closeCap=1.15 + Math.min(1.25, Math.max(0, z-6)*0.07);
+    let amp=Math.min(closeCap, 2.4)*(0.78 + 0.22*((i*3+2)%5)/4);
+    let cx=t.x;
+    if (cx-amp < -reach) cx=-reach+amp;
+    if (cx+amp >  reach) cx= reach-amp;
+    amp=Math.min(amp, Math.max(0.75, reach-Math.abs(cx)));
+    t.autoCx=cx;
+    t.autoAmp=Math.max(0.75, amp);
+    const period=4.6 + ((i*2.618)%1)*2.1 + Math.max(0, (16-z)*0.035);
+    t.autoSpd=(Math.PI*2)/period;
+    t.autoPh=(t.ph||0) + i*1.47 + (t.x>=0?1.15:0);
+  });
+}
+initAutoStrafe();
 TGT.forEach(t => { t.hit=false; t.found=false; t.cleared=false; t.breakT=0; t.fallDir=1; t.shards=[]; t.flip=0; t.holes=[]; t.jolt=0; });
 
 function groundY(x, z){
   return 0.10*Math.sin(x*0.28 + 0.7) + 0.08*Math.sin(z*0.18 + 1.1) + Math.max(0, (z-30)/50)*0.35;
 }
 
+let strafeHold=false, strafeHoldT=null;
+function freezeStrafe(on){
+  strafeHold=!!on;
+  strafeHoldT=strafeHold?lastT:null;
+}
+function strafeTime(time){
+  const t=(time==null?lastT:time);
+  return (strafeHold && strafeHoldT!=null)?strafeHoldT:t;
+}
 function tgtPos(t, time){
-  const sw = reduce?0:Math.sin(time*t.spd + t.ph);
-  const bob = reduce?0:Math.sin(time*t.spd*0.8 + t.ph)*0.06;
-  return { x:t.x + sw*t.amp, y: groundY(t.x, t.z) + t.stand + t.r + bob, z:t.z };
+  const tt=strafeTime(time);
+  const bob=reduce?0:Math.sin(tt*(t.spd||0.7)*0.8 + (t.ph||0))*(autoMode?0.02:0.06);
+  let x=t.x;
+  if (autoMode && !reduce){
+    const amp=t.autoAmp||1.1, spd=t.autoSpd||1, ph=t.autoPh||0, cx=(t.autoCx!=null)?t.autoCx:t.x;
+    x=cx + Math.sin(tt*spd + ph)*amp;
+  } else if (!reduce){
+    x=t.x + Math.sin(tt*t.spd + t.ph)*t.amp;
+  }
+  return { x, y: groundY(x, t.z) + t.stand + t.r + bob, z:t.z };
 }
 
 /* ---------------- projectiles, particles, recoil ---------------- */
@@ -3008,7 +3046,7 @@ function startPlay(){
   unlockAudio();
   dismissFrog();
   mode='play'; unlocked=true;
-  cam.yaw=cam.tyaw=0; cam.pitch=cam.tpitch=-0.04;
+  cam.yaw=cam.tyaw=0; cam.pitch=cam.tpitch=0;
   titleEl.classList.add('off');
   hudEl.classList.add('on');
   if (ammoEl) ammoEl.classList.add('on');
@@ -4138,39 +4176,42 @@ function drawGun(t){
   const rk=recoil;
   const k=ads*ads*(3-2*ads);
 
-  // Base scale keeps both hands on a 430px phone; the stock may clip
-  // slightly on the right, which is normal for an FPS viewmodel.
-  // On tall portrait screens the 720px art would otherwise end mid-frame
-  // and leave a hard crop line over empty ground — grow the mesh so the
-  // hands/gun reach or pass the bottom edge while the aim stays pinned
-  // to the reticle.
+  // Hip is a COD lower-right hold: barrel stays level (no cant), the
+  // mesh sits below the screen-center crosshair with a clear gap, and
+  // on tall portrait screens the hands/gun still reach past the bottom
+  // edge so the art's crop line is off-screen. ADS scale is independent
+  // and still pins the optic to the reticle.
   const tall=mobile && H>=W*1.5;
-  let hipS;
+  const hipGap=mobile?(tall?42:36):52;
+  const hipRight=mobile?22:40;
+  let hipS, adsS;
   if (mobile){
     hipS = Math.min(0.78, (W*0.62) / Math.max(200, (VM.hip.right-0.5)*VM_W));
     hipS = Math.max(0.58, hipS);
-    if (tall){
-      const need=(H-aimCY+16)/Math.max(80, (1-VM.hip.aim[1])*VM_H);
-      hipS=Math.max(hipS, need);
-      hipS=Math.min(hipS, 1.5);
-    }
+    const hipNeed=(H-aimCY-hipGap+16)/Math.max(80, (1-VM.hip.top)*VM_H);
+    if (tall) hipS=Math.max(hipS, hipNeed);
+    hipS=Math.min(hipS, 1.35);
+    adsS=hipS*(1.06);
+    const adsNeed=(H-aimCY+16)/Math.max(80, (1-VM.ads.aim[1])*VM_H);
+    if (tall) adsS=Math.max(adsS, adsNeed);
+    adsS=Math.min(adsS, 1.5);
   } else {
     hipS = (H*0.50) / Math.max(200, (1-VM.hip.top)*VM_H);
     hipS = Math.min(1.05, Math.max(0.78, hipS));
+    const hipNeed=(H-aimCY-hipGap+8)/Math.max(80, (1-VM.hip.top)*VM_H);
+    hipS=Math.max(hipS, Math.min(1.12, hipNeed));
+    adsS=hipS*1.08;
   }
-  const adsS=hipS*(mobile?1.06:1.08);
   const sHip=hipS;
   const sAds=adsS;
 
-  // Shared forward: barrel axis is rotated onto the screen-center reticle
-  // (camera forward). No rest yaw/pitch cant. Recoil is a brief kick.
-  // Hip uses the hip mesh with its authored look-at (image center) pinned
-  // to the reticle; ADS raises into the sights mesh so the barrel sits
-  // on the centerline under the red dot. Bob/recoil are the only offsets,
-  // and poseViewmodel rotates them out of the aim axis except a small
-  // recoil kick.
-  const recKick=-rk*0.06;
-  const hipPose=poseViewmodel(VM.hip.muzzle, VM.hip.aim, bobX+rk*8, bobY+rk*14, sHip, recKick);
+  // Idle hip: rot=0 so the authored barrel stays level. Recoil may add a
+  // brief kick; bob is translation only. Do not rotate the hip mesh to
+  // chase the reticle — that is what made the gun look crooked.
+  const recKick=-rk*0.05;
+  const hipDx=(aimCX+hipRight+bobX+rk*6) - 0.5*VM_W*sHip;
+  const hipDy=(aimCY+hipGap+bobY+rk*12) - VM.hip.top*VM_H*sHip;
+  const hipPose={dx:hipDx, dy:hipDy, rot:recKick, px:aimCX+hipRight+bobX+rk*6, py:aimCY+hipGap+bobY+rk*12, muzX:0, muzY:0};
   const adsSpec=VM.ads;
   const adsPose=poseViewmodel(adsSpec.muzzle, adsSpec.aim, rk*3, rk*5, sAds, recKick);
   const haveAds=vmAds.complete && vmAds.naturalWidth;
@@ -4210,7 +4251,7 @@ function drawGun(t){
     visible:true, alpha:1, x:usePose.dx, y:usePose.dy, s:useS, rot:usePose.rot, ads, k,
     inView:(usePose.dy<H-20 && usePose.dy+VM_H*useS>20),
     muzzle:{x:M.x,y:M.y}, aim:{x:A.x,y:A.y},
-    align, adsMesh:!!(haveAds && k>0.5), bottom:usePose.dy+VM_H*useS, tall:!!tall
+    align, adsMesh:!!(haveAds && k>0.5), bottom:usePose.dy+VM_H*useS, tall:!!tall, gunTop:usePose.dy+VM.hip.top*VM_H*useS, hipGap, hipRot:usePose.rot
   };
 
   // Muzzle flash at the barrel tip, aimed along the shared forward
@@ -4320,7 +4361,11 @@ function drawRedSight(){
 
 function drawCrosshair(){
   if (mode==='title' && !unlocked) return;
-  const ret=reticleXY(), x=ret.x, y=ret.y, g=7, arm=12;
+  const ret=reticleXY(), x=ret.x, y=ret.y;
+  // Desktop needs a larger crosshair so it stays bold on a wide frame;
+  // phone keeps the same pixel size, which already reads clearly.
+  const sc=(W>=900 && W>=H)?1.32:1;
+  const g=11*sc, arm=18*sc;
   let on=false;
   if (mode==='play'){
     for (const tg of TGT){
@@ -4342,28 +4387,28 @@ function drawCrosshair(){
     ctx.moveTo(0,g); ctx.lineTo(0,g+arm);
     ctx.stroke();
   };
-  ctx.lineCap='round';
-  ctx.strokeStyle='rgba(0,0,0,0.72)';
-  ctx.lineWidth=2.7;
+  ctx.lineCap='butt';
+  ctx.strokeStyle='rgba(0,0,0,0.88)';
+  ctx.lineWidth=5.2*sc;
   arms();
-  ctx.strokeStyle=on?'rgba(255,246,236,0.98)':'rgba(244,241,234,0.95)';
-  ctx.lineWidth=1.3;
+  ctx.strokeStyle=on?'#fffef8':'#f5f3ee';
+  ctx.lineWidth=2.55*sc;
   arms();
-  // Tiny crisp red center dot — same size, dark outline + hotter core
-  // so it stays readable on a red bullseye.
-  const hr=on?4.6:4.0, coreR=on?1.8:1.65;
-  const halo=ctx.createRadialGradient(0,0,0.25,0,0,hr);
-  halo.addColorStop(0, on?'rgba(255,70,55,0.40)':'rgba(255,55,45,0.32)');
+  // Clear red center dot, dark outline, hotter core — readable on any
+  // background, including a red bullseye. Not bigger than the gap.
+  const hr=(on?5.4:4.8)*sc, coreR=(on?2.45:2.3)*sc;
+  const halo=ctx.createRadialGradient(0,0,0.3,0,0,hr);
+  halo.addColorStop(0, on?'rgba(255,70,55,0.42)':'rgba(255,55,45,0.34)');
   halo.addColorStop(1,'rgba(200,0,0,0)');
   ctx.fillStyle=halo;
   ctx.beginPath(); ctx.arc(0,0,hr,0,TAU); ctx.fill();
-  ctx.strokeStyle='rgba(0,0,0,0.78)';
-  ctx.lineWidth=1.05;
+  ctx.strokeStyle='rgba(0,0,0,0.88)';
+  ctx.lineWidth=1.35;
   ctx.beginPath(); ctx.arc(0,0,coreR,0,TAU); ctx.stroke();
   ctx.fillStyle='#ff1f16';
   ctx.beginPath(); ctx.arc(0,0,coreR,0,TAU); ctx.fill();
   ctx.fillStyle='#ffe0d4';
-  ctx.beginPath(); ctx.arc(0,0,0.5,0,TAU); ctx.fill();
+  ctx.beginPath(); ctx.arc(0,0,0.7*sc,0,TAU); ctx.fill();
   ctx.restore();
 }
 
@@ -4379,9 +4424,11 @@ function render(t){
     ctx.fillRect(0,0,W,H);
   }
   drawBits();
-  drawTracers();
   drawGun(t);
   drawBrass();
+  // Tracers sit on top of the viewmodel so a hip shot is seen leaving
+  // the muzzle and flying up to the center crosshair, not hidden under the mesh.
+  drawTracers();
   drawCrosshair();
   drawRedSight();
   drawHitMarker();
@@ -4452,7 +4499,7 @@ if (qs.has('auto')){ startPlay(); setAutoMode(true); }
 
 window.__pov = {
   reticle: reticleXY,
-  scope(){ return { ads, adsT, zoom:adsZoom(), foc:FOC, baseFOC, cx:aimCX, cy:aimCY, sight:'reddot', gun:lastGunDrawn&&{visible:!!lastGunDrawn.visible, alpha:lastGunDrawn.alpha, inView:!!lastGunDrawn.inView, ads:lastGunDrawn.ads, rot:lastGunDrawn.rot, align:lastGunDrawn.align, muzzle:lastGunDrawn.muzzle, aim:lastGunDrawn.aim, adsMesh:!!lastGunDrawn.adsMesh, bottom:lastGunDrawn.bottom, tall:!!lastGunDrawn.tall, s:lastGunDrawn.s}, muzzle:lastMuzzle&&{x:lastMuzzle.x,y:lastMuzzle.y}, tracers:tracers.map(tr=>{ const a=project(tr.x,tr.y,tr.z); return {hx:a&&a.sx, hy:a&&a.sy, tx:tr.pinTail&&lastMuzzle?lastMuzzle.x:null, ty:tr.pinTail&&lastMuzzle?lastMuzzle.y:null, life:tr.life}; }) }; },
+  scope(){ return { ads, adsT, zoom:adsZoom(), foc:FOC, baseFOC, cx:aimCX, cy:aimCY, sight:'reddot', gun:lastGunDrawn&&{visible:!!lastGunDrawn.visible, alpha:lastGunDrawn.alpha, inView:!!lastGunDrawn.inView, ads:lastGunDrawn.ads, rot:lastGunDrawn.rot, align:lastGunDrawn.align, muzzle:lastGunDrawn.muzzle, aim:lastGunDrawn.aim, adsMesh:!!lastGunDrawn.adsMesh, bottom:lastGunDrawn.bottom, tall:!!lastGunDrawn.tall, s:lastGunDrawn.s, gunTop:lastGunDrawn.gunTop, hipGap:lastGunDrawn.hipGap, hipRot:lastGunDrawn.hipRot, pitch:cam.pitch, yaw:cam.yaw}, muzzle:lastMuzzle&&{x:lastMuzzle.x,y:lastMuzzle.y}, tracers:tracers.map(tr=>{ const a=project(tr.x,tr.y,tr.z); return {hx:a&&a.sx, hy:a&&a.sy, tx:tr.pinTail&&lastMuzzle?lastMuzzle.x:null, ty:tr.pinTail&&lastMuzzle?lastMuzzle.y:null, life:tr.life}; }) }; },
   projectPoint(x,y,z){ return project(x,y,z); },
   get state(){ return { mode, yaw:cam.yaw, pitch:cam.pitch, auto:!!autoMode, autoHold:!!autoHold, autoShots, autoHits, autoNice, autoPanelBlocked, reticle:reticleXY(), zoom:adsZoom(), aimPtrs:aimDrag.size, firePtr:firePtr&&{id:firePtr.id,steered:!!firePtr.steered}, autoTime, autoTiming:!!autoTiming, autoOver:!!autoOver, autoCard, autoBest, autoNewBest:!!autoNewBest, autoResetT, timerText:fmtClock(autoTime), cleared:TGT.filter(t=>t.cleared).map(t=>t.id), clearedN:autoCleared(), accuracy:autoAccuracy(), panel:panelOpen, panelId: panelOpen?(pbody.querySelector('#ph')?.textContent||''):null, hits:hitCount, hitIds:TGT.filter(t=>t.hit).map(t=>t.id), discovered:[...discovered], pending:!!pendingOpen, tracers:tracers.length, bits:bits.length, started:mode==='play', ads, adsT, mag, frog:!!frogOpen, mascot:false, muted:!!audioMuted, audio: actx?actx.state:null, audioUnlocked:!!audioUnlocked, foc:FOC, baseFOC, silent:!!(silentEl&&!silentEl.paused), session:(navigator.audioSession&&navigator.audioSession.type)||null, sfxFiles:{shot:!!sfxBufs.shot,hit:!!sfxBufs.hit,reload:!!sfxBufs.reload,nice:!!sfxBufs.nice}, lastSfx:sfxLog.length?sfxLog[sfxLog.length-1]:null, lastShot, flash, recoil, fxHold:!!fxHold, holes:TGT.reduce((n,t)=>n+((t.holes&&t.holes.length)||0),0), debris:bits.length, W, H, dpr }; },
   start: startPlay,
@@ -4574,6 +4621,17 @@ window.__pov = {
   },
   shoot(kind,x,y){ return tryShoot(kind||'center', x, y); },
   freezeFx(on){ fxHold=!!on; if (on){ flash=Math.max(flash, 0.9); for (const tr of tracers){ tr.life=Math.max(tr.life, 0.5); } } },
+  freezeStrafe,
+  targetPos(id, time){
+    const t=TGT.find(x=>x.id===id); if(!t) return null;
+    const p=tgtPos(t, time==null?lastT:time);
+    const pr=project(p.x,p.y,p.z);
+    return {id:t.id, x:p.x, y:p.y, z:p.z, restX:t.x, autoAmp:t.autoAmp, autoSpd:t.autoSpd, autoPh:t.autoPh, autoCx:t.autoCx, sx:pr&&pr.sx, sy:pr&&pr.sy, sc:pr&&pr.sc};
+  },
+  targets(time){
+    return TGT.map(t=>this.targetPos(t.id, time));
+  },
+
   shootAndHold(kind,x,y){
     fxHold=true;
     const h=tryShoot(kind||'center', x, y);
