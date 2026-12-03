@@ -98,6 +98,94 @@ footer{padding:30px 0 110px;color:var(--mut);font-size:.86rem;text-align:center}
  .hero{padding:18px 0 10px}.dock{display:none}footer{padding-bottom:40px}
  section{padding:90px 0}
 }
+/*CAP-CSS*/
+#contact{scroll-margin-top:92px}
+.capcard{background:var(--cp-bg);color:var(--cp-fg);border:1px solid var(--cp-line);border-radius:var(--cp-rc);padding:22px;box-shadow:var(--cp-sh,none);min-width:0}
+.capf{display:grid;gap:14px;background:none!important;border:0!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
+.capf *{box-sizing:border-box}
+.capf[hidden],.capok[hidden]{display:none!important}
+.caphd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.caph3{margin:0;font:var(--cp-h3)}
+.cpr{display:grid;gap:14px;grid-template-columns:1fr}
+.cpr.two{grid-template-columns:1fr 1fr}
+@media(max-width:519px){.cpr.two.u{grid-template-columns:1fr}}
+.capf label.cpl,.capf .cpl{display:grid;gap:6px;min-width:0;margin:0;border:0;padding:0;color:var(--cp-lc,var(--cp-fg));font-family:var(--cp-lf,inherit);font-size:var(--cp-ls);font-weight:var(--cp-lw);letter-spacing:var(--cp-lt);text-transform:var(--cp-lx)}
+.capf .cpt{font-family:var(--cp-lf,inherit);font-size:var(--cp-ls);font-weight:var(--cp-lw);letter-spacing:var(--cp-lt);text-transform:var(--cp-lx);color:var(--cp-lc,var(--cp-fg));padding:0}
+.capf .cpt small{font-weight:400;letter-spacing:0;text-transform:none;color:var(--cp-mut);font-size:.78rem}
+.capf .req{color:var(--cp-acc);font-weight:700}
+.capf :is(input[type=text],input[type=email],input[type=tel],select){font:inherit;font-family:var(--cp-bf,inherit);font-size:1rem;font-weight:400;letter-spacing:0;text-transform:none;width:100%;min-height:50px;padding:0 14px;color:var(--cp-fg);background-color:var(--cp-field);border:var(--cp-fb);border-radius:var(--cp-rf);box-shadow:var(--cp-fsh,none);appearance:none;-webkit-appearance:none;margin:0}
+.capf select{padding-right:38px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;text-overflow:ellipsis}
+.capf :is(input,select):focus{outline:0;border-color:var(--cp-acc);box-shadow:0 0 0 3px var(--cp-ring)}
+.capf ::placeholder{color:var(--cp-mut);opacity:.7}
+.capf select option{color:#111;background:#fff}
+.cdrop{border:1.5px dashed var(--cp-line);border-radius:var(--cp-rf);padding:20px 14px;text-align:center;cursor:pointer;color:var(--cp-mut);font-size:.92rem;font-family:var(--cp-bf,inherit);font-weight:400;letter-spacing:0;text-transform:none;background:var(--cp-field)}
+.cdrop p{margin:0}.cdrop u{color:var(--cp-acc);font-weight:700;text-decoration:none}
+.cdrop:hover,.cdrop.over,.cdrop:focus-visible{border-color:var(--cp-acc);outline:0}
+.cdrop.has{color:var(--cp-fg);border-style:solid}
+.cerr{color:#e5483a;font-size:.82rem;min-height:0;font-weight:600;letter-spacing:0;text-transform:none}
+.cal{border:1px solid var(--cp-line);border-radius:var(--cp-rf);padding:12px;background:var(--cp-field);font-family:var(--cp-bf,inherit);font-weight:400;letter-spacing:0;text-transform:none}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:var(--cp-fg)}
+.calh b{font-size:1rem;font-weight:700}
+.capf .calb{all:unset;box-sizing:border-box;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--cp-fg);font-size:1.4rem;line-height:1;border:1px solid var(--cp-line)}
+.capf .calb:hover:not(:disabled){border-color:var(--cp-acc);color:var(--cp-acc)}
+.capf .calb:disabled{opacity:.3;cursor:not-allowed}
+.capf .calb:focus-visible,.capf .day:focus-visible,.capf .slot:focus-visible{outline:2px solid var(--cp-acc);outline-offset:2px}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.calg .dow{font-size:.68rem;text-align:center;color:var(--cp-mut);padding:4px 0;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.capf .day{all:unset;box-sizing:border-box;min-height:40px;display:grid;place-items:center;border-radius:var(--cp-rd,10px);cursor:pointer;font-size:.92rem;color:var(--cp-fg);font-family:var(--cp-bf,inherit)}
+.capf .day:hover:not(:disabled){background:color-mix(in srgb,var(--cp-acc) 18%,transparent)}
+.capf .day.today{box-shadow:inset 0 0 0 1.5px var(--cp-acc)}
+.capf .day[aria-pressed=true]{background:var(--cp-selbg);color:var(--cp-selfg);box-shadow:none;font-weight:700}
+.capf .day:disabled{opacity:.28;cursor:not-allowed}
+.calg .blank{min-height:40px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-family:var(--cp-bf,inherit);font-weight:400;letter-spacing:0;text-transform:none}
+.slots .sg{grid-column:1/-1;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cp-mut);margin-top:4px}
+.capf .slot{all:unset;box-sizing:border-box;min-height:40px;display:grid;place-items:center;text-align:center;border:1px solid var(--cp-line);border-radius:var(--cp-rd,10px);background:var(--cp-field);color:var(--cp-fg);font-size:.82rem;cursor:pointer;font-family:var(--cp-bf,inherit)}
+.capf .slot:hover:not(:disabled){border-color:var(--cp-acc)}
+.capf .slot[aria-checked=true]{background:var(--cp-selbg);color:var(--cp-selfg);border-color:transparent;font-weight:700}
+.capf .slot:disabled{opacity:.28;cursor:not-allowed}
+.slots.off{opacity:.55}
+.csel{margin:2px 0 0;font-size:.9rem;color:var(--cp-mut);font-weight:600;letter-spacing:0;text-transform:none;font-family:var(--cp-bf,inherit)}
+.csel.ok{color:var(--cp-acc)}
+.cpf{border:0;padding:0;margin:0;min-width:0}
+.cpf legend{margin-bottom:6px}
+.cprefs{display:flex;gap:8px;flex-wrap:wrap}
+.chip{position:relative;display:block!important;cursor:pointer}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:grid;place-items:center;min-height:46px;min-width:88px;padding:0 20px;border:1px solid var(--cp-line);border-radius:var(--cp-rd,12px);background:var(--cp-field);color:var(--cp-fg);font-size:.95rem;font-weight:600;letter-spacing:0;text-transform:none;font-family:var(--cp-bf,inherit)}
+.chip input:checked+span{background:var(--cp-selbg);color:var(--cp-selfg);border-color:transparent}
+.chip input:focus-visible+span{outline:2px solid var(--cp-acc);outline-offset:2px}
+.capprev{margin:0;padding:12px 14px;border-radius:var(--cp-rf);border:1.5px dashed color-mix(in srgb,var(--cp-acc) 70%,transparent);background:color-mix(in srgb,var(--cp-acc) 12%,transparent);color:var(--cp-fg);font-size:.86rem;line-height:1.45;font-weight:400;letter-spacing:0;text-transform:none;font-family:var(--cp-bf,inherit)}
+.cmute{margin:0;font-size:.78rem;line-height:1.5;color:var(--cp-mut);text-align:center;font-weight:400;letter-spacing:0;text-transform:none;font-family:var(--cp-bf,inherit)}
+.cmute a{color:var(--cp-acc);text-decoration:underline}
+.capf [type=submit]{width:100%;margin:0}
+.capf [type=submit]:disabled{opacity:.4;cursor:not-allowed;box-shadow:none;transform:none}
+.capf [type=submit]:disabled:hover{transform:none}
+.capok{display:grid;gap:14px;text-align:left}
+.ckmark{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--cp-selbg);color:var(--cp-selfg);font-size:1.7rem;font-weight:700}
+.cbox{border:1px solid var(--cp-line);border-radius:var(--cp-rf);padding:14px 16px;background:var(--cp-field);color:var(--cp-fg);font-family:var(--cp-bf,inherit);font-weight:400;letter-spacing:0;text-transform:none;font-size:.92rem}
+.cbox p{margin:0}
+.cbt{font-weight:700!important;font-size:.74rem!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--cp-acc)!important;margin-bottom:8px!important;display:block}
+.cl{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.cl li{padding-left:22px;position:relative;line-height:1.45}
+.cl li::before{content:"\2713";position:absolute;left:0;color:var(--cp-acc);font-weight:700}
+.cl.q li::before{content:"?"}
+.cagain{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;color:var(--cp-acc);font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;padding:8px;font-family:var(--cp-bf,inherit)}
+.cagain:hover{text-decoration:underline}.cagain:focus-visible{outline:2px solid var(--cp-acc)}
+.capx{border-top:1px solid var(--cp-line2,var(--cp-line));margin-top:26px;padding-top:20px;max-width:46ch}
+.capx .cbt{color:var(--cp-acc2,var(--cp-acc))!important}
+.capx .cl.t li{color:var(--cp-xt,inherit)}
+.capx .cmute{text-align:left;color:var(--cp-xm,var(--cp-mut))}
+@media(min-width:520px){.slots{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:980px){.capcard{padding:30px}#contact.cstk .w>div:first-child{position:sticky;top:110px;align-self:start}}
+@media(prefers-reduced-motion:reduce){.capf *{transition:none!important}}
+.dock.cvis{transform:translateY(140%)!important;pointer-events:none!important}
+/*CAP-CSS-END*/
+/*CAP-THEME*/.capcard{--cp-bg:#fff;--cp-fg:var(--ink);--cp-mut:var(--mut);--cp-line:#ead9bb;--cp-field:var(--cr);--cp-fb:0;--cp-fsh:inset 0 3px 0 rgba(59,42,30,.08);--cp-rf:16px 18px 15px 17px;--cp-rc:28px 34px 26px 32px/30px 26px 34px 28px;--cp-rd:14px 16px 13px 15px;--cp-acc:var(--tc);--cp-selbg:var(--tc);--cp-selfg:#fff;--cp-ring:rgba(255,200,74,.55);--cp-ls:.95rem;--cp-lw:500;--cp-lt:0;--cp-lx:none;--cp-lc:var(--ink);--cp-lf:Fredoka,sans-serif;--cp-bf:Nunito,sans-serif;--cp-h3:700 1.7rem/1.1 Fredoka,sans-serif}
+.capf :is(input,select):focus{outline:3px solid var(--sun);box-shadow:var(--cp-fsh)}
+.cdrop,.cal,.cbox,.capprev,.capf .slot,.chip span{border-width:2px}
+.cbox{background:var(--cr)}
+/*CAP-THEME-END*/
 </style><script>(function(){try{if(localStorage.getItem('crpgate')==='1')return}catch(e){}document.documentElement.classList.add('locked')})();</script>
 <style>
 html.locked,html.locked body{overflow:hidden!important}
@@ -212,14 +300,177 @@ html.locked body>*:not(#crp-gate){display:none!important}
  <div class="art"><img class="clay" src="clay/finance.webp" alt="Clay piggy bank in a hard hat next to a little clay house and a happy dog" loading="lazy" width="720" height="720"></div>
 </div></div></section>
 
+<!--CAP-START-->
 <section id="contact" style="padding-top:0"><div class="w ct">
- <div><span class="ey">Ready to start?</span><h2>Let's talk about your roof</h2><p class="sub">Get a free, no-obligation estimate from California's most trusted roofing crew. We respond within 24 hours.</p>
-  <div class="art clay" style="margin-top:22px"><img src="clay/install.webp" alt="Clay roofer carrying tiles up a ladder while his dog holds a hammer" loading="lazy" width="720" height="720"></div></div>
- <form class="clay" onsubmit="this.querySelector('button').textContent='✓ Sent (mockup)';return false">
-  <label>Full name<input autocomplete="name"></label><label>Phone<input type="tel" autocomplete="tel"></label><label>Email<input type="email" autocomplete="email"></label><label>Property address<input autocomplete="street-address"></label><label>Tell us about your project<textarea placeholder="Describe your roofing needs…"></textarea></label>
-  <button class="btn b-tc">Get a free estimate</button>
- </form>
+ <div><span class="ey">Ready to start?</span><h2>Let's talk about your roof</h2><p class="sub">Get a free, no-obligation estimate from California's most trusted roofing crew. We respond within 24 hours.</p><p class="sub" style="margin-top:10px;font-size:.95rem">Pick a day and time that works for you in the form. <span class="draft">Draft</span></p><div class="capx"><p class="cbt">What to expect <span class="draft">Draft</span></p>
+   <ul class="cl t"><li>Free, no-obligation roof estimate</li><li>Review of your home and your options</li><li>Honest eligibility evaluation</li><li>No high-pressure sales tactics</li><li>We respond within 24 hours</li><li>50-year GAF warranty included</li></ul>
+   <p class="cmute" style="margin-top:14px">Service area: Serving all of California<br>Phone: <span class="draft">Add #</span></p></div><div class="art clay" style="margin-top:22px"><img src="clay/install.webp" alt="Clay roofer carrying tiles up a ladder while his dog holds a hammer" loading="lazy" width="720" height="720"></div></div>
+ <div class="capcard clay" id="capcard">
+  <form class="capf" id="capf" novalidate autocomplete="on" data-preview="no-network">
+   <div class="caphd"><h3 class="caph3">Book your free estimate</h3><span class="draft">Draft</span></div>
+   <div class="cpr two">
+    <label class="cpl"><span class="lt">First name <b class="req">*</b></span><input type="text" name="firstName" id="cFirst" required placeholder="Jane" autocomplete="given-name"></label>
+    <label class="cpl"><span class="lt">Last name <b class="req">*</b></span><input type="text" name="lastName" id="cLast" required placeholder="Smith" autocomplete="family-name"></label>
+   </div>
+   <label class="cpl"><span class="lt">Home address <b class="req">*</b></span><input type="text" name="address" id="cAddr" required placeholder="123 Main St, Los Angeles, CA 90001" autocomplete="street-address"></label>
+   <label class="cpl"><span class="lt">Email address <b class="req">*</b></span><input type="email" name="email" id="cMail" required placeholder="jane@example.com" autocomplete="email"></label>
+   <label class="cpl"><span class="lt">Phone number <b class="req">*</b></span><input type="tel" name="phone" id="cPhone" required placeholder="(555) 000-0000" autocomplete="tel"></label>
+   <div class="cpr two u">
+    <label class="cpl"><span class="lt">Home ZIP code</span><input type="text" name="zip" id="cZip" inputmode="numeric" maxlength="5" placeholder="90210" autocomplete="postal-code"></label>
+    <label class="cpl"><span class="lt">Utility provider <b class="req">*</b></span><select name="utility" id="cUtil" required><option value="" selected>Select your utility</option><option value="SCE — Southern California Edison">SCE — Southern California Edison</option><option value="PG&amp;E — Pacific Gas &amp; Electric">PG&amp;E — Pacific Gas &amp; Electric</option><option value="SDG&amp;E — San Diego Gas &amp; Electric">SDG&amp;E — San Diego Gas &amp; Electric</option><option value="IID — Imperial Irrigation District">IID — Imperial Irrigation District</option><option value="Other">Other</option></select></label>
+   </div>
+   <div class="cpl" id="cBillWrap"><span class="cpt">Upload utility bill <small>(PDF, JPG, or PNG — max 5 MB, optional)</small> <span class="draft">Draft</span></span>
+    <div class="cdrop" id="cDrop" role="button" tabindex="0" aria-label="Upload utility bill">
+     <p id="cDropT">Drag &amp; drop your bill here, or <u>click to browse</u></p>
+     <input type="file" id="cFile" accept=".pdf,.jpg,.jpeg,.png" hidden>
+    </div>
+    <div class="cerr" id="cFileErr" role="alert"></div>
+   </div>
+   <div class="cpl" id="cBook"><span class="cpt">Preferred assessment date <b class="req">*</b></span>
+    <div class="cal" id="cCal">
+     <div class="calh"><button type="button" class="calb" id="cPrev" aria-label="Previous month">‹</button><b id="cMon" aria-live="polite"></b><button type="button" class="calb" id="cNext" aria-label="Next month">›</button></div>
+     <div class="calg" id="cGrid" role="grid"></div>
+    </div>
+    <input type="hidden" name="appointmentDate" id="cDate">
+    <span class="cpt" style="margin-top:6px">Preferred time <b class="req">*</b></span>
+    <div class="slots" id="cSlots" role="radiogroup" aria-label="Preferred time"></div>
+    <input type="hidden" name="appointmentTime" id="cTime">
+    <p class="csel" id="cSel" aria-live="polite">Pick a date, then a time.</p>
+   </div>
+   <fieldset class="cpl cpf"><legend class="cpt">Confirmation preference <b class="req">*</b></legend>
+    <div class="cprefs">
+     <label class="chip"><input type="radio" name="contactPreference" value="Call"><span>Call</span></label>
+     <label class="chip"><input type="radio" name="contactPreference" value="Text"><span>Text</span></label>
+     <label class="chip"><input type="radio" name="contactPreference" value="Either"><span>Either</span></label>
+    </div>
+   </fieldset>
+   <p class="capprev"><b>Preview only.</b> This form is not connected yet — nothing you enter is sent anywhere. <span class="draft">Draft</span></p>
+   <button type="submit" id="cSubmit" class="btn b-tc" disabled>Get a Free Estimate</button>
+   <p class="cmute" id="cHelp">Please fill in all required fields marked with <b class="req">*</b> to continue.</p>
+   <p class="cmute">By submitting, you agree to our <a href="#" class="cpol" onclick="return false">Privacy Policy</a>. No spam, ever. <span class="draft">Draft</span></p>
+   <p class="cmute">Your information is kept private and never sold. No obligation. Subject to qualification; terms vary. <span class="draft">Draft</span></p>
+  </form>
+  <div class="capok" id="cOk" hidden tabindex="-1">
+   <div class="ckmark" aria-hidden="true">✓</div>
+   <h3 class="caph3" id="cOkT" tabindex="-1">Estimate request received (preview)</h3>
+   <p class="capprev"><b>Nothing was sent.</b> This is a design preview, so your details stayed in this browser tab. <span class="draft">Draft</span></p>
+   <div class="cbox"><p class="cbt">Your visit</p><p id="cOkSum"></p></div>
+   <div class="cbox"><p class="cbt">What happens next <span class="draft">Draft</span></p>
+    <ul class="cl"><li>A specialist reviews your request and your home.</li><li>We confirm your day and time by your chosen method.</li><li>We walk you through the 50-year GAF warranty included with your roof.</li></ul></div>
+   <div class="cbox"><p class="cbt">Questions to have ready <span class="draft">Draft</span></p>
+    <ul class="cl q"><li>Which roofing materials do you recommend for my home?</li><li>How long does installation typically take?</li><li>What does the 50-year GAF warranty cover?</li><li>Do I qualify for flexible financing?</li><li>What happens if the weather changes during the job?</li></ul></div>
+   <button type="button" class="cagain" id="cAgain">Submit another request</button>
+  </div>
+ </div>
 </div></section>
+<!--CAP-END-->
 <footer><div class="w">© 2026 California Roofing Project · Licensed &amp; insured · License # <span class="draft">Draft</span> · Clay art is original, AI-generated concept art <span class="draft">Concept</span></div></footer>
 <div class="dock" id="dk"><a class="btn b-wh" href="#contact" aria-label="Call">📞 Call</a><a class="btn b-tc" href="#contact">Get a free estimate</a></div>
-<script>addEventListener("scroll",()=>document.getElementById("dk").classList.toggle("on",scrollY>innerHeight*0.55),{passive:true});</script></body></html>
+<script>addEventListener("scroll",()=>document.getElementById("dk").classList.toggle("on",scrollY>innerHeight*0.55),{passive:true});</script><script id="capjs">
+(function(){
+ var $=function(s,r){return(r||document).querySelector(s)};
+ var f=$('#capf'); if(!f) return;
+ var el={first:$('#cFirst'),last:$('#cLast'),addr:$('#cAddr'),mail:$('#cMail'),phone:$('#cPhone'),zip:$('#cZip'),util:$('#cUtil'),
+  file:$('#cFile'),drop:$('#cDrop'),dropT:$('#cDropT'),ferr:$('#cFileErr'),date:$('#cDate'),time:$('#cTime'),grid:$('#cGrid'),mon:$('#cMon'),
+  prev:$('#cPrev'),next:$('#cNext'),slots:$('#cSlots'),sel:$('#cSel'),sub:$('#cSubmit'),help:$('#cHelp'),ok:$('#cOk'),okSum:$('#cOkSum'),okT:$('#cOkT'),again:$('#cAgain')};
+ var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ var DOW=['Su','Mo','Tu','We','Th','Fr','Sa'];
+ var TIMES=[];for(var h=9;h<=21;h++){[0,30].forEach(function(m){if(h===21&&m===30)return;var hh=h>12?h-12:h;TIMES.push({l:hh+':'+(m?'30':'00')+' '+(h>=12?'PM':'AM'),h:h,m:m})})}
+ var today=new Date();today.setHours(0,0,0,0);
+ var maxD=new Date(today);maxD.setDate(maxD.getDate()+60);
+ var view=new Date(today.getFullYear(),today.getMonth(),1);
+ function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+ function nice(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}
+ function renderCal(){
+  el.mon.textContent=MON[view.getMonth()]+' '+view.getFullYear();
+  el.prev.disabled=(view.getFullYear()===today.getFullYear()&&view.getMonth()<=today.getMonth());
+  var nm=new Date(view.getFullYear(),view.getMonth()+1,1);el.next.disabled=nm>maxD;
+  var html=DOW.map(function(d){return '<span class="dow" aria-hidden="true">'+d+'</span>'}).join('');
+  var first=view.getDay(),days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  for(var i=0;i<first;i++)html+='<span class="blank"></span>';
+  for(var d=1;d<=days;d++){var dt=new Date(view.getFullYear(),view.getMonth(),d),dis=dt<today||dt>maxD,s=iso(dt);
+   html+='<button type="button" class="day'+(+dt===+today?' today':'')+'" data-d="'+s+'" aria-pressed="'+(el.date.value===s)+'" aria-label="'+nice(s)+'"'+(dis?' disabled':'')+'>'+d+'</button>'}
+  el.grid.innerHTML=html;
+ }
+ function renderSlots(){
+  var d=el.date.value,now=new Date(),html='',grp='';
+  TIMES.forEach(function(t){
+   var g=t.h<12?'Morning':t.h<17?'Afternoon':'Evening';
+   if(g!==grp){grp=g;html+='<span class="sg">'+g+'</span>'}
+   var dis=!d;
+   if(d){var p=d.split('-'),when=new Date(+p[0],+p[1]-1,+p[2],t.h,t.m);if(when<=new Date(now.getTime()+60*60000))dis=true}
+   html+='<button type="button" class="slot" role="radio" data-t="'+t.l+'" aria-checked="'+(el.time.value===t.l)+'"'+(dis?' disabled':'')+'>'+t.l+'</button>'});
+  el.slots.innerHTML=html;el.slots.classList.toggle('off',!d);
+ }
+ function summary(){
+  var d=el.date.value,t=el.time.value;
+  if(d&&t){el.sel.textContent='Selected: '+nice(d)+' at '+t;el.sel.className='csel ok'}
+  else if(d){el.sel.textContent=nice(d)+' \u2014 now pick a time.';el.sel.className='csel'}
+  else{el.sel.textContent='Pick a date, then a time.';el.sel.className='csel'}
+ }
+ el.grid.addEventListener('click',function(e){var b=e.target.closest('.day');if(!b||b.disabled)return;el.date.value=b.getAttribute('data-d');
+  if(el.time.value){var ok=$('.slot[data-t="'+el.time.value+'"]');}
+  renderCal();renderSlots();
+  if(el.time.value){var s=$('.slot[data-t="'+el.time.value+'"]',el.slots);if(!s||s.disabled)el.time.value='';renderSlots()}
+  summary();check()});
+ el.slots.addEventListener('click',function(e){var b=e.target.closest('.slot');if(!b||b.disabled)return;el.time.value=b.getAttribute('data-t');renderSlots();summary();check()});
+ el.prev.addEventListener('click',function(){view=new Date(view.getFullYear(),view.getMonth()-1,1);renderCal()});
+ el.next.addEventListener('click',function(){view=new Date(view.getFullYear(),view.getMonth()+1,1);renderCal()});
+ /* bill upload (kept in browser only) */
+ var file=null;
+ function setFile(x){
+  el.ferr.textContent='';
+  if(!x){file=null;el.drop.classList.remove('has');el.dropT.innerHTML='Drag &amp; drop your bill here, or <u>click to browse</u>';return}
+  var okType=/\.(pdf|jpe?g|png)$/i.test(x.name);
+  if(!okType){el.ferr.textContent='Please choose a PDF, JPG, or PNG file.';return}
+  if(x.size>5*1024*1024){el.ferr.textContent='File must be under 5 MB.';return}
+  file=x;el.drop.classList.add('has');el.dropT.textContent='\u2713 '+x.name+' \u2014 click to replace';
+ }
+ el.drop.addEventListener('click',function(){el.file.click()});
+ el.drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();el.file.click()}});
+ el.file.addEventListener('change',function(){setFile(el.file.files[0])});
+ ['dragenter','dragover'].forEach(function(n){el.drop.addEventListener(n,function(e){e.preventDefault();el.drop.classList.add('over')})});
+ ['dragleave','drop'].forEach(function(n){el.drop.addEventListener(n,function(e){e.preventDefault();el.drop.classList.remove('over')})});
+ el.drop.addEventListener('drop',function(e){var x=e.dataTransfer&&e.dataTransfer.files[0];if(x)setFile(x)});
+ /* validation */
+ function pref(){var r=f.querySelector('input[name=contactPreference]:checked');return r?r.value:''}
+ function valid(){
+  var digits=el.phone.value.replace(/\D/g,'');
+  return el.first.value.trim()&&el.last.value.trim()&&el.addr.value.trim().length>5&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.mail.value.trim())&&digits.length>=10&&
+   (!el.zip.value||/^\d{5}$/.test(el.zip.value))&&el.util.value&&el.date.value&&el.time.value&&pref()
+ }
+ function check(){var v=!!valid();el.sub.disabled=!v;el.help.hidden=v}
+ f.addEventListener('input',function(e){if(e.target===el.zip)el.zip.value=el.zip.value.replace(/\D/g,'');check()});
+ f.addEventListener('change',check);
+ f.addEventListener('submit',function(e){
+  e.preventDefault();if(!valid()){check();return}
+  var lbl=el.sub.textContent;el.sub.disabled=true;el.sub.textContent='Sending\u2026';
+  /* PREVIEW ONLY: no network call is made here. */
+  setTimeout(function(){
+   var nm=el.first.value.trim();
+   el.okSum.innerHTML='<b></b><br><span></span><br><span></span>';
+   var q=el.okSum.querySelectorAll('b,span');
+   q[0].textContent=nice(el.date.value)+' at '+el.time.value;
+   q[1].textContent='Confirmation by: '+pref();
+   q[2].textContent=nm+' \u2014 '+el.addr.value.trim()+(file?' \u2014 bill attached (preview)':'');
+   f.hidden=true;el.ok.hidden=false;el.sub.textContent=lbl;
+   $('#capcard').scrollIntoView({behavior:'smooth',block:'start'});
+   try{el.okT.focus({preventScroll:true})}catch(x){}
+  },600);
+ });
+ el.again.addEventListener('click',function(){
+  f.reset();file=null;setFile(null);el.date.value='';el.time.value='';view=new Date(today.getFullYear(),today.getMonth(),1);
+  renderCal();renderSlots();summary();check();el.ok.hidden=true;f.hidden=false;el.first.focus();
+ });
+ renderCal();renderSlots();summary();check();
+ var dk=document.querySelector('.dock'),cs=document.getElementById('contact');
+ if(dk&&cs&&'IntersectionObserver' in window){new IntersectionObserver(function(en){dk.classList.toggle('cvis',en[0].isIntersecting)},{threshold:.08}).observe(cs)}
+ window.CAP={prefill:function(o){o=o||{};
+   if(o.name){var p=String(o.name).trim().split(/\s+/);el.first.value=p.shift()||'';el.last.value=p.join(' ')}
+   if(o.phone)el.phone.value=o.phone;
+   if(o.zip)el.zip.value=String(o.zip).replace(/\D/g,'').slice(0,5);
+   check()},
+  go:function(){var c=document.getElementById('contact');c.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){try{(el.first.value?el.addr:el.first).focus({preventScroll:true})}catch(x){}},500)}};
+})();
+</script>
+</body></html>
