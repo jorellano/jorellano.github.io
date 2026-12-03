@@ -1,0 +1,244 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>California Roofing Project — See if your home qualifies</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--nv:#0d2340;--bl:#2f7cf6;--sky1:#5aa2f2;--sky2:#cfe6ff;--wh:#fffdf9;--ink:#0d1b2e;--mut:#5c6b80;--ln:#e3e8ef;--ok:#16a37a}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.w{width:min(1180px,100% - 32px);margin:auto}
+.draft{display:inline-block;font-family:Inter,sans-serif;font-style:normal;font-weight:700;font-size:.56rem;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:#7a4b00;background:#fff4d6;border:1px dashed #e0a100;padding:3px 6px;border-radius:5px;vertical-align:middle;margin-left:6px}
+.sf{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font-family:inherit;font-weight:600;font-size:.95rem;border:0;cursor:pointer;transition:.2s;white-space:nowrap}
+.b-bl{background:var(--bl);color:#fff;box-shadow:0 10px 24px -12px rgba(47,124,246,.9)}.b-bl:hover{background:#1f66da}
+.b-wh{background:#fff;color:var(--ink)}
+.sky{background:linear-gradient(180deg,var(--sky1) 0%,#86bdf6 40%,var(--sky2) 78%,#fff 100%);position:relative;overflow:hidden}
+.sky::before{content:"";position:absolute;width:520px;height:220px;border-radius:50%;background:rgba(255,255,255,.35);filter:blur(40px);left:-120px;top:160px}
+.sky::after{content:"";position:absolute;width:420px;height:180px;border-radius:50%;background:rgba(255,255,255,.3);filter:blur(40px);right:-80px;top:60px}
+header{position:relative;z-index:5}
+.hd{display:flex;align-items:center;justify-content:space-between;height:72px;color:#fff}
+.lg{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em}
+.lg i{width:46px;height:32px;border-radius:8px;background:#fbf5e9 url(img/logo.png) center/88% no-repeat}
+.lg span{display:none}
+nav{display:none;gap:28px;font-size:.92rem;font-weight:500}
+.hero{position:relative;z-index:2;text-align:center;padding:30px 0 0}
+h1{font-family:"Instrument Serif",serif;font-weight:400;color:#fff;font-size:clamp(2.9rem,12vw,5.6rem);line-height:.98;letter-spacing:-.02em;text-shadow:0 2px 30px rgba(13,35,64,.15)}
+h1 i{font-style:italic}
+.hero .lead{color:#eef6ff;font-size:1.05rem;max-width:40ch;margin:14px auto 0}
+.tabs{display:inline-flex;background:rgba(255,255,255,.28);border-radius:999px;padding:4px;margin:22px 0 22px;backdrop-filter:blur(6px)}
+.tabs button{font:inherit;font-size:.85rem;font-weight:500;border:0;background:transparent;color:#fff;padding:9px 16px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--ink)}
+/* estimator */
+.est{background:var(--wh);border-radius:26px;box-shadow:0 40px 80px -40px rgba(13,35,64,.55);display:grid;text-align:left;overflow:hidden;margin-bottom:70px}
+.ein{padding:24px 20px}
+.ein h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(1.9rem,7vw,2.5rem);line-height:1.05;color:var(--nv)}
+.ein h2 i{color:var(--bl)}
+.row{margin-top:18px}
+.row>label{display:flex;justify-content:space-between;font-size:.8rem;font-weight:600;color:var(--mut);margin-bottom:8px}
+.row>label b{color:var(--ink)}
+.zip{display:flex;gap:8px}
+.zip input{flex:1;min-width:0;font:inherit;font-size:1rem;border:1.5px solid var(--ln);border-radius:14px;padding:13px 14px;background:#fff}
+.zip input:focus{outline:0;border-color:var(--bl);box-shadow:0 0 0 4px rgba(47,124,246,.15)}
+.zmsg{font-size:.78rem;margin-top:6px;min-height:1.1em;font-weight:500}
+input[type=range]{width:100%;accent-color:var(--bl)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:.88rem;font-weight:500;border:1.5px solid var(--ln);background:#fff;border-radius:999px;padding:9px 14px;cursor:pointer}
+.chips button.on{border-color:var(--bl);background:#eef4ff;color:var(--bl)}
+.out{background:var(--nv);color:#fff;padding:24px 20px;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.out .lab{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9cc3ff}
+.out .big{font-family:"Instrument Serif",serif;font-size:clamp(2.4rem,10vw,3.4rem);line-height:1;margin-top:8px;letter-spacing:-.01em}
+.out .mo{color:#c9d8ee;font-size:.92rem;margin-top:8px}
+.out ul{list-style:none;display:grid;gap:6px;font-size:.86rem;color:#dbe6f5}
+.out li::before{content:"✓ ";color:#7ee2bf;font-weight:700}
+.out .fine{font-size:.72rem;color:#9fb3cf}
+.out .btn{width:100%}
+.out .ph{position:absolute;inset:0;opacity:.12;background:url(img/r1.jpg) center/cover;pointer-events:none}
+.out>*{position:relative}
+section{padding:80px 0}
+.ey{font-size:.78rem;font-weight:600;color:var(--bl)}
+h2.t{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(2.2rem,8vw,3.6rem);line-height:1.02;letter-spacing:-.01em;margin:8px 0 12px;color:var(--nv)}
+h2.t i{color:var(--bl)}
+.sub{color:var(--mut);max-width:56ch}
+.how{display:grid;gap:12px;margin-top:34px}
+.hw{border:1px solid var(--ln);border-radius:22px;padding:24px;background:#fbfcfe}
+.hw .n{width:38px;height:38px;border-radius:12px;background:#eef4ff;color:var(--bl);font-weight:700;display:grid;place-items:center;margin-bottom:14px}
+.hw h3{font-size:1.08rem;margin-bottom:4px}.hw p{color:var(--mut);font-size:.94rem}
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ln);border-radius:22px;overflow:hidden;margin-top:34px;border:1px solid var(--ln)}
+.proof div{background:#fff;padding:22px 18px}
+.proof b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:2.4rem;line-height:1;color:var(--nv)}
+.proof span{font-size:.84rem;color:var(--mut)}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px}
+.sv{border-radius:22px;overflow:hidden;background:#f3f6fa;transition:transform .25s}
+.sv:hover{transform:translateY(-4px)}
+.sv img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.sv div{padding:14px 16px 18px}.sv h3{font-size:1rem}.sv p{font-size:.84rem;color:var(--mut)}
+.fin{border-radius:30px;background:linear-gradient(135deg,#eef5ff,#f8fbff);border:1px solid var(--ln);padding:30px 22px;display:grid;gap:24px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fg div{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:18px}
+.fg b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:2.2rem;line-height:1;color:var(--nv)}
+.fg span{font-size:.82rem;color:var(--mut)}
+.fg .hot{background:var(--bl);border-color:var(--bl)}.fg .hot b,.fg .hot span{color:#fff}
+.ct{display:grid;gap:28px}
+form.cf{display:grid;gap:10px;background:#fff;border:1px solid var(--ln);border-radius:24px;padding:22px;box-shadow:0 30px 60px -40px rgba(13,35,64,.4)}
+.cf input,.cf textarea{font:inherit;border:1.5px solid var(--ln);border-radius:14px;padding:13px 14px;background:#fbfcfe}
+.cf input:focus,.cf textarea:focus{outline:0;border-color:var(--bl);background:#fff}
+.cf textarea{min-height:90px}
+footer{border-top:1px solid var(--ln);padding:34px 0 100px;font-size:.84rem;color:var(--mut)}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;transform:translateY(150%);transition:.3s}
+.dock.on{transform:none}.dock .btn{width:100%;min-height:54px}
+@media(min-width:980px){
+ .lg span{display:inline}nav{display:flex}
+ .hero{padding-top:50px}
+ .est{grid-template-columns:1.15fr .85fr;max-width:1000px;margin:0 auto 90px}
+ .ein{padding:34px 36px}.out{padding:34px 32px}
+ .how{grid-template-columns:repeat(3,1fr)}
+ .proof{grid-template-columns:repeat(4,1fr)}
+ .svc{grid-template-columns:repeat(4,1fr)}
+ .fin{grid-template-columns:1fr 1fr;padding:50px;align-items:center}
+ .ct{grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+ .dock{display:none}footer{padding-bottom:34px}
+ section{padding:110px 0}
+}
+
+.step{display:none}.step.on{display:block}
+.prog{display:flex;gap:6px;margin:12px 0 18px}
+.prog i{flex:1;height:4px;border-radius:99px;background:var(--ln)}.prog i.on{background:var(--bl)}
+.navr{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.navr .btn{flex:1}
+.back{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ln)}.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.ein .meta{font-size:.78rem;color:var(--mut);font-weight:600;margin-bottom:4px}
+.out .bigline{font-family:"Instrument Serif",serif;font-size:clamp(1.6rem,5vw,2.1rem);line-height:1.15;margin:8px 0 14px}
+</style></head><body>
+<div class="sky">
+<header><div class="w hd"><a class="lg" href="#"><i role="img" aria-label="California Roofing Project logo"></i><span>California Roofing Project</span></a>
+<nav><a href="#how">How it works</a><a href="#services">Services</a><a href="#financing">Financing</a></nav>
+<a class="btn b-wh" href="#est" style="min-height:42px;padding:0 16px;font-size:.86rem">See if I qualify</a></div></header>
+<div class="w hero">
+ <!-- Headline variants (DRAFT): 1. See if your home qualifies.  2. A new roof — without $60k cash.  3. Qualify first. Then get the roof. -->
+ <h1>See if your home <i>qualifies.</i></h1>
+ <p class="lead">If your home qualifies, you don't need $60,000 cash for a brand-new roof. <span class="draft">Draft</span> 50-year GAF warranty included.</p>
+ <div class="est" id="est">
+  <div class="ein">
+   <div class="meta" id="sc">Step 1 of 4</div>
+   <div class="prog" id="pg" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+   <div class="step on" data-s="0">
+    <h2>Where is the <i>property?</i></h2>
+    <div class="row"><label>ZIP code</label><div class="zip"><input id="zip" inputmode="numeric" maxlength="5" placeholder="e.g. 92648" aria-label="ZIP code" autocomplete="postal-code"></div><div class="zmsg" id="zm"></div></div>
+    <div class="navr"><button class="btn b-bl" type="button" id="zgo" disabled>Continue →</button></div>
+   </div>
+   <div class="step" data-s="1">
+    <h2>Are you the <i>homeowner?</i></h2>
+    <div class="chips" id="own">
+     <button type="button" data-v="Yes">Yes</button>
+     <button type="button" data-v="No">No</button>
+    </div>
+    <div class="navr"><button class="btn back" type="button" data-back>← Back</button></div>
+   </div>
+   <div class="step" data-s="2">
+    <h2>About how old is the <i>roof?</i></h2>
+    <div class="chips" id="age">
+     <button type="button" data-v="Under 10 years">Under 10 years</button>
+     <button type="button" data-v="10–20 years">10–20 years</button>
+     <button type="button" data-v="20+ years">20+ years</button>
+     <button type="button" data-v="Not sure">Not sure</button>
+    </div>
+    <div class="navr"><button class="btn back" type="button" data-back>← Back</button></div>
+   </div>
+   <div class="step" data-s="3">
+    <h2>Where should we <i>reach you?</i></h2>
+    <div class="row"><label>Full name</label><div class="zip"><input id="nm" autocomplete="name" placeholder="Jane Smith" aria-label="Full name"></div></div>
+    <div class="row"><label>Phone</label><div class="zip"><input id="ph" type="tel" autocomplete="tel" placeholder="(555) 000-0000" aria-label="Phone"></div></div>
+    <div class="row"><label>Email <span style="font-weight:500;color:var(--mut)">(optional)</span></label><div class="zip"><input id="em" type="email" autocomplete="email" placeholder="jane@example.com" aria-label="Email"></div></div>
+    <p class="zmsg" id="ce"></p>
+    <div class="navr"><button class="btn back" type="button" data-back>← Back</button><button class="btn b-bl" type="button" id="fin">See if my home qualifies →</button></div>
+    <p class="fine" style="margin-top:12px;color:var(--mut);font-size:.78rem">Subject to qualification; terms vary. <span class="draft">Draft</span></p>
+   </div>
+   <div class="step" data-s="4">
+    <h2>Thanks — <i>we'll be in touch.</i></h2>
+    <p class="sub">Mockup — nothing was sent. A real submission will go to the team so they can see if your home qualifies.</p>
+   </div>
+  </div>
+  <div class="out"><div class="ph"></div>
+   <div><div class="lab">If you qualify</div>
+    <p class="bigline">You don't need $60,000 cash for a brand-new roof. <span class="draft">Draft</span></p></div>
+   <ul><li>50-year GAF warranty included</li><li>No money down, if you qualify</li><li>Licensed &amp; insured crew</li></ul>
+   <p class="fine">Subject to qualification; terms vary. <span class="draft">Draft</span></p>
+  </div>
+ </div>
+</div>
+</div>
+
+<section id="how" style="padding-top:20px"><div class="w">
+ <div class="ey">How it works <span class="draft">Draft</span></div><h2 class="t">Three steps to a <i>new roof</i></h2>
+ <div class="how">
+  <div class="hw"><div class="n">1</div><h3>See if you qualify</h3><p>Answer a few quick questions above. No appointment needed.</p></div>
+  <div class="hw"><div class="n">2</div><h3>We review your home</h3><p>We respond within 24 hours to let you know if you qualify.</p></div>
+  <div class="hw"><div class="n">3</div><h3>Certified install</h3><p>On-time completion, transparent pricing, zero surprises.</p></div>
+ </div>
+ <div class="proof">
+  <div><b>50-yr</b><span>GAF warranty included</span></div><div><b>24 hrs</b><span>We respond</span></div><div><b>Qualify</b><span>No $60k cash needed</span></div><div><b>Statewide</b><span>Serving all of California</span></div>
+ </div>
+</div></section>
+
+<section id="services" style="padding-top:0"><div class="w">
+ <div class="ey">Our services</div><h2 class="t">Expert installation <i>in action</i></h2><p class="sub">From tear-off to final nail — our certified crews deliver precision craftsmanship on every California home.</p>
+ <div class="svc">
+  <a class="sv" href="#contact"><img src="img/r1.jpg" alt=""><div><h3>New installation</h3><p>Full replacement</p></div></a>
+  <a class="sv" href="#contact"><img src="img/r2.jpg" alt=""><div><h3>Shingle repair</h3><p>Leaks &amp; damage</p></div></a>
+  <a class="sv" href="#contact"><img src="img/r3.jpg" alt=""><div><h3>Full crew deployment</h3><p>Licensed &amp; insured</p></div></a>
+  <a class="sv" href="#contact"><img src="img/r4.jpg" alt=""><div><h3>Precision tile work</h3><p>Tile roofs</p></div></a>
+ </div>
+ <p class="sub" style="font-size:.78rem;margin-top:10px">Card subtitles <span class="draft">Draft</span> · current site stock photos <span class="draft">Swap for real job photos</span></p>
+</div></section>
+
+<section id="financing" style="padding-top:0"><div class="w"><div class="fin">
+ <div><div class="ey">If you qualify</div><h2 class="t">No $60k cash for a <i>brand-new roof</i></h2><p class="sub">If your home qualifies, you don't need $60,000 cash for a brand-new roof. <span class="draft">Draft</span> 50-year GAF warranty included.</p><p class="sub" style="margin-top:10px;font-size:.82rem">Subject to qualification; terms vary. <span class="draft">Draft</span></p><a class="btn b-bl" href="#est" style="margin-top:20px">See if my home qualifies</a></div>
+ <div class="fg"><div><b>GAF</b><span>50-year warranty included</span></div><div><b>None</b><span>No money down, if you qualify</span></div><div class="hot"><b>0%</b><span>Interest for the first 2 years</span></div><div><b>10–15</b><span>Year terms, low APR</span></div></div>
+</div></div></section>
+
+<section id="contact" style="padding-top:0"><div class="w ct">
+ <div><div class="ey">Ready to start?</div><h2 class="t">Let's talk about <i>your roof</i></h2><p class="sub">See if your home qualifies — free and no obligation. We respond within 24 hours.</p></div>
+ <form class="cf" onsubmit="this.querySelector('button').textContent='✓ Sent (mockup)';return false">
+  <input placeholder="Full name" autocomplete="name" aria-label="Full name"><input type="tel" placeholder="Phone" autocomplete="tel" aria-label="Phone"><input type="email" placeholder="Email" autocomplete="email" aria-label="Email"><input placeholder="Property address" autocomplete="street-address" aria-label="Property address"><textarea placeholder="Tell us about your project" aria-label="Project details"></textarea>
+  <button class="btn b-bl">See if my home qualifies</button>
+ </form>
+</div></section>
+<footer><div class="w ft"><span>© 2026 California Roofing Project · Licensed &amp; insured · License # <span class="draft">Draft</span></span><span>Manufacturer-certified · Serving all of California</span></div></footer>
+<div class="dock" id="dk"><a class="btn b-bl" href="#est">See if my home qualifies</a></div>
+<script>
+const $=s=>document.querySelector(s);
+const steps=[...document.querySelectorAll('.step')];
+let sIdx=0;
+const labels=['Step 1 of 4','Step 2 of 4','Step 3 of 4','Step 4 of 4','All set'];
+function show(i){
+ sIdx=i;
+ steps.forEach((el,n)=>el.classList.toggle('on',n===i));
+ $('#sc').textContent=labels[i];
+ [...$('#pg').children].forEach((bar,n)=>bar.classList.toggle('on',n<=Math.min(i,3)));
+ const f=steps[i].querySelector('input');
+ if(f && matchMedia('(min-width:980px)').matches) f.focus();
+}
+$('#zip').addEventListener('input',e=>{
+ const v=e.target.value=e.target.value.replace(/\D/g,'');
+ const m=$('#zm'), go=$('#zgo');
+ if(v.length<5){m.textContent='';go.disabled=true;return}
+ if(/^9[0-6]\d{3}$/.test(v)){m.textContent='✓ We serve '+v;m.style.color='#16a37a';go.disabled=false}
+ else{m.textContent='Enter a California ZIP code';m.style.color='#c2410c';go.disabled=true}
+});
+$('#zgo').onclick=()=>show(1);
+document.querySelectorAll('#own button, #age button').forEach(b=>b.onclick=()=>{
+ b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');
+ setTimeout(()=>show(sIdx+1),220);
+});
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>show(sIdx-1));
+$('#fin').onclick=()=>{
+ const n=$('#nm').value.trim(), p=$('#ph').value.replace(/\D/g,'');
+ if(!n||p.length<10){$('#ce').textContent='Please add your name and a 10-digit phone number.';$('#ce').style.color='#c2410c';return}
+ $('#ce').textContent='';
+ show(4);
+};
+addEventListener('scroll',()=>$('#dk').classList.toggle('on',scrollY>innerHeight*.9),{passive:true});
+</script></body></html>

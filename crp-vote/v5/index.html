@@ -1,0 +1,180 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>California Roofing Project</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cr:#fbf1e1;--cr2:#f4e3c8;--tc:#d9653b;--tc2:#b94e28;--sky:#8cc6e8;--gr:#7cb860;--sun:#ffc84a;--ink:#3b2a1e;--mut:#7a6250;--nv:#33507a}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--cr);line-height:1.55;overflow-x:hidden;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .18 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.w{width:min(1180px,100% - 32px);margin:auto}
+.draft{display:inline-block;font-family:Nunito,sans-serif;font-weight:800;font-size:.56rem;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:var(--tc2);background:#fff6e8;border:1.5px dashed var(--tc);padding:3px 6px;border-radius:6px;vertical-align:middle;margin-left:6px}
+.fd{font-family:Fredoka,Nunito,sans-serif}
+/* plasticine look: chunky body, highlight + shadow */
+.clay{border-radius:28px 34px 26px 32px/30px 26px 34px 28px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08),inset 0 4px 0 rgba(255,255,255,.55),0 10px 0 rgba(59,42,30,.10),0 22px 30px -16px rgba(59,42,30,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 26px;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.08rem;border:0;cursor:pointer;white-space:nowrap;transition:transform .15s;border-radius:22px 26px 20px 24px/24px 20px 26px 22px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.4),0 6px 0 rgba(59,42,30,.18)}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}.btn:active{transform:translateY(2px)}
+.b-tc{background:var(--tc);color:#fff}.b-sun{background:var(--sun);color:var(--ink)}.b-wh{background:#fff;color:var(--ink)}
+header{position:sticky;top:0;z-index:50;padding:10px 0}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,250,240,.92);backdrop-filter:blur(8px);padding:8px 10px 8px 12px}
+.lg{display:flex;align-items:center;gap:10px}
+.lg i{width:60px;height:40px;background:url(img/logo.png) center/contain no-repeat}
+nav{display:none;gap:24px;font-family:Fredoka,sans-serif;font-weight:500}
+nav a:hover{color:var(--tc)}
+.hd .btn{min-height:44px;padding:0 16px;font-size:.95rem}
+.hero{padding:18px 0 100px}
+.stage{position:relative;overflow:hidden;background:#fffaf0}
+.stage img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:65% center}
+.hcopy{padding:22px 18px 20px;background:#fffaf0}
+.hi{display:inline-flex;align-items:center;gap:8px;background:#fff;padding:7px 14px;font-weight:800;font-size:.85rem;border-radius:999px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.06),0 4px 0 rgba(59,42,30,.1)}
+.hi i{width:10px;height:10px;border-radius:50%;background:var(--gr)}
+h1{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(2.5rem,10.5vw,4.8rem);line-height:1;letter-spacing:-.01em;margin:16px 0 12px;color:var(--ink)}
+h1 span{color:var(--tc);display:inline-block;transform:rotate(-2deg)}
+.lead{font-size:1.12rem;color:var(--mut);max-width:40ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.note{font-size:.78rem;color:var(--mut);margin-top:12px}
+.pebs{display:flex;gap:10px;overflow-x:auto;padding:22px 16px 18px;margin:0 -16px;scrollbar-width:none;scroll-padding-inline:16px}
+.pebs::-webkit-scrollbar{display:none}
+.peb{flex:0 0 auto;padding:14px 18px;min-width:150px}
+.peb b{display:block;font-family:Fredoka,sans-serif;font-size:1.4rem;line-height:1.1}
+.peb span{font-size:.82rem;font-weight:700;opacity:.8}
+.p1{background:var(--sun)}.p2{background:#bfe2a8}.p3{background:#cfe6f6}.p4{background:#ffd2bf}.p5{background:#fff}
+section{padding:70px 0}
+.ey{display:inline-block;font-family:Fredoka,sans-serif;font-weight:600;color:var(--tc);font-size:1rem;transform:rotate(-2deg)}
+h2{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(2rem,7.6vw,3.3rem);line-height:1.05;margin:6px 0 12px}
+.sub{color:var(--mut);max-width:56ch;font-size:1.05rem}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.sv{background:#fff;padding:10px 10px 14px;transition:transform .2s}
+.sv:nth-child(odd){transform:rotate(-1.2deg)}.sv:nth-child(even){transform:rotate(1.2deg)}
+.sv:hover{transform:rotate(0) translateY(-4px)}
+.sv img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px 24px 18px 22px}
+.sv h3{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.05rem;margin:10px 4px 0;line-height:1.2}
+.how{display:grid;gap:22px;margin-top:30px;align-items:center}
+.how .art{background:#fff;padding:12px}
+.how .art img{border-radius:22px 26px 20px 24px;width:100%;height:auto}
+.steps{display:grid;gap:12px}
+.st{display:flex;gap:14px;align-items:flex-start;background:#fff;padding:18px}
+.st .n{flex:0 0 48px;height:48px;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:1.3rem;color:#fff;border-radius:50% 46% 52% 48%/48% 52% 46% 50%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15),inset 0 3px 0 rgba(255,255,255,.35)}
+.st:nth-child(1) .n{background:var(--tc)}.st:nth-child(2) .n{background:var(--gr)}.st:nth-child(3) .n{background:var(--nv)}
+.st h3{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.2rem}.st p{color:var(--mut)}
+.why{display:grid;gap:14px;margin-top:30px}
+.wc{padding:24px}
+.wc .ic{font-size:2rem;line-height:1}
+.wc h3{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.35rem;margin:10px 0 4px}
+.wc p{color:#5a4636}
+.w1{background:#ffe1cf}.w2{background:#dff0d2}.w3{background:#d9ecf8}
+.fin{background:#cfe9d9;padding:26px 20px;display:grid;gap:22px;align-items:center}
+.fin .art img{width:100%;height:auto;border-radius:24px 28px 22px 26px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.fg div{background:#fff;padding:14px 16px}
+.fg b{display:block;font-family:Fredoka,sans-serif;font-weight:700;font-size:1.8rem;line-height:1}
+.fg span{font-size:.82rem;font-weight:700;color:var(--mut)}
+.fg .hot{background:var(--sun)}
+.ct{display:grid;gap:22px}
+form{background:#fff;padding:22px;display:grid;gap:12px}
+label{display:grid;gap:5px;font-family:Fredoka,sans-serif;font-weight:500;font-size:.95rem}
+input,textarea{font:inherit;font-family:Nunito,sans-serif;font-size:1rem;border:0;background:var(--cr);padding:14px 16px;border-radius:16px 18px 15px 17px;box-shadow:inset 0 3px 0 rgba(59,42,30,.08)}
+input:focus,textarea:focus{outline:3px solid var(--sun)}
+textarea{min-height:96px}
+.ct .art{background:#fff;padding:12px;max-width:420px}
+.ct .art img{border-radius:22px;height:auto}
+footer{padding:30px 0 110px;color:var(--mut);font-size:.86rem;text-align:center}
+.dock{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:auto 1fr;gap:8px;transform:translateY(140%);transition:.35s}.dock.on{transform:none}
+.dock .btn{min-height:56px}
+.wob{animation:wob 4s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg) translateY(-3px)}}
+@media(min-width:980px){
+ nav{display:flex}
+ .stage{min-height:620px;background:var(--sky)}
+ .stage img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-position:center}
+ .hcopy{position:relative;z-index:2;max-width:520px;margin:44px 0 0 44px;padding:30px 32px;background:rgba(255,250,240,.93)}
+ .pebs{margin:0;padding:24px 0 10px;flex-wrap:wrap;justify-content:center;overflow:visible}
+ .svc{grid-template-columns:repeat(4,1fr);gap:22px}
+ .how{grid-template-columns:.9fr 1.1fr;gap:50px}
+ .why{grid-template-columns:repeat(3,1fr)}
+ .fin{grid-template-columns:1.1fr .9fr;padding:44px;gap:44px}
+ .ct{grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start}
+ .hero{padding:18px 0 10px}.dock{display:none}footer{padding-bottom:40px}
+ section{padding:90px 0}
+}
+</style></head><body>
+<header><div class="w"><div class="hd clay">
+ <a class="lg" href="#"><i role="img" aria-label="California Roofing Project logo"></i></a>
+ <nav><a href="#services">Services</a><a href="#how">How it works</a><a href="#financing">Financing</a><a href="#contact">Contact</a></nav>
+ <a class="btn b-tc" href="#contact">See if I qualify</a>
+</div></div></header>
+
+<div class="w hero">
+ <div class="stage clay">
+  <img src="clay/hero.webp" alt="Clay roofer and his dog fixing a terracotta roof on a little California house" width="1600" height="900">
+  <div class="hcopy clay">
+   <span class="hi"><i></i>Serving all of California</span>
+   <!-- Headline variants (DRAFT): 1. You don't need $60k cash for a new roof.  2. A brand-new roof — no $60k cash required.  3. If your home qualifies, skip the $60k cash. -->
+   <h1>You don't need <span>$60k cash</span> for a new roof.</h1>
+   <p class="lead">If your home qualifies, you don't need $60,000 cash for a brand-new roof. <span class="draft">Draft</span> 50-year GAF warranty included.</p>
+   <div class="cta"><a class="btn b-tc" href="#contact">See if my home qualifies</a><a class="btn b-wh" href="#how">How it works</a></div>
+   <p class="note">Subject to qualification; terms vary. <span class="draft">Draft</span> We respond within 24 hours.</p>
+  </div>
+ </div>
+ <div class="pebs">
+  <div class="peb clay p1 wob"><b>50-year</b><span>GAF warranty included</span></div>
+  <div class="peb clay p2"><b>No $60k</b><span>cash, if you qualify</span></div>
+  <div class="peb clay p3 wob"><b>Qualify</b><span>for a brand-new roof</span></div>
+  <div class="peb clay p4"><b>Licensed</b><span>&amp; insured crews</span></div>
+  <div class="peb clay p5 wob"><b>24 hrs</b><span>We respond</span></div>
+ </div>
+</div>
+
+<section id="services"><div class="w">
+ <span class="ey">Our services</span><h2>Expert installation in action</h2>
+ <p class="sub">From tear-off to final nail — our certified crews deliver precision craftsmanship on every California home.</p>
+ <div class="svc">
+  <a class="sv clay" href="#contact"><img src="img/r1.jpg" alt=""><h3>New installation</h3></a>
+  <a class="sv clay" href="#contact"><img src="img/r2.jpg" alt=""><h3>Shingle repair</h3></a>
+  <a class="sv clay" href="#contact"><img src="img/r3.jpg" alt=""><h3>Full crew deployment</h3></a>
+  <a class="sv clay" href="#contact"><img src="img/r4.jpg" alt=""><h3>Precision tile work</h3></a>
+ </div>
+ <p class="note">Current site stock photos <span class="draft">Swap for real job photos</span></p>
+</div></section>
+
+<section id="how" style="padding-top:0"><div class="w how">
+ <div class="art clay"><img src="clay/estimate.webp" alt="Clay roofer shaking hands with clay homeowners at their front door" loading="lazy" width="720" height="720"></div>
+ <div>
+  <span class="ey">How it works <span class="draft">Draft</span></span><h2>Three easy steps to a new roof</h2>
+  <div class="steps">
+   <div class="st clay"><span class="n">1</span><div><h3>See if you qualify</h3><p>Tell us about your roof. We respond within 24 hours — no obligation.</p></div></div>
+   <div class="st clay"><span class="n">2</span><div><h3>Pick your plan</h3><p>No money down, if you qualify, or the best cash price. No hidden fees.</p></div></div>
+   <div class="st clay"><span class="n">3</span><div><h3>We build it right</h3><p>Certified crews, on time, zero surprises — backed for decades.</p></div></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="why" style="padding-top:0"><div class="w">
+ <span class="ey">Why choose us</span><h2>Why California homeowners choose us</h2>
+ <div class="why">
+  <div class="wc clay w1"><div class="ic">🛠️</div><h3>Expert installation</h3><p>Fully licensed and insured roofing crews serving all of California. We do the job right the first time.</p></div>
+  <div class="wc clay w2"><div class="ic">🏠</div><h3>Premium materials</h3><p>Manufacturer-certified products. 50-year GAF warranty included.</p></div>
+  <div class="wc clay w3"><div class="ic">⏱️</div><h3>Fast &amp; reliable</h3><p>On-time project completion with transparent pricing and zero surprises from start to finish.</p></div>
+ </div>
+</div></section>
+
+<section id="financing" style="padding-top:0"><div class="w"><div class="fin clay">
+ <div><span class="ey">If you qualify</span><h2>No $60k cash for a brand-new roof</h2><p class="sub" style="color:#41594a">If your home qualifies, you don't need $60,000 cash for a brand-new roof. <span class="draft">Draft</span> 50-year GAF warranty included.</p>
+  <div class="fg"><div class="clay"><b>GAF</b><span>50-year warranty included</span></div><div class="clay"><b>None</b><span>No money down, if you qualify</span></div><div class="clay hot"><b>0%</b><span>First 2 years</span></div><div class="clay"><b>10–15</b><span>Year terms</span></div></div>
+  <p class="note">Subject to qualification; terms vary. <span class="draft">Draft</span></p>
+  <a class="btn b-tc" href="#contact" style="margin-top:20px">See if my home qualifies</a></div>
+ <div class="art"><img class="clay" src="clay/finance.webp" alt="Clay piggy bank in a hard hat next to a little clay house and a happy dog" loading="lazy" width="720" height="720"></div>
+</div></div></section>
+
+<section id="contact" style="padding-top:0"><div class="w ct">
+ <div><span class="ey">Ready to start?</span><h2>Let's talk about your roof</h2><p class="sub">See if your home qualifies — free and no obligation. We respond within 24 hours.</p>
+  <div class="art clay" style="margin-top:22px"><img src="clay/install.webp" alt="Clay roofer carrying tiles up a ladder while his dog holds a hammer" loading="lazy" width="720" height="720"></div></div>
+ <form class="clay" onsubmit="this.querySelector('button').textContent='✓ Sent (mockup)';return false">
+  <label>Full name<input autocomplete="name"></label><label>Phone<input type="tel" autocomplete="tel"></label><label>Email<input type="email" autocomplete="email"></label><label>Property address<input autocomplete="street-address"></label><label>Tell us about your project<textarea placeholder="Describe your roofing needs…"></textarea></label>
+  <button class="btn b-tc">See if my home qualifies</button>
+ </form>
+</div></section>
+<footer><div class="w">© 2026 California Roofing Project · Licensed &amp; insured · License # <span class="draft">Draft</span> · Clay art is original, AI-generated concept art <span class="draft">Concept</span></div></footer>
+<div class="dock" id="dk"><a class="btn b-wh" href="#contact" aria-label="Call">📞 Call</a><a class="btn b-tc" href="#contact">See if my home qualifies</a></div>
+<script>addEventListener("scroll",()=>document.getElementById("dk").classList.toggle("on",scrollY>innerHeight*0.55),{passive:true});</script></body></html>

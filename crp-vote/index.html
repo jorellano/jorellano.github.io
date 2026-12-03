@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Vote: pick the homepage design</title>
+<meta name="description" content="Five homepage designs. Open them, then vote for your favorite.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b14;--card:#14141f;--line:rgba(255,255,255,.09);--tx:#f5f5fa;--mu:#9a9ab0;--a:#ff5d8f;--b:#ffb23f;--c:#6c6bff}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;line-height:1.5}
+body:before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(40% 35% at 15% 10%,rgba(255,93,143,.35),transparent 70%),radial-gradient(40% 40% at 90% 20%,rgba(108,107,255,.38),transparent 70%),radial-gradient(45% 40% at 60% 95%,rgba(255,178,63,.22),transparent 70%)}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 18px 64px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font:600 12px/1 Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--b);background:rgba(255,178,63,.1);border:1px solid rgba(255,178,63,.3);padding:8px 12px;border-radius:99px}
+h1{font:800 clamp(34px,8vw,64px)/1.02 Sora,sans-serif;letter-spacing:-.03em;margin:18px 0 12px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mu);font-size:17px;max-width:560px}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 8px}
+.steps span{font:600 13px Sora,sans-serif;padding:9px 14px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.status{margin:18px 0 0;min-height:24px;font-weight:600;color:var(--b)}
+.grid{display:grid;gap:18px;margin-top:22px;grid-template-columns:1fr}
+.card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.2)}
+.card.mine{border-color:var(--a);box-shadow:0 0 0 2px rgba(255,93,143,.35),0 20px 50px -20px rgba(255,93,143,.6)}
+.shot{position:relative;display:block;aspect-ratio:8/5;background:#000;overflow:hidden}
+.shot .d{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .5s}
+.card:hover .shot .d{transform:scale(1.04)}
+.shot .m{position:absolute;right:14px;bottom:-18px;width:17%;border-radius:14px;border:3px solid #0b0b14;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.num{color:var(--tx);position:absolute;left:14px;top:14px;font:800 15px Sora,sans-serif;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(11,11,20,.75);backdrop-filter:blur(8px);border:1px solid var(--line)}
+.body{padding:20px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h2{font:700 21px Sora,sans-serif;letter-spacing:-.01em}
+.body p{color:var(--mu);font-size:15px}
+.row{display:flex;gap:10px;align-items:center;margin-top:auto;padding-top:14px}
+.open{font:600 14px Sora,sans-serif;color:var(--tx);text-decoration:none;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);white-space:nowrap;min-height:48px;display:inline-flex;align-items:center}
+.open:hover{background:rgba(255,255,255,.1)}
+.vote{flex:1;min-height:48px;border:0;border-radius:14px;cursor:pointer;font:700 15px Sora,sans-serif;color:#fff;background:linear-gradient(90deg,var(--a),#ff7a59);display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s,opacity .2s}
+.vote:active{transform:scale(.97)}
+.vote .ct{background:rgba(0,0,0,.25);border-radius:99px;padding:3px 10px;font-size:14px;min-width:34px;text-align:center}
+.vote:disabled{cursor:default;background:rgba(255,255,255,.07);color:var(--mu)}
+.card.mine .vote:disabled{background:linear-gradient(90deg,var(--a),#ff7a59);color:#fff}
+.board{margin-top:44px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:26px;padding:22px 18px}
+.board h3{font:700 22px Sora,sans-serif;margin-bottom:4px}
+.board .live{color:var(--mu);font-size:14px;margin-bottom:16px}
+.board .live i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ddc97;margin-right:6px;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}
+#lb{list-style:none;padding:0;display:grid;gap:10px}
+#lb li{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.04);position:relative;overflow:hidden}
+#lb li .bar{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(255,93,143,.35),rgba(255,178,63,.15));width:0;transition:width .6s}
+#lb li>*{position:relative}
+#lb .rk{font:800 18px Sora,sans-serif;color:var(--b)}
+#lb .nm{font:600 16px Sora,sans-serif}
+#lb .nm small{display:block;font:400 13px Inter;color:var(--mu)}
+#lb .n{font:800 20px Sora,sans-serif}
+.foot{margin-top:28px;color:var(--mu);font-size:13px}
+.hint{display:none}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}.wrap{padding:56px 28px 80px}}
+@media(min-width:1040px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="eyebrow">Design vote</span>
+  <h1>Which homepage should we <em>go with?</em></h1>
+  <p class="sub">Five different looks for the California Roofing Project homepage. Tap a card to open the full design, then pick your favorite.</p>
+  <div class="steps"><span>1 &middot; Open a design</span><span>2 &middot; Vote once</span><span>3 &middot; Watch the board</span></div>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="board" aria-labelledby="lbh">
+    <h3 id="lbh">Leaderboard</h3>
+    <div class="live"><i></i>Live &middot; updates every few seconds &middot; <span id="total">0 votes</span></div>
+    <ol id="lb"></ol>
+  </section>
+  <p class="foot">One vote per browser. These are design previews only, not the live website.</p>
+</div>
+
+<script>
+(function(){
+  var API='https://abacus.jasoncameron.dev';
+  var NS='crp-vote-1487be7ad2';              // real, fresh namespace: starts at 0
+  var q=new URLSearchParams(location.search).get('ns');
+  if(q&&/^crp-test-[a-z0-9-]{3,40}$/.test(q)) NS=q; // test namespaces only
+  var LS='crpvote:'+NS;
+  var D=[
+    {id:'v1',n:'Dark fashion',t:'Moody, high-contrast and cinematic.'},
+    {id:'v2',n:'Bold yellow',t:'Loud, confident and impossible to miss.'},
+    {id:'v3',n:'Architecture magazine',t:'Editorial, elegant and refined.'},
+    {id:'v4',n:'Instant estimate',t:'A quick "See if your home qualifies" check.'},
+    {id:'v5',n:'Claymation',t:'Handmade clay characters with personality.'}
+  ];
+  var counts={},mine=null,ready=false,busy=false,confirmed=true;
+  try{mine=localStorage.getItem(LS)}catch(e){}
+  D.forEach(function(d){counts[d.id]=0});
+  // Counts only ever go up. The counter service can briefly serve a stale read
+  // right after a write, so never show a number lower than one already seen.
+  var SEEN='crpseen:'+NS;
+  try{var sv=JSON.parse(localStorage.getItem(SEEN)||'{}');D.forEach(function(d){counts[d.id]=sv[d.id]|0})}catch(e){}
+  function floorMine(){if(mine&&confirmed&&counts[mine]<1)counts[mine]=1}
+  function saveSeen(){try{localStorage.setItem(SEEN,JSON.stringify(counts))}catch(e){}}
+  floorMine();
+  var $=function(s){return document.querySelector(s)};
+  var status=$('#status');
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  var grid=$('#grid');
+  D.forEach(function(d,i){
+    var c=document.createElement('article');c.className='card';c.id='card-'+d.id;
+    c.innerHTML='<a class="shot" href="./'+d.id+'/" aria-label="Open full design '+(i+1)+'">'+
+      '<span class="num">'+(i+1)+'</span>'+
+      '<img class="d" src="thumbs/'+d.id+'-d.jpg" alt="Desktop preview of '+esc(d.n)+'" loading="lazy" width="800" height="500">'+
+      '<img class="m" src="thumbs/'+d.id+'-m.jpg" alt="" loading="lazy" width="258" height="450"></a>'+
+      '<div class="body"><h2>'+esc(d.n)+'</h2><p>'+esc(d.t)+'</p>'+
+      '<div class="row"><a class="open" href="./'+d.id+'/">Open full design</a>'+
+      '<button class="vote" type="button" data-id="'+d.id+'" aria-label="Upvote '+esc(d.n)+'"><span class="lbl">Upvote</span><span class="ct" data-ct="'+d.id+'">0</span></button></div></div>';
+    grid.appendChild(c);
+  });
+
+  function render(){
+    var tot=0;
+    D.forEach(function(d){
+      tot+=counts[d.id];
+      var el=document.querySelector('[data-ct="'+d.id+'"]');el.textContent=counts[d.id];
+      var b=document.querySelector('.vote[data-id="'+d.id+'"]');
+      var card=$('#card-'+d.id);
+      card.classList.toggle('mine',mine===d.id);
+      b.disabled=!!mine||!ready;
+      b.querySelector('.lbl').textContent=mine===d.id?'Your vote':(mine?'Voted':'Upvote');
+    });
+    $('#total').textContent=tot+(tot===1?' vote':' votes');
+    var s=D.slice().sort(function(a,b){return counts[b.id]-counts[a.id]||D.indexOf(a)-D.indexOf(b)});
+    var max=Math.max(1,counts[s[0].id]);
+    $('#lb').innerHTML=s.map(function(d,i){
+      return '<li data-lb="'+d.id+'"><div class="bar" style="width:'+(counts[d.id]/max*100)+'%"></div><span class="rk">'+(i+1)+'</span><span class="nm">'+esc(d.n)+'<small>'+esc(d.t)+'</small></span><span class="n">'+counts[d.id]+'</span></li>';
+    }).join('');
+    if(mine){var m=D.filter(function(d){return d.id===mine})[0];status.textContent='Thanks! Your vote for "'+m.n+'" is in.'}
+  }
+
+  function get(id){
+    return fetch(API+'/get/'+NS+'/design-'+id.slice(1),{cache:'no-store'}).then(function(r){
+      if(r.status===404)return 0;           // key not created yet = 0 votes
+      if(!r.ok)throw new Error('http '+r.status);
+      return r.json().then(function(j){return j.value|0});
+    });
+  }
+  function refresh(){
+    return Promise.all(D.map(function(d){return get(d.id).then(function(v){if(v>counts[d.id])counts[d.id]=v})}))
+      .then(function(){ready=true;floorMine();saveSeen();if(!mine&&!busy)status.textContent='';render()})
+      .catch(function(){if(!ready){status.textContent='Counts are loading slowly. Please retry in a moment.';}});
+  }
+  grid.addEventListener('click',function(e){
+    var b=e.target.closest('.vote');if(!b||b.disabled||mine||busy)return;
+    var id=b.dataset.id;busy=true;b.disabled=true;status.textContent='Saving your vote...';
+    // lock locally first so a double-tap or reload can never count twice
+    mine=id;try{localStorage.setItem(LS,id)}catch(e){}
+    confirmed=false;
+    fetch(API+'/hit/'+NS+'/design-'+id.slice(1),{cache:'no-store',keepalive:true}).then(function(r){
+      if(!r.ok)throw new Error('http '+r.status);return r.json();
+    }).then(function(j){confirmed=true;if((j.value|0)>counts[id])counts[id]=j.value|0;floorMine();saveSeen();busy=false;render();refresh();})
+    .catch(function(){
+      mine=null;confirmed=true;try{localStorage.removeItem(LS)}catch(e){}
+      busy=false;status.textContent='Could not save your vote. Please try again.';render();
+    });
+  });
+  render();refresh();
+  setInterval(function(){if(!document.hidden)refresh()},8000);
+})();
+</script>
+</body>
+</html>
