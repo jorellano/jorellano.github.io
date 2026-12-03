@@ -76,7 +76,7 @@ form button{margin-top:24px;justify-self:start;font:inherit;font-size:.78rem;let
 form button:hover{background:var(--tc)}
 footer{border-top:1px solid var(--ln);padding:40px 0 100px;font-size:.8rem;color:var(--mut)}
 .ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-.dock{position:fixed;z-index:60;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:var(--pa);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;padding-bottom:env(safe-area-inset-bottom)}
+.dock{position:fixed;z-index:60;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:var(--pa);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;padding-bottom:env(safe-area-inset-bottom)}.dock{transform:translateY(140%);transition:transform .35s ease;pointer-events:none}.dock.on{transform:none;pointer-events:auto}
 .dock a{padding:20px 10px;text-align:center}.dock a+a{background:var(--tc)}
 .rv{opacity:0;transform:translateY(30px);transition:1.2s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 @media(min-width:980px){
@@ -94,16 +94,16 @@ footer{border-top:1px solid var(--ln);padding:40px 0 100px;font-size:.8rem;color
 <header><div class="w hd">
  <nav class="l"><a href="#work">Work</a><a href="#why">Craft</a><a href="#financing">Financing</a></nav>
  <a class="mark" href="#"><svg viewBox="0 0 120 30" aria-hidden="true"><path d="M2 26 60 4l58 22" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M22 26 60 12l38 14" fill="none" stroke="currentColor" stroke-width="1"/></svg><b>California<br>Roofing Project</b></a>
- <a class="r" href="#contact">See if I qualify</a>
+ <a class="r" href="#contact">Get a free estimate</a>
 </div></header>
 
 <div class="hero">
  <img src="img/r1.jpg" alt="California home with a new roof">
  <div class="in">
-  <!-- Headline variants (DRAFT): 1. A new roof, without $60k cash.  2. If your home qualifies, you don't need $60k cash.  3. The roof you need — not the $60k outlay. -->
-  <h1>A new roof,<br><i>without $60k cash.</i></h1>
-  <span class="hand">if your home qualifies</span>
-  <a class="go" href="#contact">See if my home qualifies</a>
+  <!-- Headline variants (DRAFT): 1. California's best roofing crew.  2. California's best — built to last.  3. The crew California homeowners trust. -->
+  <h1>California's best<br><i>roofing crew.</i></h1>
+  <span class="hand">built to last</span>
+  <a class="go" href="#contact">Get a free estimate</a>
  </div>
  <span class="ph">Subject to qualification; terms vary. <span class="draft">Draft</span> · Current site stock photo <span class="draft" style="color:#ffd9b8;border-color:#ffd9b8">Swap for real job photo</span></span>
  <span class="sc">Scroll</span>
@@ -111,10 +111,10 @@ footer{border-top:1px solid var(--ln);padding:40px 0 100px;font-size:.8rem;color
 
 <div class="w intro">
  <div class="cap">Serving all of California</div>
- <p class="rv">If your home qualifies, you don't need $60,000 cash for a brand-new roof. <span class="draft">Draft</span> Laid by <em>licensed &amp; insured</em> crews. 50-year GAF warranty included.</p>
+ <p class="rv">50-year GAF warranty included. Built to last. Laid by <em>licensed &amp; insured</em> crews.</p>
  <div class="facts rv">
   <div><b>50-yr</b><span class="cap">GAF warranty included</span></div>
-  <div><b>Qualify</b><span class="cap">No $60k cash needed</span></div>
+  <div><b>Licensed</b><span class="cap">Insured crews</span></div>
   <div><b>0%</b><span class="cap">For 2 years</span></div>
   <div><b>24 hrs</b><span class="cap">We respond</span></div>
  </div>
@@ -144,27 +144,28 @@ footer{border-top:1px solid var(--ln);padding:40px 0 100px;font-size:.8rem;color
 </div></section>
 
 <section class="fin" id="financing"><div class="w">
- <div class="sh"><h2>If you qualify, <em style="color:#f0a37c">no $60k cash</em></h2><span class="cap" style="color:#c9bfae">If you qualify</span></div>
+ <div class="sh"><h2>Get your roof now, <em style="color:#f0a37c">pay later</em></h2><span class="cap" style="color:#c9bfae">Flexible financing</span></div>
  <div class="finw">
-  <div><p class="lede">If your home qualifies, you don't need $60,000 cash for a brand-new roof. <span class="draft">Draft</span></p><p style="color:#c9bfae;margin-top:16px;max-width:46ch">50-year GAF warranty included. Prefer to pay cash? We'll give you the best cash price based on what you're approved for — no hidden fees, no surprises.</p><span class="hand">no surprises, ever</span>
-  <p style="color:#c9bfae;font-size:.8rem;margin-top:10px">Subject to qualification; terms vary. <span class="draft">Draft</span></p><a class="go" href="#contact">See if my home qualifies</a></div>
+  <div><p class="lede">We make it easy to protect your home — no matter your budget. Flexible financing options designed for California homeowners.</p><p style="color:#c9bfae;margin-top:16px;max-width:46ch">50-year GAF warranty included. Prefer to pay cash? We'll give you the best cash price based on what you're approved for — no hidden fees, no surprises.</p><span class="hand">no surprises, ever</span>
+  <p style="color:#c9bfae;font-size:.8rem;margin-top:10px">Subject to qualification; terms vary. <span class="draft">Draft</span></p><a class="go" href="#contact">Get a free estimate</a></div>
   <table class="tbl"><tr><td>50-yr</td><td>GAF warranty included</td></tr><tr><td>None</td><td>No money down, if you qualify</td></tr><tr><td>0%</td><td>Interest for the first 2 years</td></tr><tr><td>10–15</td><td>Year loan terms, low APR</td></tr></table>
  </div>
 </div></section>
 
 <section id="contact"><div class="w ctw">
- <div><div class="cap">Ready to start?</div><h2 style="margin-top:12px">Let's talk about <em>your roof</em></h2><p style="color:var(--mut);margin-top:16px;max-width:40ch">See if your home qualifies — free and no obligation. We respond within 24 hours.</p></div>
+ <div><div class="cap">Ready to start?</div><h2 style="margin-top:12px">Let's talk about <em>your roof</em></h2><p style="color:var(--mut);margin-top:16px;max-width:40ch">Get a free, no-obligation estimate from California's most trusted roofing crew. We respond within 24 hours.</p></div>
  <form onsubmit="this.querySelector('button').textContent='✓ Sent (mockup)';return false">
   <label class="f"><span>Full name</span><input autocomplete="name"></label>
   <label class="f"><span>Phone</span><input type="tel" autocomplete="tel"></label>
   <label class="f"><span>Email</span><input type="email" autocomplete="email"></label>
   <label class="f"><span>Property address</span><input autocomplete="street-address"></label>
   <label class="f"><span>Tell us about your project</span><textarea rows="2"></textarea></label>
-  <button>See if my home qualifies</button>
+  <button>Get a free estimate</button>
  </form>
 </div></section>
 <footer><div class="w ft"><span>© 2026 California Roofing Project · Licensed &amp; insured · License # <span class="draft">Draft</span></span><span>Manufacturer-certified · Serving all of California</span></div></footer>
-<nav class="dock" aria-label="Quick actions"><a href="#contact">Call</a><a href="#contact">See if my home qualifies</a></nav>
+<nav class="dock" id="dk" aria-label="Quick actions"><a href="#contact">Call</a><a href="#contact">Get a free estimate</a></nav>
+<script>addEventListener("scroll",()=>document.getElementById("dk").classList.toggle("on",scrollY>innerHeight*0.55),{passive:true});</script>
 <script>
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
