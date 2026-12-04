@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Titanic · An intro to data science · Jorge Arellano</title>
+<style>
+:root{--bg:#0e1016;--fg:#f4f1ea;--mut:#9a98a6;--line:rgba(255,255,255,.12);--code:#14161f;--out:#10131a;--sun:#ffd36e;--link:#ffc48a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:28px 22px 64px}
+header{max-width:880px;margin:0 auto 28px}
+header .k{font:700 12px Rajdhani,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--sun)}
+header h1{font:550 32px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:10px 0 8px}
+header p{color:#d6d1c8;max-width:40em;margin:0}
+article{max-width:880px;margin:0 auto}
+section{margin:0 0 22px}
+.md h1{font-size:28px;margin:28px 0 10px;letter-spacing:-.02em}
+.md h2{font-size:22px;margin:26px 0 8px;color:#ffe9c7}
+.md h3,.md h4{font-size:18px;margin:20px 0 8px;color:#e8d8c4}
+.md p{color:#d8d0c6;margin:0 0 10px}
+.md ul,.md ol{color:#d8d0c6;padding-left:1.2em;margin:0 0 12px}
+.md li{margin:0 0 6px}
+.md a{color:var(--link)}
+.md strong{color:#fff}
+pre{overflow:auto;padding:12px 14px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0 0 10px}
+pre.code{background:var(--code);color:#e7e3db}
+pre.out{background:var(--out);color:#b9d6c2;max-height:260px}
+.figs{display:grid;gap:12px;margin:8px 0 4px}
+figure{margin:0;background:#090a10;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+figure img{display:block;width:100%;height:auto;background:#fff}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.md code{background:rgba(255,255,255,.06);padding:.1em .35em;border-radius:4px;font-size:.9em}
+@media (max-width:640px){
+  body{padding:18px 14px 48px}
+  header h1{font-size:26px}
+  pre{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">Notebook · Python</div>
+  <h1>The Titanic: An intro to data science</h1>
+  <p>A walkthrough for people from non-technical backgrounds — how to explore the Titanic passenger manifest, visualize the data, and build a simple machine-learning pipeline.</p>
+</header>
+<article>
+<section class="md"><h1>The Titanic Dataset</h1>
+<h2>What is the Titanic dataset?</h2>
+<h4>Known as the &quot;Unsinkable ship&quot; the Titanic was the worlds most advanced ship of it&#x27;s day, however, due to poor planning and engineering. The ship sunk and killed nearly 60% of the passengers. The dataset is the ships manifest of who was on the boat, where they boarded, and if they survived. Other relevant data is included and its up to <strong>you</strong> to figure out if these features give you a better chance of surviving.</h4>
+<ul>
+<li>download the data <a href="https://www.kaggle.com/c/titanic/data" target="_blank" rel="noopener">here</a></li>
+</ul>
+<h3>For this tutorial, we want to get our hands dirty ASAP. <strong>Let&#x27;s see what happends after we break a few things.</strong> You will not understand a lot of things and that&#x27;s perfectly fine. When you first rode a bike, you probably didn&#x27;t build it from scratch, you just got on it and went for it. Be aware, much like riding a bicycle without training wheels, you will scrape your knees. Being able to get up each time and never quitting makes you a stronger tomorrow, not at the moment.</h3>
+<h2>Goal :</h2>
+<ul>
+<li>To learn about exploring data, get good at this before you make machines learn anything.</li>
+</ul>
+<h2>Table of Contents:</h2>
+<ol>
+<li>Import libraries</li>
+<li>load data for e/ csv file</li>
+</ol></section><section class="md"><h2>Part 1: Import libraries</h2></section><section class="cell">
+<pre class="code"><code>&#x27;&#x27;&#x27;Imagine you&#x27;re fixing your TV. You need tools right?
+   Python has a large of body of opensource tools built and maintained by the community for free!!
+   All of these words below are basically the tools you need to fix your TV.
+   All you need to do is to import them into your notebook so you can use them.
+   I know... You can&#x27;t import money... yet.
+   You will use these tools often while on your journey to creating high quality models.
+&#x27;&#x27;&#x27;
+from sklearn.metrics import make_scorer, accuracy_score
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import classification_report
+from sklearn.model_selection import GridSearchCV
+from sklearn.metrics import confusion_matrix
+from sklearn.metrics import accuracy_score
+from sklearn import preprocessing
+import matplotlib.pylab as pylab
+import matplotlib.pyplot as plt
+from pandas import get_dummies
+import matplotlib as mpl
+import xgboost as xgb
+import seaborn as sns
+import pandas as pd
+import numpy as np
+import matplotlib
+import warnings
+import sklearn
+import scipy
+import numpy
+import json
+import sys
+import csv
+import os</code></pre>
+</section><section class="md"><h1>Scatter Plot settings</h1>
+<p>scatter plots are a way of expressing datapoints you have in your dataset.</p>
+<p>Scatter plots allow you to Identify the type of relationship (if any) between two quantitative variables.</p></section><section class="cell">
+<pre class="code"><code>sns.set(style=&#x27;white&#x27;, context=&#x27;notebook&#x27;, palette=&#x27;deep&#x27;)
+pylab.rcParams[&#x27;figure.figsize&#x27;] = 12,8
+warnings.filterwarnings(&#x27;ignore&#x27;)
+mpl.style.use(&#x27;ggplot&#x27;)
+sns.set_style(&#x27;white&#x27;)
+%matplotlib inline</code></pre>
+</section><section class="md"><h3><em>Connect your notebook to your data (create a new folder if you haven&#x27;t already and save your work there.</em></h3>
+<h2></h2></section><section class="cell">
+<pre class="code"><code># we match our dataset like this:
+# train = what you want to predict with
+# test = the actual outcome of who died 
+df_train = pd.read_csv(&#x27;titanic/train.csv&#x27;)
+df_test = pd.read_csv(&#x27;titanic/test.csv&#x27;)</code></pre>
+</section><section class="cell">
+<pre class="code"><code>g = sns.FacetGrid(df_train, hue=&#x27;Survived&#x27;, col=&#x27;Pclass&#x27;, margin_titles=True,
+                  palette={1:&quot;seagreen&quot;, 0:&#x27;gray&#x27;})
+g=g.map(plt.scatter, &quot;Fare&quot;, &#x27;Age&#x27;, edgecolor=&#x27;w&#x27;).add_legend();</code></pre>
+<div class="figs"><figure><img src="img/fig-01.jpg" alt="Notebook figure 1" width="697" height="208" loading="lazy"></figure></div>
+</section><section class="cell">
+<pre class="code"><code>df_train.plot(kind = &#x27;scatter&#x27;, x=&#x27;Age&#x27;, y=&#x27;Fare&#x27;, alpha=.5, color=&#x27;red&#x27;)</code></pre>
+<div class="figs"><figure><img src="img/fig-02.jpg" alt="Notebook figure 2" width="402" height="274" loading="lazy"></figure></div>
+<pre class="out"><code>&lt;matplotlib.axes._subplots.AxesSubplot at 0x7f18ca6be080&gt;</code></pre>
+</section><section class="cell">
+<pre class="code"><code>#show scatter with mpl
+plt.figure(figsize=(8,6))
+plt.scatter(range(df_train.shape[0]), np.sort(df_train[&#x27;Age&#x27;].values))
+plt.xlabel(&quot;index&quot;)
+plt.ylabel(&quot;Age&quot;)
+plt.title(&#x27;Explore: Age&#x27;)
+plt.show()</code></pre>
+<div class="figs"><figure><img src="img/fig-03.jpg" alt="Notebook figure 3" width="507" height="394" loading="lazy"></figure></div>
+</section><section class="md"><h2>Box Plot</h2>
+<p>depict groups of numberical data through quartiles.</p></section><section class="cell">
+<pre class="code"><code>ax= sns.boxplot(x=&quot;Pclass&quot;, y=&quot;Age&quot;, data=df_train)
+ax= sns.stripplot(x=&#x27;Pclass&#x27;, y=&#x27;Age&#x27;, data=df_train, jitter=True, edgecolor=&#x27;gray&#x27;)
+plt.show()</code></pre>
+<div class="figs"><figure><img src="img/fig-04.jpg" alt="Notebook figure 4" width="395" height="274" loading="lazy"></figure></div>
+</section><section class="md"><h1>Histogram</h1>
+<p>Gives an idea of what the distribution is</p></section><section class="cell">
+<pre class="code"><code>df_train.hist(figsize=(15, 20))
+plt.figure();</code></pre>
+<div class="figs"><figure><img src="img/fig-05.jpg" alt="Notebook figure 5" width="887" height="1138" loading="lazy"></figure></div>
+<pre class="out"><code>&lt;Figure size 432x288 with 0 Axes&gt;</code></pre>
+</section><section class="md"><p>Two of the variables have a Gaussian distribution, let&#x27;s check.</p></section><section class="cell">
+<pre class="code"><code>df_train[&#x27;Age&#x27;].hist()</code></pre>
+<div class="figs"><figure><img src="img/fig-06.jpg" alt="Notebook figure 6" width="385" height="257" loading="lazy"></figure></div>
+<pre class="out"><code>&lt;matplotlib.axes._subplots.AxesSubplot at 0x7f18c9d13e10&gt;</code></pre>
+</section><section class="cell">
+<pre class="code"><code>df_train.Age.plot(kind=&#x27;hist&#x27;, bins=5)</code></pre>
+<div class="figs"><figure><img src="img/fig-07.jpg" alt="Notebook figure 7" width="402" height="257" loading="lazy"></figure></div>
+<pre class="out"><code>&lt;matplotlib.axes._subplots.AxesSubplot at 0x7f18ca319f60&gt;</code></pre>
+</section><section class="cell">
+<pre class="code"><code>f, ax=plt.subplots(1,2, figsize=(20,10))
+df_train[df_train[&#x27;Survived&#x27;]==0].Age.plot.hist(ax=ax[0],bins=20, edgecolor=&#x27;black&#x27;, color=&#x27;blue&#x27;)
+ax[0].set_title(&#x27;Survived=0&#x27;)
+x1=list(range(0,85,5))
+ax[0].set_xticks(x1)
+df_train[df_train[&#x27;Survived&#x27;] ==1].Age.plot.hist(ax=ax[1], color=&#x27;green&#x27;, bins=20, edgecolor=&#x27;black&#x27;)
+ax[1].set_title(&#x27;Survived=1&#x27;)
+x2=list(range(0,85,5))
+ax[1].set_xticks(x2)
+plt.show()</code></pre>
+<div class="figs"><figure><img src="img/fig-08.jpg" alt="Notebook figure 8" width="1100" height="555" loading="lazy"></figure></div>
+</section><section class="cell">
+<pre class="code"><code>f, ax=plt.subplots(1,2,figsize=(18,8))
+df_train[&#x27;Survived&#x27;].value_counts().plot.pie(explode=[0,0.1],autopct=&#x27;%1.1f%%&#x27;, ax=ax[0],shadow=True)
+ax[0].set_title(&#x27;Survived&#x27;)
+ax[0].set_ylabel(&#x27;&#x27;)
+sns.countplot(&#x27;Survived&#x27;, data=df_train, ax=ax[1])
+ax[1].set_title(&#x27;Survived&#x27;)
+plt.show()</code></pre>
+<div class="figs"><figure><img src="img/fig-09.jpg" alt="Notebook figure 9" width="1019" height="502" loading="lazy"></figure></div>
+</section><section class="cell">
+<pre class="code"><code>f, ax=plt.subplots(1,2, figsize=(18, 8))
+df_train[[&#x27;Sex&#x27;, &#x27;Survived&#x27;]].groupby([&#x27;Sex&#x27;]).mean().plot.bar(ax=ax[0])
+ax[0].set_title(&#x27;Survived vs Sex&#x27;)
+sns.countplot(&#x27;Sex&#x27;, hue=&#x27;Survived&#x27;, data=df_train,ax=ax[1])
+ax[1].set_title(&#x27;Sex: Survived vs Dead&#x27;)
+plt.show()</code></pre>
+<div class="figs"><figure><img src="img/fig-10.jpg" alt="Notebook figure 10" width="1051" height="531" loading="lazy"></figure></div>
+</section><section class="cell">
+<pre class="code"><code>sns.countplot(&#x27;Pclass&#x27;, hue=&#x27;Survived&#x27;, data=df_train)
+plt.title(&#x27;Pclass: Survived vs Dead&#x27;)
+plt.show()</code></pre>
+<div class="figs"><figure><img src="img/fig-11.jpg" alt="Notebook figure 11" width="402" height="285" loading="lazy"></figure></div>
+</section><section class="md"><h1>Multivariate Plots</h1>
+<p>Look at interactions between the variables</p>
+<p>Good for spotting structured relationshios between inpiut variables</p></section><section class="cell">
+<pre class="code"><code>#scatter plot matrix
+pd.plotting.scatter_matrix(df_train, figsize=(10,10))
+plt.figure()</code></pre>
+<div class="figs"><figure><img src="img/fig-12.jpg" alt="Notebook figure 12" width="620" height="605" loading="lazy"></figure></div>
+<pre class="out"><code>&lt;Figure size 432x288 with 0 Axes&gt;
+&lt;Figure size 432x288 with 0 Axes&gt;</code></pre>
+</section><section class="md"><h1>Violinplots</h1>
+<p>Shows distribution of quantitative data across several levels of one (or more) categorical variables such that those distributions can be compared. Unlike a box plot, in which all of the plot components correspond to actual datapoints, the violin plot features a kernel density estimation of the underlying distribution.</p></section><section class="cell">
+<pre class="code"><code>sns.violinplot(data=df_train, x=&#x27;Sex&#x27;, y=&#x27;Age&#x27;)</code></pre>
+<div class="figs"><figure><img src="img/fig-13.jpg" alt="Notebook figure 13" width="395" height="274" loading="lazy"></figure></div>
+<pre class="out"><code>&lt;matplotlib.axes._subplots.AxesSubplot at 0x7f18c983edd8&gt;</code></pre>
+</section><section class="cell">
+<pre class="code"><code>f, ax = plt.subplots(1, 2, figsize=(18, 8))
+sns.violinplot(&quot;Pclass&quot;, &quot;Age&quot;, hue=&#x27;Survived&#x27;, data=df_train, split=True, ax=ax[0])
+ax[0].set_title(&#x27;Pclass and Age vs Survived&#x27;)
+ax[0].set_yticks(range(0, 110, 10))
+sns.violinplot(&quot;Sex&quot;, &quot;Age&quot;, hue=&#x27;Survived&#x27;, data=df_train, split=True, ax=ax[1])
+ax[1].set_title(&#x27;Sex and Age vs Survived&#x27;)
+ax[1].set_yticks(range(0,110, 10))
+plt.show()</code></pre>
+<div class="figs"><figure><img src="img/fig-14.jpg" alt="Notebook figure 14" width="1072" height="502" loading="lazy"></figure></div>
+</section><section class="md"><h1>Pairplot</h1></section><section class="cell">
+<pre class="code"><code># use seaborn pairplot to see the bivariate relationship between each pair of features
+
+sns.pairplot(data=df_train[[&quot;Fare&quot;, &quot;Survived&quot;, &quot;Age&quot;, &quot;Pclass&quot;]],
+            hue= &quot;Survived&quot;, dropna=True)</code></pre>
+<div class="figs"><figure><img src="img/fig-15.jpg" alt="Notebook figure 15" width="778" height="712" loading="lazy"></figure></div>
+<pre class="out"><code>&lt;seaborn.axisgrid.PairGrid at 0x7f18c98f9320&gt;</code></pre>
+</section><section class="md"><h1>KDEplot</h1>
+<p>replace histograms shows in the diagonal of the pairplot by kde</p></section><section class="cell">
+<pre class="code"><code>sns.FacetGrid(df_train, hue=&#x27;Survived&#x27;, size=5).map(sns.kdeplot, &quot;Fare&quot;).add_legend()
+plt.show()</code></pre>
+<div class="figs"><figure><img src="img/fig-16.jpg" alt="Notebook figure 16" width="412" height="352" loading="lazy"></figure></div>
+</section><section class="md"><h1>Jointplot</h1></section><section class="cell">
+<pre class="code"><code>sns.jointplot(x=&#x27;Fare&#x27;, y=&#x27;Age&#x27;, data=df_train)</code></pre>
+<div class="figs"><figure><img src="img/fig-17.jpg" alt="Notebook figure 17" width="421" height="424" loading="lazy"></figure></div>
+<pre class="out"><code>&lt;seaborn.axisgrid.JointGrid at 0x7f18ca583ba8&gt;</code></pre>
+</section><section class="cell">
+<pre class="code"><code>sns.jointplot(x=&#x27;Fare&#x27;, y=&#x27;Age&#x27;, data=df_train, kind=&#x27;reg&#x27;)
+sns.jointplot(x=&#x27;Fare&#x27;, y=&#x27;Survived&#x27;, data=df_train, kind=&#x27;reg&#x27;)</code></pre>
+<div class="figs"><figure><img src="img/fig-18.jpg" alt="Notebook figure 18" width="421" height="424" loading="lazy"></figure><figure><img src="img/fig-19.jpg" alt="Notebook figure 19" width="433" height="424" loading="lazy"></figure></div>
+<pre class="out"><code>&lt;seaborn.axisgrid.JointGrid at 0x7f18c993e5f8&gt;</code></pre>
+</section><section class="cell">
+<pre class="code"><code>sns.swarmplot(x=&#x27;Pclass&#x27;, y=&#x27;Age&#x27;, data=df_train)</code></pre>
+<div class="figs"><figure><img src="img/fig-20.jpg" alt="Notebook figure 20" width="395" height="274" loading="lazy"></figure></div>
+<pre class="out"><code>&lt;matplotlib.axes._subplots.AxesSubplot at 0x7f18ca3fbdd8&gt;</code></pre>
+</section><section class="md"><h1>Heatmap</h1>
+<p>A heatmap is a two-dimensional graphgical representation of data where the indiviudla values that are contained in a matrix are represented as colors</p></section><section class="cell">
+<pre class="code"><code>plt.figure(figsize=(7, 4))
+sns.heatmap(df_train.corr(), annot=True, cmap=&#x27;cubehelix_r&#x27;)#draws heatmap with inout as to the correlation matrix caluclcated by (iris.corr())
+plt.show()</code></pre>
+<div class="figs"><figure><img src="img/fig-21.jpg" alt="Notebook figure 21" width="470" height="314" loading="lazy"></figure></div>
+</section><section class="cell">
+<pre class="code"><code>plt.imshow(df_train.corr(), cmap=&#x27;hot&#x27;, interpolation=&#x27;nearest&#x27;)
+plt.show()</code></pre>
+<div class="figs"><figure><img src="img/fig-22.jpg" alt="Notebook figure 22" width="254" height="257" loading="lazy"></figure></div>
+</section><section class="md"><h1>Bar Plot</h1></section><section class="cell">
+<pre class="code"><code>df_train[&#x27;Pclass&#x27;].value_counts().plot(kind=&quot;bar&quot;)
+plt.title(&quot;this&quot;)</code></pre>
+<div class="figs"><figure><img src="img/fig-23.jpg" alt="Notebook figure 23" width="385" height="265" loading="lazy"></figure></div>
+<pre class="out"><code>Text(0.5, 1.0, &#x27;this&#x27;)</code></pre>
+</section><section class="md"><h1>Factorplot</h1></section><section class="cell">
+<pre class="code"><code>sns.factorplot(&#x27;Pclass&#x27;,&#x27;Survived&#x27;,hue=&#x27;Sex&#x27;,data=df_train)
+plt.show();</code></pre>
+<div class="figs"><figure><img src="img/fig-24.jpg" alt="Notebook figure 24" width="424" height="352" loading="lazy"></figure></div>
+</section><section class="cell">
+<pre class="code"><code>sns.factorplot(&#x27;SibSp&#x27;,&#x27;Survived&#x27;,hue=&#x27;Pclass&#x27;,data=df_train)
+plt.show()</code></pre>
+<div class="figs"><figure><img src="img/fig-25.jpg" alt="Notebook figure 25" width="397" height="352" loading="lazy"></figure></div>
+</section><section class="cell">
+<pre class="code"><code>#let&#x27;s see some others factorplot
+f,ax=plt.subplots(1,2,figsize=(20,8))
+sns.barplot(&#x27;SibSp&#x27;,&#x27;Survived&#x27;, data=df_train,ax=ax[0])
+ax[0].set_title(&#x27;SipSp vs Survived in BarPlot&#x27;)
+sns.factorplot(&#x27;SibSp&#x27;,&#x27;Survived&#x27;, data=df_train,ax=ax[1])
+ax[1].set_title(&#x27;SibSp vs Survived in FactorPlot&#x27;)
+plt.close(2)
+plt.show();</code></pre>
+<div class="figs"><figure><img src="img/fig-26.jpg" alt="Notebook figure 26" width="1100" height="467" loading="lazy"></figure></div>
+</section><section class="md"><h1>Distplot</h1></section><section class="cell">
+<pre class="code"><code>f,ax=plt.subplots(1,3,figsize=(20,8))
+sns.distplot(df_train[df_train[&#x27;Pclass&#x27;]==1].Fare,ax=ax[0])
+ax[0].set_title(&#x27;Fares in Pclass 1&#x27;)
+sns.distplot(df_train[df_train[&#x27;Pclass&#x27;]==2].Fare,ax=ax[1])
+ax[1].set_title(&#x27;Fares in Pclass 2&#x27;)
+sns.distplot(df_train[df_train[&#x27;Pclass&#x27;]==3].Fare,ax=ax[2])
+ax[2].set_title(&#x27;Fares in Pclass 3&#x27;)
+plt.show()</code></pre>
+<div class="figs"><figure><img src="img/fig-27.jpg" alt="Notebook figure 27" width="1100" height="470" loading="lazy"></figure></div>
+</section><section class="md"><h1>Preprocessing</h1></section><section class="cell">
+<pre class="code"><code>def check_missing_data(df):
+    flag=df.isna().sum().any()
+    if flag==True:
+        total = df.isnull().sum()
+        percent = (df.isnull().sum())/(df.isnull().count()*100)
+        output = pd.concat([total, percent], axis=1, keys=[&#x27;Total&#x27;, &#x27;Percent&#x27;])
+        data_type = []
+        for col in df.columns:
+            dtype = str(df[col].dtype)
+            data_type.append(dtype)
+        output[&#x27;Types&#x27;] = data_type
+        return(np.transpose(output))
+    else:
+        return(False)</code></pre>
+</section><section class="cell">
+<pre class="code"><code>check_missing_data(df_train)</code></pre>
+<pre class="out"><code>PassengerId Survived Pclass    Name     Sex         Age  SibSp  Parch  \
+Total             0        0      0       0       0         177      0      0   
+Percent           0        0      0       0       0  0.00198653      0      0   
+Types         int64    int64  int64  object  object     float64  int64  int64   
+
+         Ticket     Fare       Cabin     Embarked  
+Total         0        0         687            2  
+Percent       0        0  0.00771044  2.24467e-05  
+Types    object  float64      object       object</code></pre>
+</section><section class="cell">
+<pre class="code"><code>check_missing_data(df_test)</code></pre>
+<pre class="out"><code>PassengerId Pclass    Name     Sex         Age  SibSp  Parch  Ticket  \
+Total             0      0       0       0          86      0      0       0   
+Percent           0      0       0       0  0.00205742      0      0       0   
+Types         int64  int64  object  object     float64  int64  int64  object   
+
+                Fare       Cabin Embarked  
+Total              1         327        0  
+Percent  2.39234e-05  0.00782297        0  
+Types        float64      object   object</code></pre>
+</section><section class="cell">
+<pre class="code"><code>print(df_train.shape)</code></pre>
+<pre class="out"><code>(891, 12)</code></pre>
+</section><section class="cell">
+<pre class="code"><code>df_train.info()</code></pre>
+<pre class="out"><code>&lt;class &#x27;pandas.core.frame.DataFrame&#x27;&gt;
+RangeIndex: 891 entries, 0 to 890
+Data columns (total 12 columns):
+PassengerId    891 non-null int64
+Survived       891 non-null int64
+Pclass         891 non-null int64
+Name           891 non-null object
+Sex            891 non-null object
+Age            714 non-null float64
+SibSp          891 non-null int64
+Parch          891 non-null int64
+Ticket         891 non-null object
+Fare           891 non-null float64
+Cabin          204 non-null object
+Embarked       889 non-null object
+dtypes: float64(2), int64(5), object(5)
+memory usage: 83.6+ KB</code></pre>
+</section><section class="cell">
+<pre class="code"><code>df_train[&#x27;Embarked&#x27;].unique()</code></pre>
+<pre class="out"><code>array([&#x27;S&#x27;, &#x27;C&#x27;, &#x27;Q&#x27;, nan], dtype=object)</code></pre>
+</section><section class="cell">
+<pre class="code"><code>df_train.groupby(&#x27;Survived&#x27;).count()</code></pre>
+<pre class="out"><code>PassengerId  Pclass  Name  Sex  Age  SibSp  Parch  Ticket  Fare  \
+Survived                                                                    
+0                 549     549   549  549  424    549    549     549   549   
+1                 342     342   342  342  290    342    342     342   342   
+
+          Cabin  Embarked  
+Survived                   
+0            68       549  
+1           136       340</code></pre>
+</section><section class="cell">
+<pre class="code"><code>df_train.columns</code></pre>
+<pre class="out"><code>Index([&#x27;PassengerId&#x27;, &#x27;Survived&#x27;, &#x27;Pclass&#x27;, &#x27;Name&#x27;, &#x27;Sex&#x27;, &#x27;Age&#x27;, &#x27;SibSp&#x27;,
+       &#x27;Parch&#x27;, &#x27;Ticket&#x27;, &#x27;Fare&#x27;, &#x27;Cabin&#x27;, &#x27;Embarked&#x27;],
+      dtype=&#x27;object&#x27;)</code></pre>
+</section><section class="cell">
+<pre class="code"><code>df_train[df_train[&#x27;Age&#x27;]==30]</code></pre>
+<pre class="out"><code>PassengerId  Survived  Pclass  \
+79            80         1       3   
+157          158         0       3   
+178          179         0       2   
+213          214         0       2   
+219          220         0       2   
+244          245         0       3   
+253          254         0       3   
+257          258         1       1   
+286          287         1       3   
+308          309         0       2   
+309          310         1       1   
+322          323         1       2   
+365          366         0       3   
+418          419         0       2   
+452          453         0       1   
+488          489         0       3   
+520          521         1       1   
+534          535         0       3   
+537          538         1       1   
+606          607         0       3   
+726          727         1       2   
+747          748         1       2   
+798          799         0       3   
+799          800         0       3   
+842          843         1       1   
+
+                                                  Name     Sex   Age  SibSp  \
+79                            Dowdell, Miss. Elizabeth  female  30.0      0   
+157                                    Corn, Mr. Harry    male  30.0      0   
+178                                 Hale, Mr. Reginald    male  30.0      0   
+213                        Givard, Mr. Hans Kristensen    male  30.0      0   
+219                                 Harris, Mr. Walter    male  30.0      0   
+244                               Attalah, Mr. Sleiman    male  30.0      0   
+253                           Lobb, Mr. William Arthur    male  30.0      1   
+257                               Cherry, Miss. Gladys  female  30.0      0   
+286                            de Mulder, Mr. Theodore    male  30.0      0   
+308                                Abelson, Mr. Samuel    male  30.0      1   
+309                     Francatelli, Miss. Laura Mabel  female  30.0      0   
+322                          Slayter, Miss. Hilda Mary  female  30.0      0   
+365                     Adahl, Mr. Mauritz Nils Martin    male  30.0      0   
+418                         Matthews, Mr. William John    male  30.0      0   
+452                    Foreman, Mr. Benjamin Laventall    male  30.0      0   
+488                      Somerton, Mr. Francis William    male  30.0      0   
+520                              Perreault, Miss. Anne  female  30.0      0   
+534                                Cacic, Miss. Marija  female  30.0      0   
+537                                LeRoy, Miss. Bertha  female  30.0      0   
+606                                  Karaic, Mr. Milan    male  30.0      0   
+726        Renouf, Mrs. Peter Henry (Lillian Jefferys)  female  30.0      3   
+747                              Sinkkonen, Miss. Anna  female  30.0      0   
+798                       Ibrahim Shawah, Mr. Yousseff    male  30.0      0   
+799  Van Impe, Mrs. Jean Baptiste (Rosalie Paula Go...  female  30.0      1   
+842                            Serepeca, Miss. Augusta  female  30.0      0   
+
+     Parch           Ticket      Fare Cabin Embarked  
+79       0           364516   12.4750   NaN        S  
+157      0  SOTON/OQ 392090    8.0500   NaN        S  
+178      0           250653   13.0000   NaN        S  
+213      0           250646   13.0000   NaN        S  
+219      0        W/C 14208   10.5000   NaN        S  
+244      0             2694    7.2250   NaN        C  
+253      0        A/5. 3336   16.1000   NaN        S  
+257      0           110152   86.5000   B77        S  
+286      0           345774    9.5000   NaN        S  
+308      0        P/PP 3381   24.0000   NaN        C  
+309      0         PC 17485   56.9292   E36        C  
+322      0           234818   12.3500   NaN        Q  
+365      0           C 7076    7.2500   NaN        S  
+418      0            28228   13.0000   NaN        S  
+452      0           113051   27.7500  C111        C  
+488      0       A.5. 18509    8.0500   NaN        S  
+520      0            1274
+…</code></pre>
+</section><section class="md"><h3>Separate the data into dependent and independent variables</h3></section><section class="cell">
+<pre class="code"><code>X = df_train.iloc[:, :-1].values
+y = df_train.iloc[:, -1].values</code></pre>
+</section><section class="cell">
+<pre class="code"><code>train = df_train.dropna()</code></pre>
+</section><section class="md"><h2>Cleaning :</h2>
+<ol>
+<li>Tranforming</li>
+</ol></section><section class="cell">
+<pre class="code"><code>def simplify_ages(df):
+    df.Age = df.Age.fillna(-0.5)
+    bins = (-1, 0, 5, 12, 18, 25, 35, 60, 120)
+    group_names = [&#x27;Unknown&#x27;, &#x27;Baby&#x27;, &#x27;Child&#x27;, &#x27;Teenager&#x27;, &#x27;Student&#x27;, &#x27;Young Adult&#x27;, &#x27;Adult&#x27;, &#x27;Senior&#x27;]
+    categories = pd.cut(df.Age, bins, labels=group_names)
+    df.Age = categories
+    return df
+
+def simplify_cabins(df):
+    df.Cabin = df.Cabin.fillna(&#x27;N&#x27;)
+    df.Cabin = df.Cabin.apply(lambda x: x[0])
+    return df
+
+def simplify_fares(df):
+    df.Fare = df.Fare.fillna(-0.5)
+    bins = (-1, 0, 8, 15, 31, 1000)
+    group_names = [&#x27;Unknown&#x27;, &#x27;1_quartile&#x27;, &#x27;2_quartile&#x27;, &#x27;3_quartile&#x27;, &#x27;4_quartile&#x27;]
+    categories = pd.cut(df.Fare, bins, labels=group_names)
+    df.Fare = categories
+    return df
+
+def format_name(df):
+    df[&#x27;Lname&#x27;] = df.Name.apply(lambda x: x.split(&#x27; &#x27;)[0])
+    df[&#x27;NamePrefix&#x27;] = df.Name.apply(lambda x: x.split(&#x27; &#x27;)[1])
+    return df    
+    
+def drop_features(df):
+    return df.drop([&#x27;Ticket&#x27;, &#x27;Name&#x27;, &#x27;Embarked&#x27;], axis=1)
+
+def transform_features(df):
+    df = simplify_ages(df)
+    df = simplify_cabins(df)
+    df = simplify_fares(df)
+    df = format_name(df)
+    df = drop_features(df)
+    return df
+
+df_train = transform_features(df_train)
+df_test = transform_features(df_test)
+df_train.head()</code></pre>
+<pre class="out"><code>PassengerId  Survived  Pclass     Sex          Age  SibSp  Parch  \
+0            1         0       3    male      Student      1      0   
+1            2         1       1  female        Adult      1      0   
+2            3         1       3  female  Young Adult      0      0   
+3            4         1       1  female  Young Adult      1      0   
+4            5         0       3    male  Young Adult      0      0   
+
+         Fare Cabin       Lname NamePrefix  
+0  1_quartile     N     Braund,        Mr.  
+1  4_quartile     C    Cumings,       Mrs.  
+2  1_quartile     N  Heikkinen,      Miss.  
+3  4_quartile     C   Futrelle,       Mrs.  
+4  2_quartile     N      Allen,        Mr.</code></pre>
+</section><section class="md"><h1>Feature Encoding</h1>
+<p>Must ALWAYS change categorical variables to numerical values.</p></section><section class="cell">
+<pre class="code"><code>def encode_features(df_train, df_test):
+    features = [&#x27;Fare&#x27;, &#x27;Cabin&#x27;, &#x27;Age&#x27;, &#x27;Sex&#x27;, &#x27;Lname&#x27;, &#x27;NamePrefix&#x27;]
+    df_combined = pd.concat([df_train[features], df_test[features]])
+    
+    for feature in features:
+        le = preprocessing.LabelEncoder()
+        le = le.fit(df_combined[feature])
+        df_train[feature] = le.transform(df_train[feature])
+        df_test[feature] = le.transform(df_test[feature])
+    return df_train, df_test</code></pre>
+</section><section class="md"><h1>Model Deployment</h1></section><section class="md"><h1>Encode Dataset</h1></section><section class="cell">
+<pre class="code"><code>df_train, df_test = encode_features(df_train, df_test)
+df_train.head()</code></pre>
+<pre class="out"><code>PassengerId  Survived  Pclass  Sex  Age  SibSp  Parch  Fare  Cabin  Lname  \
+0            1         0       3    1    4      1      0     0      7    100   
+1            2         1       1    0    0      1      0     3      2    182   
+2            3         1       3    0    7      0      0     0      7    329   
+3            4         1       1    0    7      1      0     3      2    267   
+4            5         0       3    1    7      0      0     1      7     15   
+
+   NamePrefix  
+0          19  
+1          20  
+2          16  
+3          20  
+4          19</code></pre>
+</section><section class="cell">
+<pre class="code"><code>x_all = df_train.drop([&#x27;Survived&#x27;, &#x27;PassengerId&#x27;], axis=1)
+y_all = df_train[&#x27;Survived&#x27;]</code></pre>
+</section><section class="cell">
+<pre class="code"><code>num_test = .3
+X_train, X_test, y_train, y_test = train_test_split(x_all, y_all, test_size=num_test, random_state=100)</code></pre>
+</section><section class="md"><h1>Accuracy and precision</h1>
+<p>We know that the titanic problem is a binary classification and to evaluate, we just need to calculate the accuracy.</p>
+<h3>accuracy</h3>
+<p>Your score is the percentage of passengers you correctly predict. This is known simply as &quot;accuracy”.</p>
+<h3>precision :</h3>
+<p>In pattern recognition, information retrieval and binary classification, precision (also called positive predictive value) is the fraction of relevant instances among the retrieved instances,</p>
+<h3>recall :</h3>
+<p>recall is the fraction of relevant instances that have been retrieved over the total amount of relevant instances.</p>
+<h3>F-score :</h3>
+<p>the F1 score is a measure of a test&#x27;s accuracy. It considers both the precision p and the recall r of the test to compute the score: p is the number of correct positive results divided by the number of all positive results returned by the classifier, and r is the number of correct positive results divided by the number of all relevant samples (all samples that should have been identified as positive). The F1 score is the harmonic average of the precision and recall, where an F1 score reaches its best value at 1 (perfect precision and recall) and worst at 0.</p>
+<h3>What is the difference between accuracy and precision?</h3>
+<p>&quot;Accuracy&quot; and &quot;precision&quot; are general terms throughout science. A good way to internalize the difference are the common &quot;bullseye diagrams&quot;. In machine learning/statistics as a whole, accuracy vs. precision is analogous to bias vs. variance.<a href="link" target="_blank" rel="noopener">&amp;#x27;https://stats.stackexchange.com/questions/240137/what-is-the-difference-between-accuracy-and-precision&amp;#x27;</a></p>
+<h1>RandomForestClassifier</h1></section><section class="cell">
+<pre class="code"><code>rfc = RandomForestClassifier()
+
+# Choose some parameter combinations to try
+parameters = {&#x27;n_estimators&#x27;: [4, 6, 9], 
+              &#x27;max_features&#x27;: [&#x27;log2&#x27;, &#x27;sqrt&#x27;,&#x27;auto&#x27;], 
+              &#x27;criterion&#x27;: [&#x27;entropy&#x27;, &#x27;gini&#x27;],
+              &#x27;max_depth&#x27;: [2, 3, 5, 10], 
+              &#x27;min_samples_split&#x27;: [2, 3, 5],
+              &#x27;min_samples_leaf&#x27;: [1,5,8]
+             }
+
+# Type of scoring used to compare parameter combinations
+acc_scorer = make_scorer(accuracy_score)
+
+# Run the grid search
+grid_obj = GridSearchCV(rfc, parameters, scoring=acc_scorer)
+grid_obj = grid_obj.fit(X_train, y_train)
+
+# Set the clf to the best combination of parameters
+rfc = grid_obj.best_estimator_
+
+# Fit the best algorithm to the data. 
+rfc.fit(X_train, y_train)</code></pre>
+<pre class="out"><code>RandomForestClassifier(bootstrap=True, class_weight=None, criterion=&#x27;entropy&#x27;,
+                       max_depth=10, max_features=&#x27;auto&#x27;, max_leaf_nodes=None,
+                       min_impurity_decrease=0.0, min_impurity_split=None,
+                       min_samples_leaf=8, min_samples_split=3,
+                       min_weight_fraction_leaf=0.0, n_estimators=6,
+                       n_jobs=None, oob_score=False, random_state=None,
+                       verbose=0, warm_start=False)</code></pre>
+</section><section class="cell">
+<pre class="code"><code>rfc_prediction = rfc.predict(X_test)
+rfc_score=accuracy_score(y_test, rfc_prediction)
+print(rfc_score)</code></pre>
+<pre class="out"><code>0.7947761194029851</code></pre>
+</section><section class="md"><h1>Gradient Boosting</h1></section><section class="cell">
+<pre class="code"><code>xgboost = xgb.XGBClassifier(max_depth=3, n_estimators=300, learning_rate=0.05).fit(X_train, y_train)</code></pre>
+</section><section class="md"><h1>Prediction</h1></section><section class="cell">
+<pre class="code"><code>xgb_prediction = xgboost.predict(X_test)
+xgb_score=accuracy_score(y_test, xgb_prediction)
+print(xgb_score)</code></pre>
+<pre class="out"><code>0.8134328358208955</code></pre>
+</section><section class="md"><h1>Logreg</h1></section><section class="cell">
+<pre class="code"><code>logreg = LogisticRegression()
+logreg.fit(X_train, y_train)</code></pre>
+<pre class="out"><code>LogisticRegression(C=1.0, class_weight=None, dual=False, fit_intercept=True,
+                   intercept_scaling=1, l1_ratio=None, max_iter=100,
+                   multi_class=&#x27;warn&#x27;, n_jobs=None, penalty=&#x27;l2&#x27;,
+                   random_state=None, solver=&#x27;warn&#x27;, tol=0.0001, verbose=0,
+                   warm_start=False)</code></pre>
+</section><section class="cell">
+<pre class="code"><code>logreg_prediction = logreg.predict(X_test)
+logreg_score=accuracy_score(y_test, logreg_prediction)
+print(logreg_score)</code></pre>
+<pre class="out"><code>0.7947761194029851</code></pre>
+</section><section class="md"><h1>Decision Tree Regressor</h1>
+<p>Mean Squared Error is to meature quality of the split.</p></section><section class="cell">
+<pre class="code"><code>from sklearn.tree import DecisionTreeRegressor
+
+# define model. specify a number for random_state to ensure same results e/ run
+dt = DecisionTreeRegressor(random_state=1)</code></pre>
+</section><section class="cell">
+<pre class="code"><code>#fit model
+
+dt.fit(X_train, y_train)</code></pre>
+<pre class="out"><code>DecisionTreeRegressor(criterion=&#x27;mse&#x27;, max_depth=None, max_features=None,
+                      max_leaf_nodes=None, min_impurity_decrease=0.0,
+                      min_impurity_split=None, min_samples_leaf=1,
+                      min_samples_split=2, min_weight_fraction_leaf=0.0,
+                      presort=False, random_state=1, splitter=&#x27;best&#x27;)</code></pre>
+</section><section class="cell">
+<pre class="code"><code>dt_prediction = dt.predict(X_test)
+dt_score = accuracy_score(y_test, dt_prediction)
+print(dt_score)</code></pre>
+<pre class="out"><code>0.7835820895522388</code></pre>
+</section><section class="md"><h1>Extra Tree Regressor</h1>
+<p>differ: WHen looking for the best split to sepearate the sames opf a node into two groups, random splits are drawn from each of the max_features randomly selected features and the best splot among those chosen.  When max_features is set to 1, it is a totally random decision tree</p></section><section class="cell">
+<pre class="code"><code>from sklearn.tree import ExtraTreeRegressor
+#define model. SPecify a number for random_state to ensure same results e/ run.
+
+etr = ExtraTreeRegressor()</code></pre>
+</section><section class="cell">
+<pre class="code"><code># fit model
+etr.fit(X_train, y_train)</code></pre>
+<pre class="out"><code>ExtraTreeRegressor(criterion=&#x27;mse&#x27;, max_depth=None, max_features=&#x27;auto&#x27;,
+                   max_leaf_nodes=None, min_impurity_decrease=0.0,
+                   min_impurity_split=None, min_samples_leaf=1,
+                   min_samples_split=2, min_weight_fraction_leaf=0.0,
+                   random_state=None, splitter=&#x27;random&#x27;)</code></pre>
+</section><section class="cell">
+<pre class="code"><code>etr_prediction = etr.predict(X_test)
+etr_score = accuracy_score(y_test, etr_prediction)
+print(etr_score)</code></pre>
+<pre class="out"><code>0.746268656716418</code></pre>
+</section><section class="cell">
+<pre class="code"><code>X_train = df_train.drop(&quot;Survived&quot;, axis=1)
+y_train = df_train[&#x27;Survived&#x27;]</code></pre>
+</section><section class="cell">
+<pre class="code"><code>X_train = X_train.drop(&quot;PassengerId&quot;, axis=1)
+X_test = df_test.drop(&quot;PassengerId&quot;, axis=1)</code></pre>
+</section><section class="cell">
+<pre class="code"><code>xgboost = xgb.XGBClassifier(max_depth=3, n_estimators=300, learning_rate=0.05).fit(X_train, y_train)</code></pre>
+</section><section class="cell">
+<pre class="code"><code>y_pred = xgboost.predict(X_test)</code></pre>
+</section><section class="cell">
+<pre class="code"><code>submission = pd.DataFrame({
+        &quot;PassengerId&quot;: df_test[&quot;PassengerId&quot;],
+        &quot;Survived&quot;: y_pred
+    })
+submission.to_csv(&#x27;submission.csv&#x27;, index=False)</code></pre>
+</section>
+</article>
+</body>
+</html>
