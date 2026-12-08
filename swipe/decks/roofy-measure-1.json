@@ -1,0 +1,17 @@
+{
+  "id": "roofy-measure-1",
+  "title": "Roofy + Roof Measure designs",
+  "cards": [
+    { "id": "roofy-1", "label": "Roofy 1 · Clean Slate", "note": "White, bold type, 3D house", "image": "decks/roofy-measure-1/roofy-1.jpg" },
+    { "id": "roofy-2", "label": "Roofy 2 · Blueprint", "note": "Navy blueprint, tappable layer tags", "image": "decks/roofy-measure-1/roofy-2.jpg" },
+    { "id": "roofy-3", "label": "Roofy 3 · Golden Hour", "note": "Warm photo, serif headline", "image": "decks/roofy-measure-1/roofy-3.jpg" },
+    { "id": "roofy-4", "label": "Roofy 4 · Sunny Panel", "note": "Bright tiles that jump to each tool", "image": "decks/roofy-measure-1/roofy-4.jpg" },
+    { "id": "roofy-5", "label": "Roofy 5 · Field Pro", "note": "Black and yellow, bold field look", "image": "decks/roofy-measure-1/roofy-5.jpg" },
+    { "id": "roofy-6", "label": "Roofy 6 · Tile Editorial", "note": "Cream and terracotta, magazine look", "image": "decks/roofy-measure-1/roofy-6.jpg" },
+    { "id": "measure-a", "label": "Measure A · Hero map", "note": "Full-screen map, results slide up in a sheet", "image": "decks/roofy-measure-1/measure-a.jpg" },
+    { "id": "measure-b", "label": "Measure B · Wizard", "note": "Four steps: address, roof, pitch, squares", "image": "decks/roofy-measure-1/measure-b.jpg" },
+    { "id": "measure-c", "label": "Measure C · Map first", "note": "Dark map with a bottom dock", "image": "decks/roofy-measure-1/measure-c.jpg" },
+    { "id": "measure-d", "label": "Measure D · Q&A", "note": "Chat-style questions, warm cream", "image": "decks/roofy-measure-1/measure-d.jpg" },
+    { "id": "measure-e", "label": "Measure E · Dashboard", "note": "Giant squares number, EN/ES labels", "image": "decks/roofy-measure-1/measure-e.jpg" }
+  ]
+}
