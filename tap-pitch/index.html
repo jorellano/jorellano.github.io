@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<title>Tap Pitch · roof pitch from two taps (DRAFT)</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span>Tap Pitch</div>
+  <span class="draft">DRAFT</span>
+</header>
+
+<main id="main">
+  <section class="hero" id="hero">
+    <p class="eyebrow">Roof pitch, two taps</p>
+    <h1>Tap the edges.<br>Get the pitch.</h1>
+    <p class="lead">Take a photo of a gable end, then tap along the two sloping roof edges. Tap Pitch turns your taps into a pitch as x/12. Everything stays on your phone.</p>
+    <div class="actions">
+      <label class="btn btn-black" for="fileCam">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        Take a photo
+      </label>
+      <input id="fileCam" type="file" accept="image/*" capture="environment" hidden>
+      <label class="btn btn-ghost" for="fileUp">Upload a photo</label>
+      <input id="fileUp" type="file" accept="image/*" hidden>
+      <button class="btn btn-ghost" id="sample" type="button">Try a sample</button>
+    </div>
+  </section>
+
+  <section class="card tips" id="tips">
+    <div class="tips-art" aria-hidden="true">
+      <svg viewBox="0 0 220 140">
+        <rect width="220" height="140" rx="18" fill="#f5f5f4"/>
+        <path d="M52 72 L110 30 L168 72" fill="none" stroke="#ff8400" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="58" y="72" width="104" height="50" fill="#fff" stroke="#0a0a0a" stroke-width="2"/>
+        <rect x="98" y="92" width="24" height="30" fill="#0a0a0a"/>
+        <circle cx="52" cy="72" r="8" fill="#fff" stroke="#ff8400" stroke-width="3"/><circle cx="110" cy="30" r="8" fill="#fff" stroke="#ff8400" stroke-width="3"/><circle cx="168" cy="72" r="8" fill="#fff" stroke="#ff8400" stroke-width="3"/>
+      </svg>
+    </div>
+    <div>
+      <h2>For the best read <span class="draft sm">DRAFT</span></h2>
+      <ol>
+        <li><b>Stand facing the gable end</b>, the triangle side of the roof, as square-on as you can.</li>
+        <li><b>Fit the whole triangle</b> in the frame with a little sky above it.</li>
+        <li><b>Include a vertical wall edge</b>, such as a house corner or door frame, and tap it for a tilt fix.</li>
+        <li><b>Keep the edges clear</b> of trees, wires and porch roofs.</li>
+      </ol>
+      <p class="note">Hip roofs have no gable triangle, so this will not work on them. Verify on the roof before quoting.</p>
+    </div>
+  </section>
+
+  <section class="work" id="work" hidden>
+    <div class="stage-col">
+      <div class="steps" id="steps" aria-hidden="true">
+        <span class="step" data-s="L">1 Left edge</span><span class="step" data-s="R">2 Right edge</span><span class="step" data-s="W">3 Wall edge <i>optional</i></span>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="photo"></canvas>
+        <canvas id="over"></canvas>
+        <canvas id="loupe" class="loupe" width="264" height="264" hidden></canvas>
+        <div class="hint" id="hint">Tap one end of the left roof edge</div>
+      </div>
+      <p class="stage-note" id="stageNote" hidden>Drag any handle to fine-tune. Press and slide for the loupe.</p>
+      <div class="bar">
+        <button class="btn btn-ghost" id="undo" type="button">Undo</button>
+        <button class="btn btn-ghost" id="reset" type="button">Reset</button>
+        <label class="btn btn-ghost" for="fileUp">New photo</label>
+      </div>
+    </div>
+
+    <div class="side-col">
+      <div class="card readout" id="readout">
+        <div class="big-row">
+          <div>
+            <div class="label">Roof pitch <span class="draft sm">DRAFT</span></div>
+            <div class="big" id="pitchBig">–</div>
+            <div class="sub" id="pitchSub">Place the four handles to see the pitch.</div>
+          </div>
+          <div class="conf" id="confChip" hidden>–</div>
+        </div>
+        <dl class="facts" id="facts" hidden>
+          <div><dt>Nearest standard</dt><dd id="fNearest">–</dd></div>
+          <div><dt>Roof angle</dt><dd id="fAngle">–</dd></div>
+          <div><dt>Photo angle to wall</dt><dd id="fYaw">–</dd></div>
+          <div><dt>Camera tilt</dt><dd id="fTilt">–</dd></div>
+        </dl>
+        <p class="why" id="why"></p>
+        <div class="actions" id="wallActions" hidden>
+          <button class="btn btn-black" id="wallBtn" type="button">Tap a wall edge (tilt fix)</button>
+        </div>
+        <p class="verify">Verify on the roof. A photo can only estimate pitch.</p>
+        <details id="tipsMore" open>
+          <summary>Tips for a better read</summary>
+          <ul>
+            <li>Stand facing the gable end.</li>
+            <li>Include a vertical wall edge and tap it for the tilt step.</li>
+            <li>Use the loupe: press and slide until the cross sits on the edge.</li>
+            <li>Tap the long, straight part of each edge, not the trim corner.</li>
+          </ul>
+        </details>
+        <details id="adv">
+          <summary>Camera settings</summary>
+          <label class="field">Vertical field of view (°) <input id="vfov" type="number" min="10" max="120" step="0.5" placeholder="auto"></label>
+          <label class="field">Camera tilted up (°) <input id="ctilt" type="number" min="-30" max="45" step="0.5" value="0"></label>
+          <p class="note" id="lensNote">Auto: phone main camera, about a 67° vertical view for an upright photo.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><b>DRAFT</b> · Copy and results are drafts. Verify on the roof.</p>
+  <p class="muted">Works offline on this page. Photos are not uploaded.</p>
+</footer>
+<script src="js/pitchmath.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
