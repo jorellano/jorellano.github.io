@@ -78,9 +78,24 @@
   .demo-banner{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);text-align:center;padding:10px 0 0}
   .demo-banner a{color:inherit;text-decoration:underline;text-underline-offset:2px}
   .payload-preview{margin:8px 0 0;padding:12px;border-radius:12px;background:#f4f4f3;border:1px solid #e5e5e5;color:#111111;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.45;white-space:pre-wrap;word-break:break-word;overflow-x:auto}
+  /* Embedded in the homepage overlay: trim chrome so the card media gets the room. */
+  html.embed .demo-banner{display:none}
+  html.embed #app{max-width:none;padding-left:10px;padding-right:10px}
+  html.embed header{padding:8px 2px 8px;min-height:0}
+  html.embed #stage{margin-top:8px}
+  html.embed .card{max-width:none;max-height:none}
+  html.embed #lab{padding:8px 14px 10px}
+  html.embed #lab b{font-size:18px;margin-bottom:2px}
+  html.embed #lab span{font-size:13.5px;line-height:1.35}
+  html.embed #controls{padding:8px 8px 10px;gap:16px}
+  html.embed .round{width:56px;height:56px}
+  html.embed .round.small{width:44px;height:44px}
+  html.embed .btn-skip{width:50px;height:50px}
+  html.embed .kbd-hint{display:none!important}
 </style>
 </head>
 <body>
+<script>if(new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embed');</script>
 <div id="app">
   <div class="demo-banner">Static browser demo — zero backend required</div>
   <header>
