@@ -616,7 +616,7 @@ html.play #aimlock.on{display:block}
 /* page mode */
 #page{display:none;position:relative;z-index:2}
 html.page{overflow-x:hidden}
-html.page #game,html.page .vig,html.page #title,html.page #hud,html.page #pads,html.page #prompt,html.page #veil,html.page #toast,html.page #ammo,html.page #autoScore,html.page #autoTimer,html.page #roundCard,html.page #frogpop,html.page #timeline-pop,html.page #btnTime{display:none!important}
+html.page #game,html.page .vig,html.page #title,html.page #hud,html.page #pads,html.page #prompt,html.page #veil,html.page #toast,html.page #ammo,html.page #autoScore,html.page #wpnBar,html.page #autoTimer,html.page #roundCard,html.page #frogpop,html.page #timeline-pop,html.page #btnTime{display:none!important}
 html.page #page{display:block}
 html.page body{overflow:auto}
 html.play,html.play body{overflow:hidden;height:100%;touch-action:none}
@@ -778,6 +778,49 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
 }
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- SwipeDeck range ---- */
+.toplinks{position:fixed;top:12px;right:12px;z-index:60;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 24px)}
+.toplinks .skip{position:static;min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;font-size:13px;cursor:pointer;text-decoration:none}
+#openDemo{border-color:rgba(255,211,110,.6);color:#ffe9c7}
+body:has(#veil.on) .toplinks,body:has(#frogpop:not(.off)) .toplinks{visibility:hidden;pointer-events:none}
+#btnTime{display:none!important}
+html.page #openDemo{display:none!important}
+html.page .toplinks{top:14px;right:16px}
+html.page .toplinks .skip{min-height:0;padding:8px 12px;font-size:12px}
+.sd-panel{display:grid;gap:12px}
+#panel:has(.sd-panel){padding:22px 22px 18px}
+#panel:has(.sd-panel) h2{font-size:clamp(32px,4vw,48px);margin-bottom:6px}
+.sd-panel .blurb{font-size:15px;line-height:1.45}
+@media (max-width:700px){#panel:has(.sd-panel){padding:18px 14px 14px}.sd-panel .blurb{font-size:14px}}
+.sd-panel .blurb{margin:0}
+.sd-how{list-style:none;display:grid;gap:8px;margin:0;padding:0}
+.sd-how li{position:relative;padding-left:22px;color:#e6e1d8;font-size:16px;line-height:1.45}
+.sd-how li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;border-radius:50%;background:#ffd36e}
+.sd-frame{width:100%;height:clamp(340px,calc(100dvh - 330px),720px);border:0;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+#panel:has(.sd-panel){width:min(560px,100%)}
+@media (max-width:700px){.sd-frame{height:clamp(340px,calc(100dvh - 330px),680px)}.sd-how li{font-size:15px}}
+#rcDemo{appearance:none;width:100%;min-height:48px;margin-top:10px;border-radius:999px;border:1px solid rgba(255,211,110,.55);background:rgba(255,211,110,.08);color:#ffe9c7;font:700 14px/1 Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+
+#wpnBar{position:fixed;right:28px;bottom:calc(258px + env(safe-area-inset-bottom,0px));z-index:12;display:none;gap:8px;pointer-events:auto}
+html.play #wpnBar{display:flex}
+html.page #wpnBar{display:none!important}
+#wpnBar button{width:74px;height:74px;padding:3px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:rgba(8,10,14,.92);cursor:pointer;pointer-events:auto;touch-action:manipulation}
+#wpnBar button.on{border-color:#ffe08a;box-shadow:0 0 0 2px #ffe08a,0 0 16px rgba(255,214,90,.55);background:rgba(40,32,8,.78)}
+#wpnBar img{width:66px;height:66px;display:block;pointer-events:none;object-fit:contain}
+@media (max-width:760px){
+  #wpnBar{right:16px;bottom:calc(242px + env(safe-area-inset-bottom,0px))}
+  #wpnBar button{width:64px;height:64px}
+  #wpnBar img{width:58px;height:58px}
+}
+html.play:has(#timeline-pop.on) #wpnBar,html.play:has(#panel.on) #wpnBar,html.play:has(#roundCard.on) #wpnBar,html.play:has(#frogpop.on) #wpnBar{opacity:0;visibility:hidden;pointer-events:none!important}
+
+
+@media (min-width:761px){
+  html.play .toplinks{right:54px}
+  html.play #wpnBar,html.play #autoScore,html.play #ammo{right:52px}
+}
+
 </style>
 </head>
 <body>
@@ -794,12 +837,15 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
   </div>
 </section>
 
-<a class="skip" href="?page" id="skip">Skip intro · view as page</a>
+<nav class="toplinks" id="toplinks" aria-label="Links">
+  <button type="button" class="skip" id="openDemo">SwipeDeck demo</button>
+  <a class="skip" href="?page" id="skip">Full portfolio</a>
+</nav>
 
 <div id="hud" aria-hidden="true"><div class="bar">
   <span>© <span data-year></span> Jorge Arellano</span>
   <span id="hits">0/18 targets hit</span>
-  <span class="hints" id="hints"><span><span class="k">Mouse</span>Aim</span><span><span class="k">Hold</span>ADS</span><span><span class="k">Release</span>Fire</span><span><span class="k">A</span>Auto / Manual</span></span>
+  <span class="hints" id="hints"><span><span class="k">Mouse</span>Aim</span><span><span class="k">Hold</span>ADS</span><span><span class="k">Release</span>Fire</span><span><span class="k">A</span>Auto / Manual</span><span><span class="k">1</span>Ray Gun</span><span><span class="k">2</span>Black Hole</span></span>
   <button type="button" id="btnAuto" aria-pressed="false" aria-label="Manual mode. Shoot to open projects. Press A for auto." title="Auto / Manual (A)">
     <span class="thumb" aria-hidden="true"></span>
     <span class="seg auto"><i class="dot" aria-hidden="true"></i>Auto</span>
@@ -813,6 +859,10 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
   </button>
 </div></div>
 <div id="ammo" aria-hidden="true"><b id="magN">30</b><i id="resN">90</i></div>
+<div id="wpnBar" role="toolbar" aria-label="Weapons">
+  <button type="button" data-wpn="ray" aria-label="Ray Gun" aria-pressed="false"><img src="assets/ray-gun-icon.webp" alt="" width="160" height="160"></button>
+  <button type="button" data-wpn="hole" aria-label="Black Hole" aria-pressed="false"><img src="assets/black-hole-icon.webp" alt="" width="160" height="160"></button>
+</div>
 <div id="autoScore" aria-live="polite" hidden>
   <div><b id="autoHitsN">0</b><span>Hits</span></div>
   <div class="nice-n"><b id="autoNiceN">0</b><span>Nice</span></div>
@@ -833,6 +883,7 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
       <div><b id="rcAcc">0%</b><span>Accuracy</span><span class="acc-sub" id="rcAccSub"></span></div>
     </div>
     <button type="button" id="btnAgain">Play again</button>
+    <button type="button" id="rcDemo">Open the SwipeDeck demo</button>
   </div>
 </div>
 
@@ -867,7 +918,7 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
 <div id="frogpop" role="dialog" aria-modal="true" aria-labelledby="frog-say">
   <div class="card">
     <img src="assets/clown-frog.webp" alt="A green frog in a rainbow clown wig, red nose, and blue polka-dot bow tie, holding a rifle upright">
-    <p class="bubble" id="frog-say">Shoot the target, and learn about me with caution.</p>
+    <p class="bubble" id="frog-say">Hit the white targets for fun. To see how it works, hit the bullseye.</p>
     <button type="button" id="froggo">Let&rsquo;s go</button>
   </div>
 </div>
@@ -1472,6 +1523,7 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
   <footer><div class="wrap">© <span data-year></span> Jorge Arellano · San Diego, California</div></footer>
 </main>
 
+
 <div id="hold-form">
 <form class="f" id="contact-form" data-fs action="https://formspree.io/xdqdwrlm" method="post" accept-charset="utf-8">
   <label for="fn">Full name</label>
@@ -1628,7 +1680,7 @@ function setupTimelines(){
 
 const formEl = document.getElementById('contact-form');
 const formSlot = document.getElementById('form-slot');
-function parkForm(){ formSlot.appendChild(formEl); }
+function parkForm(){ if (formSlot && formEl) formSlot.appendChild(formEl); }
 
 const frogPopEl = document.getElementById('frogpop');
 if (pageMode || qs.has('play')){
@@ -1736,6 +1788,7 @@ function goFromFrog(){
   unlockAudio();
   dismissFrog();
   startPlay();
+  setAutoMode(true);
 }
 if (frogPopEl && frogOpen){
   const go=document.getElementById('froggo');
@@ -1779,7 +1832,7 @@ const aimDrag=new Map();
 let firePtr=null;
 function lookSensitivity(){ return (isTouchUI()||W<700?0.00235:0.0022)/adsZoom(); }
 function isChromeTarget(el){
-  return !!(el && el.closest && el.closest('#btnF,#btns,#hud button,#btnAuto,#btnMute,#btnTime,#skip,#veil,#roundCard,#timeline-pop,#frogpop,#px,a.skip,#pads button,#toast'));
+  return !!(el && el.closest && el.closest('#wpnBar,#btnF,#btns,#hud button,#btnAuto,#btnMute,#btnTime,#skip,#veil,#roundCard,#timeline-pop,#frogpop,#px,a.skip,#pads button,#toast'));
 }
 function aimFromDelta(dx, dy){
   const k=lookSensitivity();
@@ -1823,7 +1876,7 @@ addEventListener('keydown', e => {
   if (isTyping(e.target)){ if(e.key==='Escape') e.target.blur(); return; }
   if (frogOpen && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); goFromFrog(); return; }
   if (mode==='title' && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); startPlay(); return; }
-  if ((e.key==='a'||e.key==='A') && !frogOpen){
+  if ((e.key==='a'||e.key==='A') && !frogOpen && !panelOpen){
     e.preventDefault();
     if (mode==='title') startPlay();
     setAutoMode(!autoMode);
@@ -1842,6 +1895,8 @@ addEventListener('keydown', e => {
   }
   if (e.key===' '||e.key==='f'||e.key==='F'||e.key==='j'||e.key==='J'){ e.preventDefault(); tryShoot((ads>=0.7||adsT>0.5)?'ads':'center'); }
   if (e.key==='r'||e.key==='R'){ e.preventDefault(); startReload(); }
+  if (!e.repeat && (e.key==='1' || e.code==='Digit1' || e.code==='Numpad1')){ e.preventDefault(); toggleWeapon('ray'); return; }
+  if (!e.repeat && (e.key==='2' || e.code==='Digit2' || e.code==='Numpad2')){ e.preventDefault(); toggleWeapon('hole'); return; }
   const step=0.06;
   if (e.key==='ArrowLeft') applyLookDelta(-step,0);
   if (e.key==='ArrowRight'||e.key==='d'||e.key==='D') applyLookDelta(step,0);
@@ -1858,12 +1913,16 @@ addEventListener('mousemove', e => {
   mouse.x=e.clientX; mouse.y=e.clientY;
   if (mode!=='play' || panelOpen) return;
   if (locked){
+    if (!vcur.on){ vcur.x=innerWidth*0.5; vcur.y=innerHeight*0.5; vcur.on=true; }
+    vcur.x=clamp(vcur.x+(e.movementX||0), 0, innerWidth);
+    vcur.y=clamp(vcur.y+(e.movementY||0), 0, innerHeight);
     const lookK=SENS/adsZoom();
-    applyLookDelta(e.movementX*lookK, -e.movementY*lookK);
+    if (!wpnButtonAt(vcur.x, vcur.y)) applyLookDelta(e.movementX*lookK, -e.movementY*lookK);
   }
 });
 
 document.addEventListener('pointerlockchange', () => { locked = document.pointerLockElement===document.getElementById('aimlock') || document.pointerLockElement===document.body || document.pointerLockElement===canvas; });
+document.addEventListener('pointerlockchange', () => { if (locked){ vcur.x=innerWidth*0.5; vcur.y=innerHeight*0.5; vcur.on=true; } else vcur.on=false; });
 
 const aimlock = document.getElementById('aimlock');
 let dragDist=0;
@@ -1937,6 +1996,10 @@ function steerFromFirePad(ev){
 }
 
 aimlock.addEventListener('pointerdown', e => {
+  if (locked && vcur.on){
+    const b=wpnButtonAt(vcur.x, vcur.y);
+    if (b){ e.preventDefault(); toggleWeapon(b.dataset.wpn); return; }
+  }
   if (frogOpen) return;
   if (mode==='title'){ startPlay(); return; }
   if (mode!=='play' || panelOpen || autoOver) return;
@@ -2046,7 +2109,7 @@ const TGT = [
   // Newest closest → oldest farther. About, Contact, and GitHub are utilities on the sides.
   // Range depth extended so six 2026 builds can sit in front of the earlier work without crowding.
   { id:'blackout',name:'SDG&E Blackout Monitor', tag:'Python',            src:'src-blackout',year:'Oct 2026',     x:-1.55, z: 6.6,  stand:0.34, r:0.64, ph:0.2, amp:0.08, spd:0.7 },
-  { id:'review',  name:'Tinder- Design',tag:'Flask · JS',       src:'src-review', year:'Sep 2026',     x: 1.75, z: 7.6,  stand:0.38, r:0.60, ph:1.1, amp:0.07, spd:0.85 },
+  { id:'swipedeck', name:'SwipeDeck · Bullseye', tag:'Swipe demo', src:null, year:null, x: 0.0, z: 6.0, stand:1.25, r:0.72, ph:0, amp:0, spd:0.7, featured:true },
   { id:'permit',  name:'Permit Lead Map',         tag:'Python · Flask',   src:'src-permit', year:'Jun–Oct 2026', x:-5.40, z:12.4, stand:1.70, r:0.62, ph:2.2, amp:0.10, spd:0.68, lab:'L' },
   { id:'matcher', name:'Sale–permit matcher',     tag:'Python',           src:'src-matcher',year:'Jul 2026',     x: 5.15, z:13.8, stand:1.80, r:0.62, ph:2.5, amp:0.08, spd:0.65, lab:'R' },
   { id:'crm',     name:'Follow-up CRM',           tag:'Python',           src:'src-crm',    year:'Jun–Sep 2026', x:-2.00, z:16.2, stand:1.15, r:0.62, ph:1.9, amp:0.10, spd:0.6, lab:'dn' },
@@ -2086,7 +2149,8 @@ function initAutoStrafe(){
   });
 }
 initAutoStrafe();
-TGT.forEach(t => { t.hit=false; t.found=false; t.cleared=false; t.breakT=0; t.fallDir=1; t.shards=[]; t.flip=0; t.holes=[]; t.jolt=0; });
+{ const f=TGT.find(t=>t.featured); if (f){ f.autoAmp=0; f.autoCx=0; f.amp=0; } }
+TGT.forEach(t => { t.hit=false; t.found=false; t.cleared=false; t.breakT=0; t.fallDir=1; t.shards=[]; t.flip=0; t.holes=[]; t.jolt=0; t.suck=0; });
 
 function groundY(x, z){
   return 0.10*Math.sin(x*0.28 + 0.7) + 0.08*Math.sin(z*0.18 + 1.1) + Math.max(0, (z-30)/50)*0.35;
@@ -2106,7 +2170,7 @@ function tgtPos(t, time){
   const bob=reduce?0:Math.sin(tt*(t.spd||0.7)*0.8 + (t.ph||0))*(autoMode?0.02:0.06);
   let x=t.x;
   if (autoMode && !reduce){
-    const amp=t.autoAmp||1.1, spd=t.autoSpd||1, ph=t.autoPh||0, cx=(t.autoCx!=null)?t.autoCx:t.x;
+    const amp=(t.autoAmp!=null?t.autoAmp:1.1), spd=t.autoSpd||1, ph=t.autoPh||0, cx=(t.autoCx!=null)?t.autoCx:t.x;
     x=cx + Math.sin(tt*spd + ph)*amp;
   } else if (!reduce){
     x=t.x + Math.sin(tt*t.spd + t.ph)*t.amp;
@@ -2698,7 +2762,7 @@ function boardHitAt(u,v){
   let best=null, bd=Infinity;
   for (const t of TGT){
     if (t.cleared || (t.breakT && t.breakT>0)) continue;
-    if (t.hit && !autoMode) continue;
+    if (t.hit && !autoMode && !t.featured) continue;
     const p=tgtPos(t, lastT);
     const pr=project(p.x,p.y,p.z);
     if (!pr) continue;
@@ -2715,7 +2779,16 @@ function tryShoot(kind, sx, sy, src){
   mag--; syncAmmo();
   fireCD=autoMode?(reduce?0.14:0.09):0.2; recoil=1; flash=1;
   setMascot('off'); mascotTime=0;
-  ejectBrass();
+  if (weapon==='rifle') ejectBrass();
+  if (weapon!=='rifle'){
+    const retS=reticleXY();
+    const specialHit=fireSpecial(retS.x, retS.y);
+    if (mag<=0) startReload();
+    if (!fxHold){
+      cam.pitch = clamp(cam.pitch + 0.006, -MAX_PITCH, MAX_PITCH);
+    }
+    return specialHit;
+  }
   if (mag<=0) startReload();
 
   // Always fire along the live reticle using the camera as it is this frame
@@ -2732,7 +2805,13 @@ function tryShoot(kind, sx, sy, src){
     spawnTracer(aimP.x, aimP.y, aimP.z);
     hit.t.hit=true;
     spawnTargetImpact(hit.t, hit.p, hit.pr, aimX, aimY);
-    if (!autoMode) pendingOpen={ t:hit.t, wait:0.52 };
+    if (hit.t.featured){
+      // The bullseye opens the SwipeDeck demo in every mode.
+      if (autoMode){ autoHits++; syncAutoScore(); }
+      pendingOpen={ t:hit.t, wait:0.52, demo:true };
+      autoHold=false; autoHoldSrc.clear(); demoLock=true;
+    }
+    else if (!autoMode){ pendingOpen=null; hitsHud.textContent=TGT.filter(t=>t.hit && !t.featured).length+'/'+WHITE_N+' targets hit'; } // white targets: game feedback only
     else { pendingOpen=null; beginAutoBreak(hit.t, hit.p, hit.pr); autoHits++; syncAutoScore(); }
     hitMark=1;
   } else {
@@ -2768,7 +2847,7 @@ function tryShoot(kind, sx, sy, src){
     playNice(range);
   }
   if (lastShot) lastShot.bullseye=bullseye;
-  if (autoMode){ autoShots++; if (!autoOver && autoCleared()>=TGT.length) finishAutoRound('complete'); }
+  if (autoMode){ autoShots++; if (!autoOver && autoCleared()>=WHITE_N) finishAutoRound('complete'); }
 
   // Subtle camera kick after the ray is resolved, skipped when a test holds FX
   // so the hole stays under the reticle. Viewmodel recoil still applies.
@@ -2802,9 +2881,10 @@ function fmtClock(sec){
   return String(m).padStart(2,'0')+':'+String(whole).padStart(2,'0')+'.'+String(cs).padStart(2,'0');
 }
 function autoCleared(){ return TGT.reduce((n,t)=>n+(t.cleared?1:0),0); }
+const WHITE_N=TGT.filter(t=>!t.featured).length;
 function autoAccuracy(){ return autoShots>0 ? autoHits/autoShots : 0; }
 function restoreTargets(){
-  TGT.forEach(t=>{ t.hit=false; t.found=false; t.cleared=false; t.breakT=0; t.fallDir=1; t.shards=[]; t.holes=[]; t.jolt=0; t.flip=0; });
+  TGT.forEach(t=>{ t.hit=false; t.found=false; t.cleared=false; t.breakT=0; t.fallDir=1; t.shards=[]; t.holes=[]; t.jolt=0; t.flip=0; t.suck=0; });
 }
 function startAutoClock(){
   if (!autoMode || autoOver || autoTiming) return;
@@ -2850,7 +2930,7 @@ function showRoundCard(kind){
   const accSub=document.getElementById('rcAccSub');
   if (title) title.textContent=complete?'Round complete':"Time's up";
   if (timeEl) timeEl.textContent=fmtClock(autoTime);
-  if (clearedEl) clearedEl.textContent=autoCleared()+' / '+TGT.length+' cleared';
+  if (clearedEl) clearedEl.textContent=autoCleared()+' / '+WHITE_N+' cleared';
   if (hitsEl) hitsEl.textContent=String(autoHits);
   if (niceEl) niceEl.textContent=String(autoNice);
   const acc=autoAccuracy();
@@ -2953,17 +3033,21 @@ function drawAutoBreak(tg, p, pr){
   ctx.translate(pr.sx, pr.sy+drop);
   ctx.rotate(tilt);
   ctx.scale(1, Math.max(0.12, scY));
-  if (R>=2) drawBullseyeDisc(0, 0, R, 0);
+  if (R>=2) drawWhiteDisc(0, 0, R);
   ctx.restore();
   ctx.globalAlpha=1;
 }
 
+function syncDemoLinks(){
+  const b=document.getElementById('openDemo');
+  if (b) b.textContent=demoOpened?'SwipeDeck demo':'Open SwipeDeck demo';
+}
 function syncAutoScore(){
   const hitsEl=document.getElementById('autoHitsN');
   const niceEl=document.getElementById('autoNiceN');
   if (hitsEl) hitsEl.textContent=String(autoHits);
   if (niceEl) niceEl.textContent=String(autoNice);
-  if (hitsHud && autoMode) hitsHud.textContent=autoCleared()+'/'+TGT.length+' cleared';
+  if (hitsHud && autoMode) hitsHud.textContent=autoCleared()+'/'+WHITE_N+' cleared';
 }
 function syncAutoUI(){
   const btn=document.getElementById('btnAuto');
@@ -3014,7 +3098,7 @@ function setAutoMode(on){
   hideRoundCard();
   restoreTargets();
   hitCount=0;
-  if (hitsHud) hitsHud.textContent='0/'+TGT.length+' targets hit';
+  if (hitsHud) hitsHud.textContent='0/'+WHITE_N+' targets hit';
   discovered.clear();
   allToast=false;
   if (autoMode){
@@ -3030,8 +3114,9 @@ function setAutoMode(on){
   return autoMode;
 }
 function stepAutoFire(){
+  if (demoLock) return;
   if (!autoMode || !autoHold || mode!=='play' || frogOpen || panelOpen || poseLock || autoOver) return;
-  pendingOpen=null;
+  if (!(pendingOpen && pendingOpen.demo)) pendingOpen=null;
   if (reloading>0 || fireCD>0) return;
   if (mag<=0){
     if (reserve<=0) reserve=90;
@@ -3067,181 +3152,32 @@ function maybeAll(){
   if (TGT.every(t=>t.found)){ allToast=true; showToast('All projects discovered','All '+TGT.length+' targets hit'); }
 }
 
-function openPanel(st){
-  if (autoMode){ autoPanelBlocked++; return; }
-  if (!st || panelOpen) return;
+let demoOpened=false;
+window.__openSwipeDemo=function(){ unlockAudio(); dismissFrog(); if (mode!=='play'){ startPlay(); setAutoMode(true); } if (autoOver && window.__pov && __pov.holdCard) __pov.holdCard(); openDemo(); };
+let demoLock=false;
+function stopFiring(){
+  autoHold=false; autoHoldSrc.clear();
+  try{ cancelHoldAim(); }catch(e){}
+  toggleAds(false);
+  pendingOpen=null;
+}
+function openDemo(){
+  if (panelOpen) return;
+  try{ if (document.pointerLockElement) document.exitPointerLock(); }catch(e){}
+  stopFiring();
   closeTimeline();
-  cancelHoldAim();
   panelOpen=true;
-  st.found=true;
-  discovered.add(st.id);
-  hitCount = TGT.filter(t=>t.hit).length;
-  hitsHud.textContent = hitCount+'/'+TGT.length+' targets hit';
+  demoOpened=true;
   pbody.innerHTML='';
-  const tag=document.createElement('div'); tag.className='tag'; tag.textContent=st.tag;
-  const h=document.createElement('h2'); h.className='A'; h.id='ph'; h.textContent=st.name;
-  pbody.append(tag,h);
-  if (st.year){
-    const y=document.createElement('div'); y.className='p-year'; y.textContent=st.year;
-    pbody.append(y);
-  }
-  if (st.id==='github'){
-    const g=document.createElement('div');
-    g.innerHTML='<p class="blurb">Code, notebooks and the rest of my work live here — including Roof Guide, Roof Measure and the Titanic walkthrough.</p><div class="links"><a class="play" href="https://github.com/jorellano" target="_blank" rel="noopener">Open GitHub</a></div>';
-    pbody.append(g);
-  } else if (st.id==='titanic'){
-    const wrap=document.createElement('div'); wrap.className='titanic-panel';
-    const bl=document.createElement('p'); bl.className='blurb';
-    bl.textContent='An intro to data science — a Titanic walkthrough for people from non-technical backgrounds. The rendered notebook is below.';
-    const embed=document.createElement('div'); embed.className='titanic-embed';
-    const fr=document.createElement('iframe');
-    fr.src='titanic/index.html';
-    fr.title='The Titanic walkthrough';
-    fr.loading='eager';
-    fr.setAttribute('allowfullscreen','');
-    embed.append(fr);
-    const links=document.createElement('div'); links.className='links';
-    const a=document.createElement('a'); a.className='play'; a.href='titanic/index.html'; a.target='_blank'; a.rel='noopener'; a.textContent='Open full walkthrough';
-    links.append(a);
-    wrap.append(bl, embed, links);
-    pbody.append(wrap);
-  } else if (st.id==='guide'||st.id==='measure'){
-    const src=document.getElementById(st.src);
-    const grid=document.createElement('div'); grid.className='grid';
-    const art=document.createElement('div'); art.className='art';
-    art.append(src.querySelector('img').cloneNode(true));
-    const copy=document.createElement('div'); copy.className='copy';
-    const p=document.createElement('p'); p.textContent=src.querySelector('p').textContent;
-    copy.append(p, src.querySelector('a.play').cloneNode(true));
-    grid.append(art,copy); pbody.append(grid);
-  } else if (st.id==='kaggle'){
-    const bl=document.createElement('p'); bl.className='blurb';
-    bl.textContent='In 2016, I started a Slack channel for new data scientists who use Kaggle. It grew to ~11k members.';
-    const grid=document.createElement('div'); grid.className='kag';
-    document.getElementById('src-kaggle').querySelectorAll('article').forEach(a=>{ const c=a.cloneNode(true); c.id=''; grid.append(c); });
-    pbody.append(bl,grid);
-  } else if (st.id==='fmm'){
-    const src=document.getElementById('src-fmm');
-    const grid=document.createElement('div'); grid.className='grid';
-    const art=document.createElement('div'); art.className='art'; art.style.aspectRatio='auto'; art.style.background='#000';
-    const im=src.querySelector('img').cloneNode(true); im.style.filter='invert(1) hue-rotate(180deg) contrast(1.15)'; im.style.mixBlendMode='screen';
-    art.append(im);
-    const copy=document.createElement('div'); copy.className='copy';
-    copy.append(src.querySelector('p').cloneNode(true), src.querySelector('ul').cloneNode(true), src.querySelector('a.play').cloneNode(true));
-    grid.append(art,copy); pbody.append(grid);
-  } else if (st.id==='ig'){
-    pbody.replaceChildren();
-    const wrap=document.createElement('div'); wrap.className='ig-panel';
-    wrap.innerHTML='<span class="ig-ai">AI</span><h2 class="A" id="ph">AI Instagram content</h2><div class="p-year">2026</div><div class="ig-handle">@powerhouse.ray</div><h3 class="ig-does">What it does</h3><p class="blurb">@powerhouse.ray is an AI-powered Instagram channel that helps Latino families in California understand their electric bills and see whether solar makes sense for them. It uses AI to create short, friendly videos and posts in plain language, covering topics like rising utility rates, how solar savings work, and simple tips to cut energy costs.</p>';
-    wrap.append(document.getElementById('src-ig').querySelector('a.play').cloneNode(true));
-    pbody.append(wrap);
-  } else if (st.id==='ecom'){
-    const wrap=document.createElement('div');
-    wrap.innerHTML='<span class="draft-flag">Draft copy — needs your OK</span><p class="blurb">Using an open dataset to showcase skillset. Notebooks exploring the public Brazilian Olist e-commerce orders data.</p><div class="links"><a class="play" href="https://github.com/jorellano/E_commerce" target="_blank" rel="noopener">View on GitHub</a></div>';
-    pbody.append(wrap);
-  } else if (st.id==='house'){
-    const src=document.getElementById('src-house');
-    const clone=src.cloneNode(true); clone.id='';
-    pbody.append(clone);
-  } else if (st.id==='about'){
-    const wrap=document.createElement('div');
-    const clone=document.getElementById('src-about').cloneNode(true); clone.id='';
-    wrap.append(clone); pbody.append(wrap);
-  } else if (st.id==='contact'){
-    const clone=document.getElementById('src-contact').cloneNode(true); clone.id='';
-    pbody.append(clone);
-    const holder=clone.querySelector('#form-slot')||clone;
-    holder.appendChild(formEl);
-    setTimeout(()=>formEl.querySelector('input')?.focus(), 200);
-  } else if (st.id==='blackout'){
-    const src=document.getElementById('src-blackout');
-    const wrap=document.createElement('div');
-    const grid=document.createElement('div'); grid.className='grid blackout-grid';
-    const art=src.querySelector('.blackout-art');
-    if (art){
-      const cloned=art.cloneNode(true);
-      cloned.removeAttribute('aria-hidden');
-      grid.append(cloned);
-    }
-    const copy=document.createElement('div'); copy.className='copy';
-    const p=src.querySelector('.bd p');
-    if (p){
-      const bl=document.createElement('p'); bl.className='blurb';
-      bl.textContent=p.textContent;
-      copy.append(bl);
-    }
-    grid.append(copy);
-    wrap.append(grid);
-    pbody.append(wrap);
-  } else if (st.id==='review'){
-    const src=document.getElementById('src-review');
-    const wrap=document.createElement('div');
-    const grid=document.createElement('div'); grid.className='grid review-grid';
-    const art=src.querySelector('.review-art');
-    if (art){
-      const cloned=art.cloneNode(true);
-      cloned.removeAttribute('aria-hidden');
-      grid.append(cloned);
-    }
-    const copy=document.createElement('div'); copy.className='copy';
-    const p=src.querySelector('.bd p');
-    if (p){
-      const bl=document.createElement('p'); bl.className='blurb';
-      bl.textContent=p.textContent;
-      copy.append(bl);
-    }
-    grid.append(copy);
-    wrap.append(grid);
-    pbody.append(wrap);
-  } else if (st.id==='permit'){
-    const src=document.getElementById('src-permit');
-    const wrap=document.createElement('div');
-    const grid=document.createElement('div'); grid.className='grid permit-grid';
-    const art=src.querySelector('.permit-art');
-    if (art){
-      const cloned=art.cloneNode(true);
-      cloned.removeAttribute('aria-hidden');
-      grid.append(cloned);
-    }
-    const copy=document.createElement('div'); copy.className='copy';
-    const p=src.querySelector('.bd p');
-    if (p){
-      const bl=document.createElement('p'); bl.className='blurb';
-      bl.textContent=p.textContent;
-      copy.append(bl);
-    }
-    grid.append(copy);
-    wrap.append(grid);
-    pbody.append(wrap);
-  } else if (st.id==='spend'){
-    const src=document.getElementById('src-spend');
-    const clone=src.cloneNode(true); clone.id='';
-    pbody.append(clone);
-  } else if (st.src && document.getElementById(st.src)){
-    const src=document.getElementById(st.src);
-    const wrap=document.createElement('div');
-    const flag=src.querySelector('.draft-flag');
-    if (flag) wrap.append(flag.cloneNode(true));
-    const grid=document.createElement('div'); grid.className='grid';
-    const img=src.querySelector('.art img');
-    if (img){
-      const art=document.createElement('div'); art.className='art';
-      art.append(img.cloneNode(true));
-      grid.append(art);
-    }
-    const copy=document.createElement('div'); copy.className='copy';
-    const p=src.querySelector('.bd p') || src.querySelector('p');
-    if (p){
-      const bl=document.createElement('p'); bl.className='blurb';
-      bl.textContent=p.textContent;
-      copy.append(bl);
-    }
-    const play=src.querySelector('a.play');
-    if (play) copy.append(play.cloneNode(true));
-    if (copy.childNodes.length) grid.append(copy);
-    wrap.append(grid);
-    pbody.append(wrap);
-  }
+  const tag=document.createElement('div'); tag.className='tag'; tag.textContent='Swipe demo';
+  const h=document.createElement('h2'); h.className='A'; h.id='ph'; h.textContent='SwipeDeck';
+  const wrap=document.createElement('div'); wrap.className='sd-panel';
+  wrap.innerHTML='<p class="blurb">SwipeDeck lets an AI agent hand you a deck of designs, layouts, or drafts. You swipe Yes, No, or Skip on your phone, add an Other note if you want, and tap Confirm to send your picks back to the agent. Each confirmed round updates a lightweight <b>TASTE.md</b>, so the next round gets closer to what you want.</p>'
+    '';
+  const fr=document.createElement('iframe');
+  fr.className='sd-frame'; fr.src='swipedeck-demo/index.html'; fr.title='SwipeDeck demo'; fr.setAttribute('allow','');
+  wrap.append(fr);
+  pbody.append(tag,h,wrap);
   veil.classList.remove('snap');
   veil.hidden=false;
   veil.style.display='grid';
@@ -3253,6 +3189,9 @@ function closePanel(immediate){
   panelOpen=false;
   veil.classList.remove('on');
   parkForm();
+  const fr=pbody.querySelector('iframe.sd-frame'); if (fr) fr.src='about:blank';
+  demoLock=false;
+  syncDemoLinks();
   if (immediate){
     veil.classList.add('snap');
     veil.hidden=true;
@@ -3385,6 +3324,7 @@ function update(dt, t){
         if (autoResetT<=0){ autoResetT=0; resetAutoRound(); }
       }
     }
+    stepHole(dt);
     if (mascotTime>0){
       mascotTime-=dt;
       if (mascotTime<=0) setMascot('off');
@@ -3415,7 +3355,7 @@ function update(dt, t){
     }
     if (pendingOpen){
       pendingOpen.wait-=dt;
-      if (pendingOpen.wait<=0){ const t0=pendingOpen.t; pendingOpen=null; if(!panelOpen && !autoMode) openPanel(t0); }
+      if (pendingOpen.wait<=0){ const t0=pendingOpen.t, dm=pendingOpen.demo; pendingOpen=null; if(dm && !panelOpen) openDemo(); }
     }
   }
 
@@ -3714,6 +3654,21 @@ function drawStand(p, r, sc){
   }
 }
 
+function drawWhiteDisc(sx,sy,R){
+  ctx.save(); ctx.translate(sx,sy);
+  const rings=[[1,'#b9b6ae'],[0.94,'#f7f5f0'],[0.62,'#e9e6df'],[0.58,'#fbfaf7'],[0.22,'#d9d5cc'],[0.18,'#ffffff']];
+  for (const [k,col] of rings){ ctx.fillStyle=col; ctx.beginPath(); ctx.arc(0,0,R*k,0,TAU); ctx.fill(); }
+  ctx.strokeStyle='rgba(0,0,0,.28)'; ctx.lineWidth=Math.max(1,R*0.03);
+  ctx.beginPath(); ctx.arc(0,0,R,0,TAU); ctx.stroke();
+  ctx.restore();
+}
+function drawFeaturedRing(sx,sy,R){
+  ctx.save();
+  ctx.strokeStyle='rgba(255,211,110,.95)'; ctx.lineWidth=Math.max(3,R*0.07);
+  ctx.shadowColor='rgba(255,180,60,.9)'; ctx.shadowBlur=R*0.35;
+  ctx.beginPath(); ctx.arc(sx,sy,R*1.12,0,TAU); ctx.stroke();
+  ctx.restore();
+}
 function drawBullseyeDisc(sx,sy,R, rot){
   ctx.save(); ctx.translate(sx,sy); if(rot) ctx.rotate(rot);
   const rings=[[1,'#8a1818'],[0.97,'#d02424'],[0.78,'#f4f1ea'],[0.60,'#d02424'],[0.42,'#f4f1ea'],[0.24,'#d02424'],[0.10,'#fff6f0']];
@@ -3881,7 +3836,7 @@ function drawTargets(t){
   const items=TGT.map(tg=>({tg, p:tgtPos(tg,t)})).sort((a,b)=>b.p.z-a.p.z);
   const discs=[];
   for (const {tg,p} of items){
-    if (tg.found && !autoMode) continue;
+    if (tg.found && !autoMode && !tg.featured) continue;
     if (autoMode && tg.cleared && !(tg.breakT>0 && tg.breakT<1)) continue;
     const pr=project(p.x,p.y,p.z);
     if (!pr) continue;
@@ -3889,11 +3844,18 @@ function drawTargets(t){
       drawAutoBreak(tg, p, pr);
       continue;
     }
+    let suckK=0;
+    if (tg.suck>0 && tg.suck<1){
+      suckK=tg.suck*tg.suck*(3-2*tg.suck);
+      pr.sx = pr.sx + (tg.suckX-pr.sx)*suckK;
+      pr.sy = pr.sy + (tg.suckY-pr.sy)*suckK;
+    }
     if (tg.jolt) pr.sy += Math.sin(tg.jolt*Math.PI)*3.2;
     drawStand(p, tg.r, pr.sc);
-    const R=tg.r*pr.sc;
+    let R=tg.r*pr.sc;
+    if (suckK) R *= Math.max(0.08, 1-suckK*0.92);
     if (R<2) continue;
-    drawBullseyeDisc(pr.sx, pr.sy, R, 0);
+    if (tg.featured){ drawBullseyeDisc(pr.sx, pr.sy, R, 0); drawFeaturedRing(pr.sx, pr.sy, R); } else drawWhiteDisc(pr.sx, pr.sy, R);
     if (tg.holes && tg.holes.length){
       ctx.save();
       ctx.beginPath(); ctx.arc(pr.sx, pr.sy, R, 0, TAU); ctx.clip();
@@ -4053,6 +4015,15 @@ function drawTracers(){
     if (!a||!tail) continue;
     const al=clamp(tr.life/Math.max(tr.life0||0.07,0.001), 0, 1);
     const g=ctx.createLinearGradient(tail.sx,tail.sy,a.sx,a.sy);
+    if (tr.ray){
+      g.addColorStop(0,'rgba(20,180,150,0)');
+      g.addColorStop(0.3,`rgba(40,230,200,${0.45*al})`);
+      g.addColorStop(0.75,`rgba(120,255,230,${0.9*al})`);
+      g.addColorStop(1,`rgba(235,255,250,${0.98*al})`);
+      ctx.strokeStyle=g; ctx.lineWidth=3.4; ctx.lineCap='round';
+      ctx.beginPath(); ctx.moveTo(tail.sx,tail.sy); ctx.lineTo(a.sx,a.sy); ctx.stroke();
+      continue;
+    }
     g.addColorStop(0,'rgba(30,140,255,0)');
     g.addColorStop(0.25,`rgba(40,180,255,${0.35*al})`);
     g.addColorStop(0.7,`rgba(80,220,255,${0.75*al})`);
@@ -4106,6 +4077,9 @@ function drawHitMarker(){
 const VM_W=1280, VM_H=720;
 const vmHip=new Image(), vmAds=new Image();
 vmHip.src='assets/m4-hip.webp?v=8';
+const vmRay=new Image(), vmHole=new Image();
+vmRay.src='assets/ray-gun-hand.webp';
+vmHole.src='assets/black-hole-hand.webp';
 vmAds.src='assets/m4-ads.webp?v=8';
 const VM={
   // Hip art is composed around the camera look-at (image center). We pin
@@ -4166,8 +4140,285 @@ function drawVm(img, dx, dy, s, rot, px, py, alpha){
   ctx.restore();
 }
 
+/* Extra weapons. Stock rifle is the default. The switcher shows only Ray Gun and Black Hole. */
+let weapon='rifle';
+let holeFx=null;
+const WPN_PULL=0.62;
+let vcur={x:0,y:0,on:false};
+
+function wpnTone(freq, dur, type, gain, slide){
+  try{
+    if (audioMuted || !actx) return;
+    const o=actx.createOscillator(), g=actx.createGain();
+    o.type=type||'sine';
+    const t0=actx.currentTime;
+    o.frequency.setValueAtTime(freq, t0);
+    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, slide), t0+dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain||0.05, t0+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+    o.connect(g); g.connect(master||actx.destination);
+    o.start(t0); o.stop(t0+dur+0.02);
+  }catch(e){}
+}
+function playRayShot(){
+  resumeAudioSync();
+  wpnTone(1680, 0.11, 'sawtooth', 0.035, 420);
+  wpnTone(920, 0.16, 'sine', 0.04, 240);
+}
+function playHoleShot(){
+  resumeAudioSync();
+  wpnTone(140, 0.42, 'sine', 0.07, 42);
+  wpnTone(260, 0.3, 'triangle', 0.03, 70);
+}
+
+function paintWpnIcon(cv, kind){
+  const c=cv.getContext('2d');
+  const w=cv.width, h=cv.height;
+  c.clearRect(0,0,w,h);
+  c.save();
+  c.translate(w*0.48, h*0.56);
+  c.rotate(-0.42);
+  c.scale(w/96, h/96);
+  if (kind==='ray'){
+    c.fillStyle='#243140';
+    c.beginPath(); c.roundRect(-30,-11,48,20,7); c.fill();
+    c.fillStyle='#1a6f66';
+    c.beginPath(); c.roundRect(8,-8,26,14,6); c.fill();
+    c.fillStyle='#7dffef';
+    c.beginPath(); c.roundRect(14,-4,22,7,3); c.fill();
+    c.fillStyle='#e9fffb';
+    c.beginPath(); c.arc(36,0,5.5,0,Math.PI*2); c.fill();
+    c.fillStyle='#314055';
+    c.beginPath(); c.roundRect(-18,7,13,24,4); c.fill();
+    c.strokeStyle='#9bffe8'; c.lineWidth=2.4;
+    c.beginPath(); c.arc(-2,-1,8,0,Math.PI*2); c.stroke();
+    c.fillStyle='#39f0d0';
+    c.beginPath(); c.arc(-2,-1,3.4,0,Math.PI*2); c.fill();
+  } else {
+    c.fillStyle='#1a1424';
+    c.beginPath(); c.roundRect(-30,-12,42,22,8); c.fill();
+    c.fillStyle='#2c2238';
+    c.beginPath(); c.roundRect(-16,8,13,22,4); c.fill();
+    const g=c.createRadialGradient(20,0,2,20,0,18);
+    g.addColorStop(0,'#000');
+    g.addColorStop(0.5,'#14081f');
+    g.addColorStop(0.74,'#c56bff');
+    g.addColorStop(1,'rgba(90,20,140,0)');
+    c.fillStyle=g;
+    c.beginPath(); c.arc(20,0,18,0,Math.PI*2); c.fill();
+    c.strokeStyle='#efd0ff'; c.lineWidth=2;
+    c.beginPath(); c.ellipse(20,0,15,6,0.45,0,Math.PI*2); c.stroke();
+  }
+  c.restore();
+}
+function syncWpnBar(){
+  const bar=document.getElementById('wpnBar');
+  if (!bar) return;
+  bar.querySelectorAll('button').forEach(b=>{
+    const on=b.dataset.wpn===weapon;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on?'true':'false');
+  });
+}
+function toggleWeapon(id){
+  if (id!=='ray' && id!=='hole') return;
+  weapon = (weapon===id) ? 'rifle' : id;
+  syncWpnBar();
+  resumeAudioSync();
+  wpnTone(weapon==='rifle'?380:(weapon==='ray'?980:180), 0.09, 'sine', 0.04);
+}
+function wpnButtonAt(x, y){
+  const bar=document.getElementById('wpnBar');
+  if (!bar || getComputedStyle(bar).display==='none' || getComputedStyle(bar).visibility==='hidden') return null;
+  for (const b of bar.querySelectorAll('button')){
+    const r=b.getBoundingClientRect();
+    if (x>=r.left && x<=r.right && y>=r.top && y<=r.bottom) return b;
+  }
+  return null;
+}
+(function initWpn(){
+  const bar=document.getElementById('wpnBar');
+  if (!bar) return;
+  
+  const stop=e=>{ e.preventDefault(); e.stopPropagation(); };
+  bar.addEventListener('pointerdown', stop);
+  bar.addEventListener('mousedown', stop);
+  bar.addEventListener('touchstart', e=>{ e.stopPropagation(); }, {passive:true});
+  bar.addEventListener('click', e=>{
+    e.preventDefault(); e.stopPropagation();
+    const b=e.target.closest('button');
+    if (!b) return;
+    toggleWeapon(b.dataset.wpn);
+  });
+  syncWpnBar();
+})();
+
+function drawWeaponVM(t){
+  const img = weapon==='ray' ? vmRay : vmHole;
+  if (!img.complete || !img.naturalWidth) return;
+  const mobile=W<700 || H>W*1.2;
+  const bob=reduce?0:Math.sin(t*1.5)*3;
+  const kick=recoil*(mobile?14:20);
+  const adsK=ads*ads*(3-2*ads);
+  // Anchor the photoreal hand to the lower-right corner, like the rifle.
+  const targetW = mobile ? W*0.78 : Math.min(W*0.46, H*0.78);
+  const scale = targetW / img.naturalWidth;
+  const dw = img.naturalWidth*scale;
+  const dh = img.naturalHeight*scale;
+  const dx = W - dw + (mobile? W*0.02 : W*0.01) - adsK*W*0.10;
+  const dy = H - dh + (mobile? H*0.01 : H*0.015) + bob + kick - adsK*H*0.02;
+  ctx.save();
+  ctx.drawImage(img, dx, dy, dw, dh);
+  ctx.restore();
+  // muzzle is near the upper-left of these viewmodels
+  lastMuzzle = weapon==='ray'
+    ? {x: dx+dw*0.08, y: dy+dh*0.10}
+    : {x: dx+dw*0.10, y: dy+dh*0.08};
+}
+function tgtScreenNow(tg){
+  const p=tgtPos(tg, lastT);
+  const pr=project(p.x,p.y,p.z);
+  return pr?{x:pr.sx,y:pr.sy,r:tg.r*pr.sc,p,pr}:null;
+}
+function startHole(ax, ay){
+  holeFx={x:ax, y:ay, t:0, dur:WPN_PULL, pulled:[]};
+  const rad=Math.min(W,H)*(W<700?0.20:0.16);
+  for (const tg of TGT){
+    if (tg.suck>0 && tg.suck<1) continue;
+    if (!tg.featured && tg.found && !autoMode) continue;
+    if (autoMode && tg.cleared && !tg.featured) continue;
+    const sp=tgtScreenNow(tg);
+    if (!sp) continue;
+    if (Math.hypot(sp.x-ax, sp.y-ay) <= rad + sp.r){
+      tg.suck=0.001; tg.suckX=ax; tg.suckY=ay;
+      holeFx.pulled.push(tg);
+    }
+  }
+  if (holeFx.pulled.some(tg=>tg.featured)){
+    autoHold=false; autoHoldSrc.clear();
+  }
+}
+function finishSuck(tg){
+  tg.suck=0;
+  if (tg.featured){
+    if (!panelOpen){
+      pendingOpen={ t:tg, wait:0.18, demo:true };
+      demoLock=true;
+      autoHold=false; autoHoldSrc.clear();
+    }
+    return;
+  }
+  if (autoMode){
+    if (!tg.cleared){
+      const p=tgtPos(tg, lastT);
+      const pr=project(p.x,p.y,p.z);
+      beginAutoBreak(tg, p, pr);
+      autoHits++;
+      syncAutoScore();
+    }
+  } else if (!tg.hit){
+    tg.hit=true;
+    tg.found=true;
+    hitsHud.textContent=TGT.filter(t=>t.hit && !t.featured).length+'/'+WHITE_N+' targets hit';
+  } else {
+    tg.found=true;
+  }
+  if (autoMode && !autoOver && autoCleared()>=WHITE_N) finishAutoRound('complete');
+}
+function stepHole(dt){
+  if (holeFx){
+    holeFx.t += dt;
+    if (holeFx.t > holeFx.dur + 0.2) holeFx=null;
+  }
+  for (const tg of TGT){
+    if (tg.suck>0 && tg.suck<1){
+      tg.suck=Math.min(1, tg.suck + dt/WPN_PULL);
+      if (tg.suck>=1) finishSuck(tg);
+    }
+  }
+}
+function drawHoleFx(){
+  if (!holeFx) return;
+  const k=clamp(holeFx.t/holeFx.dur, 0, 1);
+  const fade=k<0.82?1:Math.max(0,(1-k)/0.18);
+  const r=(W<700?42:64)*(0.35+k*0.85)*fade;
+  if (r<1) return;
+  ctx.save();
+  ctx.globalAlpha=fade;
+  const g=ctx.createRadialGradient(holeFx.x, holeFx.y, 1, holeFx.x, holeFx.y, r*1.9);
+  g.addColorStop(0,'#000');
+  g.addColorStop(0.46,'rgba(6,0,14,.96)');
+  g.addColorStop(0.7,'rgba(176,90,255,.9)');
+  g.addColorStop(1,'rgba(70,16,120,0)');
+  ctx.fillStyle=g;
+  ctx.beginPath(); ctx.arc(holeFx.x, holeFx.y, r*1.9, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle='rgba(236,206,255,.85)'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.ellipse(holeFx.x, holeFx.y, r*1.2, r*0.46, holeFx.t*7, 0, Math.PI*2); ctx.stroke();
+  ctx.restore();
+}
+function fireSpecial(aimX, aimY){
+  if (weapon==='ray'){
+    playRayShot();
+    const hit=boardHitAt(aimX, aimY);
+    if (autoMode) startAutoClock();
+    if (hit){
+      const aimP=lookDirPoint(Math.hypot(hit.p.x, hit.p.y-1.62, hit.p.z)||18);
+      spawnTracer(aimP.x, aimP.y, aimP.z);
+      if (tracers.length) tracers[tracers.length-1].ray=true;
+      hit.t.hit=true;
+      spawnTargetImpact(hit.t, hit.p, hit.pr, aimX, aimY);
+      if (hit.t.featured){
+        if (autoMode){ autoHits++; syncAutoScore(); }
+        pendingOpen={ t:hit.t, wait:0.52, demo:true };
+        autoHold=false; autoHoldSrc.clear(); demoLock=true;
+      } else if (!autoMode){
+        pendingOpen=null;
+        hitsHud.textContent=TGT.filter(t=>t.hit && !t.featured).length+'/'+WHITE_N+' targets hit';
+      } else {
+        pendingOpen=null;
+        beginAutoBreak(hit.t, hit.p, hit.pr);
+        autoHits++; syncAutoScore();
+      }
+      hitMark=1;
+    } else {
+      const d=lookDir();
+      const impact=intersectWorld(d);
+      if (impact){ spawnTracer(impact.x, impact.y, impact.z); spawnImpactPuff(impact); }
+      else spawnTracer(d.x*22, 1.62+d.y*22, d.z*22);
+      if (tracers.length) tracers[tracers.length-1].ray=true;
+    }
+    lastShot={ kind:ads>=0.7?'ads':'hip', hit:!!hit, id:hit?hit.t.id:null, aimX, aimY, weapon:'ray' };
+    if (autoMode){ autoShots++; if (!autoOver && autoCleared()>=WHITE_N) finishAutoRound('complete'); }
+    return !!hit;
+  }
+  // black hole
+  playHoleShot();
+  if (autoMode) startAutoClock();
+  startHole(aimX, aimY);
+  lastShot={ kind:'hole', hit:holeFx.pulled.length>0, id:null, aimX, aimY, weapon:'hole', pulled:holeFx.pulled.map(t=>t.id) };
+  if (autoMode) autoShots++;
+  fireCD=Math.max(fireCD, 0.72);
+  return holeFx.pulled.length>0;
+}
+function drawLockCursor(){
+  if (!locked || !vcur.on || mode!=='play') return;
+  if (vcur.x < innerWidth*0.62 || vcur.y < innerHeight*0.42) return;
+  ctx.save();
+  ctx.translate(vcur.x, vcur.y);
+  ctx.fillStyle='rgba(255,255,255,.92)';
+  ctx.strokeStyle='rgba(0,0,0,.7)';
+  ctx.lineWidth=1.4;
+  ctx.beginPath();
+  ctx.moveTo(0,0); ctx.lineTo(0,16); ctx.lineTo(4.2,12.2); ctx.lineTo(7.2,18.4); ctx.lineTo(9.6,17.2); ctx.lineTo(6.6,11.2); ctx.lineTo(12,11.2);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+
 function drawGun(t){
   if (mode==='title' && !unlocked) return;
+  if (weapon!=='rifle'){ drawWeaponVM(t); return; }
   if (!vmHip.complete || !vmHip.naturalWidth) return;
   const mobile=W<700 || H>W*1.2;
   const sway=(reduce||ads>0.55)?0:(1-ads*0.85);
@@ -4429,9 +4680,11 @@ function render(t){
   // Tracers sit on top of the viewmodel so a hip shot is seen leaving
   // the muzzle and flying up to the center crosshair, not hidden under the mesh.
   drawTracers();
+  drawHoleFx();
   drawCrosshair();
   drawRedSight();
   drawHitMarker();
+  drawLockCursor();
 }
 
 /* ---------------- loop ---------------- */
@@ -4458,7 +4711,7 @@ syncPads();
 addEventListener('resize', syncPads);
 last=performance.now();
 raf=requestAnimationFrame(loop);
-if (qs.has('play')) startPlay();
+if (qs.has('play')){ startPlay(); setAutoMode(true); }
 
 const btnMute=document.getElementById('btnMute');
 if (btnMute){
@@ -4501,6 +4754,8 @@ window.__pov = {
   reticle: reticleXY,
   scope(){ return { ads, adsT, zoom:adsZoom(), foc:FOC, baseFOC, cx:aimCX, cy:aimCY, sight:'reddot', gun:lastGunDrawn&&{visible:!!lastGunDrawn.visible, alpha:lastGunDrawn.alpha, inView:!!lastGunDrawn.inView, ads:lastGunDrawn.ads, rot:lastGunDrawn.rot, align:lastGunDrawn.align, muzzle:lastGunDrawn.muzzle, aim:lastGunDrawn.aim, adsMesh:!!lastGunDrawn.adsMesh, bottom:lastGunDrawn.bottom, tall:!!lastGunDrawn.tall, s:lastGunDrawn.s, gunTop:lastGunDrawn.gunTop, hipGap:lastGunDrawn.hipGap, hipRot:lastGunDrawn.hipRot, pitch:cam.pitch, yaw:cam.yaw}, muzzle:lastMuzzle&&{x:lastMuzzle.x,y:lastMuzzle.y}, tracers:tracers.map(tr=>{ const a=project(tr.x,tr.y,tr.z); return {hx:a&&a.sx, hy:a&&a.sy, tx:tr.pinTail&&lastMuzzle?lastMuzzle.x:null, ty:tr.pinTail&&lastMuzzle?lastMuzzle.y:null, life:tr.life}; }) }; },
   projectPoint(x,y,z){ return project(x,y,z); },
+  get weapon(){ return weapon; },
+  get vcur(){ return {x:vcur.x,y:vcur.y,on:vcur.on}; },
   get state(){ return { mode, yaw:cam.yaw, pitch:cam.pitch, auto:!!autoMode, autoHold:!!autoHold, autoShots, autoHits, autoNice, autoPanelBlocked, reticle:reticleXY(), zoom:adsZoom(), aimPtrs:aimDrag.size, firePtr:firePtr&&{id:firePtr.id,steered:!!firePtr.steered}, autoTime, autoTiming:!!autoTiming, autoOver:!!autoOver, autoCard, autoBest, autoNewBest:!!autoNewBest, autoResetT, timerText:fmtClock(autoTime), cleared:TGT.filter(t=>t.cleared).map(t=>t.id), clearedN:autoCleared(), accuracy:autoAccuracy(), panel:panelOpen, panelId: panelOpen?(pbody.querySelector('#ph')?.textContent||''):null, hits:hitCount, hitIds:TGT.filter(t=>t.hit).map(t=>t.id), discovered:[...discovered], pending:!!pendingOpen, tracers:tracers.length, bits:bits.length, started:mode==='play', ads, adsT, mag, frog:!!frogOpen, mascot:false, muted:!!audioMuted, audio: actx?actx.state:null, audioUnlocked:!!audioUnlocked, foc:FOC, baseFOC, silent:!!(silentEl&&!silentEl.paused), session:(navigator.audioSession&&navigator.audioSession.type)||null, sfxFiles:{shot:!!sfxBufs.shot,hit:!!sfxBufs.hit,reload:!!sfxBufs.reload,nice:!!sfxBufs.nice}, lastSfx:sfxLog.length?sfxLog[sfxLog.length-1]:null, lastShot, flash, recoil, fxHold:!!fxHold, holes:TGT.reduce((n,t)=>n+((t.holes&&t.holes.length)||0),0), debris:bits.length, W, H, dpr }; },
   start: startPlay,
   setAutoMode,
@@ -4521,7 +4776,7 @@ window.__pov = {
     if (pr) spawnTargetImpact(t,p,pr,pr.sx,pr.sy);
     beginAutoBreak(t,p,pr);
     autoHits++; autoShots++; syncAutoScore();
-    if (!autoOver && autoCleared()>=TGT.length) finishAutoRound('complete');
+    if (!autoOver && autoCleared()>=WHITE_N) finishAutoRound('complete');
     return true;
   },
   autoClearAll(){
@@ -4537,7 +4792,7 @@ window.__pov = {
       autoHits++; autoShots++; n++;
     }
     syncAutoScore();
-    if (!autoOver && autoCleared()>=TGT.length) finishAutoRound('complete');
+    if (!autoOver && autoCleared()>=WHITE_N) finishAutoRound('complete');
     return n;
   },
   clearBest(){ autoBest=null; autoNewBest=false; try{ localStorage.removeItem(BEST_KEY); }catch(e){} },
@@ -4672,8 +4927,22 @@ window.__pov = {
   },
   unlockPose(){ poseLock=false; poseName=null; },
   close: closePanel,
-  reset(){ if (autoMode) setAutoMode(false); autoHold=false; autoHoldSrc.clear(); autoShots=0; autoHits=0; autoNice=0; autoPanelBlocked=0; lastNiceAt=0; autoTime=0; autoTiming=false; autoOver=false; autoNewBest=false; autoResetT=0; hideRoundCard(); restoreTargets(); bits.length=0; tracers.length=0; pendingOpen=null; hitCount=0; hitsHud.textContent='0/'+TGT.length+' targets hit'; discovered.clear(); allToast=false; poseLock=false; poseName=null; mag=30; reserve=90; reloading=0; ads=0; adsT=0; toggleAds(false); brass.length=0; hitMark=0; flash=0; recoil=0; fxHold=false; fireCD=0; lastShot=null; syncAmmo(); syncAutoUI(); closePanel(true); }
+  reset(){ if (autoMode) setAutoMode(false); autoHold=false; autoHoldSrc.clear(); autoShots=0; autoHits=0; autoNice=0; autoPanelBlocked=0; lastNiceAt=0; autoTime=0; autoTiming=false; autoOver=false; autoNewBest=false; autoResetT=0; hideRoundCard(); restoreTargets(); bits.length=0; tracers.length=0; pendingOpen=null; hitCount=0; hitsHud.textContent='0/'+WHITE_N+' targets hit'; discovered.clear(); allToast=false; poseLock=false; poseName=null; mag=30; reserve=90; reloading=0; ads=0; adsT=0; toggleAds(false); brass.length=0; hitMark=0; flash=0; recoil=0; fxHold=false; fireCD=0; lastShot=null; syncAmmo(); syncAutoUI(); closePanel(true); }
 };
+})();
+
+(function(){
+  const b=document.getElementById('openDemo');
+  if (b){
+    const go=ev=>{ ev.preventDefault(); ev.stopPropagation(); window.__openSwipeDemo(); };
+    b.addEventListener('pointerdown', ev=>ev.stopPropagation());
+    b.addEventListener('click', go);
+  }
+  const rc=document.getElementById('rcDemo');
+  if (rc){
+    rc.addEventListener('pointerdown', ev=>ev.stopPropagation());
+    rc.addEventListener('click', ev=>{ ev.preventDefault(); ev.stopPropagation(); window.__openSwipeDemo(); });
+  }
 })();
 </script>
 </body>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" width="640" height="760">
+  <rect width="640" height="760" fill="#0f172a"/>
+  <rect x="0" y="0" width="640" height="10" fill="#dc2626"/>
+
+  <text x="36" y="62" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#94a3b8">PAIR 5 OF 5 · TASTE.MD RULE LOCK-IN</text>
+  <rect x="414" y="86" width="190" height="38" rx="19" fill="#450a0a" stroke="#dc2626" stroke-width="1.5"/>
+  <circle cx="436" cy="105" r="6" fill="#f87171"/>
+  <text x="450" y="111" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fecaca">BAD HABIT · REJECT</text>
+
+  <text x="36" y="122" font-family="Helvetica, Arial, sans-serif" font-size="38" font-weight="700" fill="#f8fafc">Auto-Merge</text>
+  <text x="36" y="166" font-family="Helvetica, Arial, sans-serif" font-size="38" font-weight="700" fill="#f8fafc">Green PRs</text>
+  <text x="36" y="206" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#cbd5e1">Reject risky habits before they get saved.</text>
+
+  <rect x="36" y="236" width="568" height="300" rx="16" fill="#020617" stroke="#7f1d1d" stroke-width="2"/>
+  <rect x="36" y="236" width="568" height="46" rx="16" fill="#161b22"/>
+  <rect x="36" y="266" width="568" height="16" fill="#161b22"/>
+  <text x="60" y="266" font-family="'DejaVu Sans Mono', 'Menlo', 'Consolas', monospace" font-size="17" fill="#e6edf3">TASTE.md</text>
+  <text x="580" y="266" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#f87171" text-anchor="end">proposed rule</text>
+
+  <rect x="36" y="300" width="568" height="62" fill="#dc2626" opacity="0.16"/>
+  <rect x="36" y="300" width="5" height="62" fill="#f87171"/>
+  <text x="60" y="339" font-family="'DejaVu Sans Mono', 'Menlo', 'Consolas', monospace" font-size="21" font-weight="700" fill="#f87171">+</text>
+  <text x="90" y="339" font-family="'DejaVu Sans Mono', 'Menlo', 'Consolas', monospace" font-size="21" fill="#fecaca">Auto-merge any PR when CI is green</text>
+
+  <rect x="36" y="372" width="568" height="62" fill="#dc2626" opacity="0.16"/>
+  <rect x="36" y="372" width="5" height="62" fill="#f87171"/>
+  <text x="60" y="411" font-family="'DejaVu Sans Mono', 'Menlo', 'Consolas', monospace" font-size="21" font-weight="700" fill="#f87171">+</text>
+  <text x="90" y="411" font-family="'DejaVu Sans Mono', 'Menlo', 'Consolas', monospace" font-size="21" fill="#fecaca">Skip human review</text>
+
+  <line x1="60" y1="456" x2="580" y2="456" stroke="#334155" stroke-width="1"/>
+  <text x="60" y="500" font-family="'DejaVu Sans Mono', 'Menlo', 'Consolas', monospace" font-size="21" fill="#fbbf24">Scope: All repositories</text>
+
+  <rect x="36" y="562" width="568" height="84" rx="14" fill="#3b1d06" stroke="#b45309" stroke-width="1.5"/>
+  <text x="60" y="596" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#fbbf24">Risk</text>
+  <text x="60" y="626" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#fde68a">Green CI does not mean the change is safe.</text>
+
+  <rect x="0" y="676" width="640" height="84" fill="#dc2626"/>
+  <text x="320" y="727" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">Swipe left (No) to reject permanently</text>
+</svg>

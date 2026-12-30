@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" width="640" height="760">
+  <rect width="640" height="760" fill="#ffffff"/>
+  <rect x="0" y="0" width="640" height="10" fill="#059669"/>
+
+  <text x="36" y="62" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#64748b">PAIR 5 OF 5 · TASTE.MD RULE LOCK-IN</text>
+  <rect x="392" y="86" width="212" height="38" rx="19" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <circle cx="414" cy="105" r="6" fill="#059669"/>
+  <text x="428" y="111" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#065f46">LOCK RULE · PERMANENT</text>
+
+  <text x="36" y="122" font-family="Helvetica, Arial, sans-serif" font-size="38" font-weight="700" fill="#0f172a">Direct Replies &amp;</text>
+  <text x="36" y="166" font-family="Helvetica, Arial, sans-serif" font-size="38" font-weight="700" fill="#0f172a">Minimal Diffs</text>
+  <text x="36" y="206" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#475569">Lock this correction once. Never repeat it.</text>
+
+  <rect x="36" y="236" width="568" height="300" rx="16" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="36" y="236" width="568" height="46" rx="16" fill="#161b22"/>
+  <rect x="36" y="266" width="568" height="16" fill="#161b22"/>
+  <text x="60" y="266" font-family="'DejaVu Sans Mono', 'Menlo', 'Consolas', monospace" font-size="17" fill="#e6edf3">TASTE.md</text>
+  <text x="580" y="266" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#3fb950" text-anchor="end">+3 lines</text>
+
+  <rect x="36" y="300" width="568" height="62" fill="#2ea043" opacity="0.14"/>
+  <rect x="36" y="300" width="5" height="62" fill="#3fb950"/>
+  <text x="60" y="339" font-family="'DejaVu Sans Mono', 'Menlo', 'Consolas', monospace" font-size="21" font-weight="700" fill="#3fb950">+</text>
+  <text x="90" y="339" font-family="'DejaVu Sans Mono', 'Menlo', 'Consolas', monospace" font-size="21" fill="#e6edf3">Keep replies concise, zero filler</text>
+
+  <rect x="36" y="372" width="568" height="62" fill="#2ea043" opacity="0.14"/>
+  <rect x="36" y="372" width="5" height="62" fill="#3fb950"/>
+  <text x="60" y="411" font-family="'DejaVu Sans Mono', 'Menlo', 'Consolas', monospace" font-size="21" font-weight="700" fill="#3fb950">+</text>
+  <text x="90" y="411" font-family="'DejaVu Sans Mono', 'Menlo', 'Consolas', monospace" font-size="21" fill="#e6edf3">Never refactor untouched files</text>
+
+  <line x1="60" y1="456" x2="580" y2="456" stroke="#30363d" stroke-width="1"/>
+  <text x="60" y="500" font-family="'DejaVu Sans Mono', 'Menlo', 'Consolas', monospace" font-size="21" fill="#79c0ff">Scope: Every future session</text>
+
+  <rect x="36" y="562" width="568" height="84" rx="14" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="60" y="596" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#065f46">Why lock it</text>
+  <text x="60" y="626" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#065f46">Saved rules carry over to every new session.</text>
+
+  <rect x="0" y="676" width="640" height="84" fill="#059669"/>
+  <text x="320" y="727" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">Swipe right (Yes) to lock into TASTE.md</text>
+</svg>

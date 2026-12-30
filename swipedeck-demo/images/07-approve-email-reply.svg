@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" width="640" height="760">
+  <rect width="640" height="760" fill="#ffffff"/>
+  <rect x="0" y="0" width="640" height="10" fill="#16a34a"/>
+
+  <text x="36" y="62" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#64748b">PAIR 4 OF 4 · AGENT ACTION APPROVAL</text>
+  <rect x="392" y="86" width="212" height="38" rx="19" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+  <circle cx="414" cy="105" r="6" fill="#16a34a"/>
+  <text x="428" y="111" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#166534">LOW RISK · READY TO SEND</text>
+
+  <text x="36" y="122" font-family="Helvetica, Arial, sans-serif" font-size="38" font-weight="700" fill="#0f172a">Send Customer</text>
+  <text x="36" y="166" font-family="Helvetica, Arial, sans-serif" font-size="38" font-weight="700" fill="#0f172a">Reply</text>
+
+  <line x1="36" y1="196" x2="604" y2="196" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="36" y="236" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#64748b">To:</text>
+  <text x="150" y="236" font-family="'DejaVu Sans Mono', 'Menlo', 'Consolas', monospace" font-size="21" fill="#0f172a">sam@example.com</text>
+  <text x="36" y="276" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#64748b">Subject:</text>
+  <text x="150" y="276" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#0f172a">Re: API rate limit bump</text>
+  <line x1="36" y1="300" x2="604" y2="300" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <rect x="36" y="324" width="568" height="286" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="62" y="372" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#0f172a">Hi Sam,</text>
+  <text x="62" y="420" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#0f172a">Thanks for flagging this. We raised your</text>
+  <text x="62" y="454" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#0f172a">API rate limit today, and it is active</text>
+  <text x="62" y="488" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#0f172a">on your account now.</text>
+  <text x="62" y="540" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#0f172a">Best,</text>
+  <text x="62" y="572" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#0f172a">Support Team</text>
+
+  <rect x="0" y="676" width="640" height="84" fill="#16a34a"/>
+  <text x="320" y="727" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">Swipe right (Yes) to approve sending</text>
+</svg>

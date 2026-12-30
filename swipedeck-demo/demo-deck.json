@@ -1,0 +1,119 @@
+{
+  "id": "demo-five-pairs",
+  "title": "SwipeDeck Demo",
+  "intro_title": "Swipe Yes or No.",
+  "summary": "10 quick agent decisions. Right = Yes, Left = No.",
+  "owner": "assistant",
+  "cards": [
+    {
+      "id": "outfit-white",
+      "label": "Social Media Character — White Polo",
+      "note": "Pair 1A · Same character, pose, and framing — clean white polo.",
+      "image": "./images/01-outfit-white.jpg",
+      "tags": [
+        "social-media",
+        "white-polo",
+        "character"
+      ]
+    },
+    {
+      "id": "outfit-navy",
+      "label": "Social Media Character — Navy Polo",
+      "note": "Pair 1B · Same character, pose, and framing — navy polo.",
+      "image": "./images/02-outfit-navy.jpg",
+      "tags": [
+        "social-media",
+        "navy-polo",
+        "character"
+      ]
+    },
+    {
+      "id": "roofy-white",
+      "label": "Roofy Website — Clean White 3D",
+      "note": "Crisp white canvas, isometric 3D house, bold black/orange hierarchy.",
+      "image": "./images/03-roofy-white.jpg",
+      "tags": [
+        "website",
+        "white-minimal",
+        "airy"
+      ]
+    },
+    {
+      "id": "roofy-blueprint",
+      "label": "Roofy Website — Dark Blueprint",
+      "note": "Architectural navy blueprint with exploded shingle, underlayment, rafter, and decking layers.",
+      "image": "./images/04-roofy-blueprint.jpg",
+      "tags": [
+        "website",
+        "dark-slate",
+        "high-contrast"
+      ]
+    },
+    {
+      "id": "pov-early",
+      "label": "Interactive 3D Portfolio — Early HUD",
+      "note": "Crowded target labels and off-center rifle angle from an earlier iteration.",
+      "image": "./images/05-pov-early.png",
+      "tags": [
+        "mobile-ui",
+        "calm-light",
+        "spacious"
+      ]
+    },
+    {
+      "id": "pov-clean",
+      "label": "Interactive 3D Portfolio — Clean Range",
+      "note": "Spaced targets, crisp cyan-dot reticle, and clean sightline.",
+      "image": "./images/06-pov-clean.png",
+      "tags": [
+        "mobile-ui",
+        "power-user",
+        "dark-dense"
+      ]
+    },
+    {
+      "id": "approve-email-reply",
+      "label": "Agent Approval · Send Customer Reply",
+      "note": "Agent drafted a concise reply to an incoming support email. Swipe Yes to approve sending.",
+      "image": "./images/07-approve-email-reply.svg",
+      "tags": [
+        "agent-approval",
+        "low-risk",
+        "email"
+      ]
+    },
+    {
+      "id": "approve-prod-migration",
+      "label": "Agent Approval · Drop Legacy Table in Prod",
+      "note": "Agent proposed dropping an unused prod table without a verified backup. Swipe No to block.",
+      "image": "./images/08-approve-prod-migration.svg",
+      "tags": [
+        "agent-approval",
+        "high-risk",
+        "irreversible"
+      ]
+    },
+    {
+      "id": "rule-concise-diff",
+      "label": "Save to TASTE.md · Direct Replies & Minimal Diffs",
+      "note": "Lock this correction once so you never repeat it in a new session.",
+      "image": "./images/09-rule-concise-diff.svg",
+      "tags": [
+        "taste-rule",
+        "permanent",
+        "concise"
+      ]
+    },
+    {
+      "id": "rule-auto-merge",
+      "label": "Save to TASTE.md · Auto-Merge Green PRs",
+      "note": "Reject risky agent habits before they get saved to your permanent profile.",
+      "image": "./images/10-rule-auto-merge.svg",
+      "tags": [
+        "taste-rule",
+        "bad-habit",
+        "reject"
+      ]
+    }
+  ]
+}
