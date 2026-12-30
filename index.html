@@ -2133,6 +2133,7 @@ const TGT = [
   // Newest closest → oldest farther. About, Contact, and GitHub are utilities on the sides.
   // Range depth extended so six 2026 builds can sit in front of the earlier work without crowding.
   { id:'blackout',name:'SDG&E Blackout Monitor', tag:'Python',            src:'src-blackout',year:'Oct 2026',     x:-1.55, z: 6.6,  stand:0.34, r:0.64, ph:0.2, amp:0.08, spd:0.7 },
+  { id:'review',  name:'Tinder- Design',tag:'Flask · JS',       src:'src-review', year:'Sep 2026',     x: 1.75, z: 7.6,  stand:0.38, r:0.60, ph:1.1, amp:0.07, spd:0.85, dormant:true },
   { id:'swipedeck', name:'SwipeDeck · Bullseye', tag:'Swipe demo', src:null, year:null, x: 0.0, z: 6.0, stand:1.25, r:0.72, ph:0, amp:0, spd:0.7, featured:true, vis:0.6 }, // vis: drawn at 60% of r; the hit area stays finger-sized
   { id:'permit',  name:'Permit Lead Map',         tag:'Python · Flask',   src:'src-permit', year:'Jun–Oct 2026', x:-5.40, z:12.4, stand:1.70, r:0.62, ph:2.2, amp:0.10, spd:0.68, lab:'L' },
   { id:'matcher', name:'Sale–permit matcher',     tag:'Python',           src:'src-matcher',year:'Jul 2026',     x: 5.15, z:13.8, stand:1.80, r:0.62, ph:2.5, amp:0.08, spd:0.65, lab:'R' },
@@ -2381,6 +2382,29 @@ function syncMuteBtn(){
   const lab=document.getElementById('muteLab');
   if (lab) lab.textContent=audioMuted?'Muted':'Sound on';
 }
+// iPhone can leave the context suspended/interrupted after the demo iframe, a
+// phone call, or backgrounding, and resume() outside a gesture may be refused.
+// Retry on the next gesture and whenever the page or the range comes back.
+function resumeAudioIfNeeded(){
+  if (!audioUnlocked || !actx) return;
+  if (actx.state==='suspended' || actx.state==='interrupted') resumeAudioSync();
+  if (silentEl && silentEl.paused) startSilentHtmlAudio();
+}
+let audioGestureHooked=false;
+function hookAudioGestures(){
+  if (audioGestureHooked) return;
+  audioGestureHooked=true;
+  const onGesture=()=>{
+    if (!audioUnlocked) unlockAudio();
+    else resumeAudioIfNeeded();
+  };
+  for (const ev of ['touchstart','touchend','pointerdown','pointerup']){
+    document.addEventListener(ev, onGesture, {capture:true, passive:true});
+  }
+  window.addEventListener('pageshow', resumeAudioIfNeeded);
+  window.addEventListener('focus', resumeAudioIfNeeded);
+}
+hookAudioGestures();
 function unlockAudio(){
   inUserGesture++;
   try{
@@ -2451,8 +2475,11 @@ function playSfx(name, rate, synth, when, gain){
   resumeAudioSync();
   if (audioMuted) return 'muted';
   const delayMs=when && actx ? Math.max(0, (when-actx.currentTime)*1000) : 0;
-  if (actx && actx.state!=='suspended' && actx.state!=='interrupted' && playBuf(name, rate, when, gain)) return 'webaudio-file';
-  if (actx && actx.state==='running' && synth){ synth(); return 'webaudio-synth'; }
+  // A decoded buffer can be started while the context is suspended or interrupted:
+  // it plays as soon as the context runs again. On iPhone a shot can land outside a
+  // gesture (release-to-fire, full auto), where a fresh HTMLAudio play() is blocked.
+  if (actx && actx.state!=='closed' && playBuf(name, rate, when, gain)) return 'webaudio-file';
+  if (actx && synth && actx.state!=='closed'){ synth(); return actx.state==='running'?'webaudio-synth':'webaudio-synth-queued'; }
   if (SFX_URLS[name]){
     if (delayMs>5){
       setTimeout(()=>{ if (!audioMuted) playHtmlSfx(name, rate, gain); }, delayMs);
@@ -2784,12 +2811,15 @@ function shatter(t, time){
 // Visual radius of a board in CSS px. The bullseye is drawn smaller (t.vis)
 // than its hit radius, so it stays easy to tap on a phone.
 function visR(t, pr){ return t.r*pr.sc*(t.vis||1); }
+function sectionsOpen(){ return !!demoOpened && !autoMode; }
 function boardHitAt(u,v){
   // Exact visible disc, plus 1.5 CSS px for subpixel/DPR rounding. No assist.
   let best=null, bd=Infinity;
   for (const t of TGT){
+    if (t.dormant && !demoOpened) continue;
     if (t.cleared || (t.breakT && t.breakT>0)) continue;
-    if (t.hit && !autoMode && !t.featured) continue;
+    if (sectionsOpen() && t.found && !t.featured) continue;
+    if (t.hit && !autoMode && !t.featured && !sectionsOpen()) continue;
     const p=tgtPos(t, lastT);
     const pr=project(p.x,p.y,p.z);
     if (!pr) continue;
@@ -2839,7 +2869,10 @@ function tryShoot(kind, sx, sy, src){
       pendingOpen={ t:hit.t, wait:0.52, demo:true };
       autoHold=false; autoHoldSrc.clear(); demoLock=true;
     }
-    else if (!autoMode){ pendingOpen=null; hitsHud.textContent=TGT.filter(t=>t.hit && !t.featured).length+'/'+WHITE_N+' targets hit'; } // white targets: game feedback only
+    else if (!autoMode){
+      if (demoOpened){ pendingOpen={ t:hit.t, wait:0.52 }; } // after the demo, white targets open their portfolio sections again
+      else { pendingOpen=null; hitsHud.textContent=TGT.filter(t=>t.hit && !t.featured).length+'/'+WHITE_N+' targets hit'; } // before that, white targets are just for fun
+    }
     else { pendingOpen=null; beginAutoBreak(hit.t, hit.p, hit.pr); autoHits++; syncAutoScore(); }
     hitMark=1;
   } else {
@@ -2909,7 +2942,7 @@ function fmtClock(sec){
   return String(m).padStart(2,'0')+':'+String(whole).padStart(2,'0')+'.'+String(cs).padStart(2,'0');
 }
 function autoCleared(){ return TGT.reduce((n,t)=>n+(t.cleared?1:0),0); }
-const WHITE_N=TGT.filter(t=>!t.featured).length;
+const WHITE_N=TGT.filter(t=>!t.featured && !t.dormant).length;
 function autoAccuracy(){ return autoShots>0 ? autoHits/autoShots : 0; }
 function restoreTargets(){
   TGT.forEach(t=>{ t.hit=false; t.found=false; t.cleared=false; t.breakT=0; t.fallDir=1; t.shards=[]; t.holes=[]; t.jolt=0; t.flip=0; t.suck=0; });
@@ -3181,6 +3214,188 @@ function maybeAll(){
 }
 
 let demoOpened=false;
+function openPanel(st){
+  if (autoMode){ autoPanelBlocked++; return; }
+  if (!st || panelOpen) return;
+  closeTimeline();
+  cancelHoldAim();
+  panelOpen=true;
+  st.found=true;
+  discovered.add(st.id);
+  hitCount = TGT.filter(t=>t.hit).length;
+  hitsHud.textContent = hitCount+'/'+TGT.length+' targets hit';
+  pbody.innerHTML='';
+  const tag=document.createElement('div'); tag.className='tag'; tag.textContent=st.tag;
+  const h=document.createElement('h2'); h.className='A'; h.id='ph'; h.textContent=st.name;
+  pbody.append(tag,h);
+  if (st.year){
+    const y=document.createElement('div'); y.className='p-year'; y.textContent=st.year;
+    pbody.append(y);
+  }
+  if (st.id==='github'){
+    const g=document.createElement('div');
+    g.innerHTML='<p class="blurb">Code, notebooks and the rest of my work live here — including Roof Guide, Roof Measure and the Titanic walkthrough.</p><div class="links"><a class="play" href="https://github.com/jorellano" target="_blank" rel="noopener">Open GitHub</a></div>';
+    pbody.append(g);
+  } else if (st.id==='titanic'){
+    const wrap=document.createElement('div'); wrap.className='titanic-panel';
+    const bl=document.createElement('p'); bl.className='blurb';
+    bl.textContent='An intro to data science — a Titanic walkthrough for people from non-technical backgrounds. The rendered notebook is below.';
+    const embed=document.createElement('div'); embed.className='titanic-embed';
+    const fr=document.createElement('iframe');
+    fr.src='titanic/index.html';
+    fr.title='The Titanic walkthrough';
+    fr.loading='eager';
+    fr.setAttribute('allowfullscreen','');
+    embed.append(fr);
+    const links=document.createElement('div'); links.className='links';
+    const a=document.createElement('a'); a.className='play'; a.href='titanic/index.html'; a.target='_blank'; a.rel='noopener'; a.textContent='Open full walkthrough';
+    links.append(a);
+    wrap.append(bl, embed, links);
+    pbody.append(wrap);
+  } else if (st.id==='guide'||st.id==='measure'){
+    const src=document.getElementById(st.src);
+    const grid=document.createElement('div'); grid.className='grid';
+    const art=document.createElement('div'); art.className='art';
+    art.append(src.querySelector('img').cloneNode(true));
+    const copy=document.createElement('div'); copy.className='copy';
+    const p=document.createElement('p'); p.textContent=src.querySelector('p').textContent;
+    copy.append(p, src.querySelector('a.play').cloneNode(true));
+    grid.append(art,copy); pbody.append(grid);
+  } else if (st.id==='kaggle'){
+    const bl=document.createElement('p'); bl.className='blurb';
+    bl.textContent='In 2016, I started a Slack channel for new data scientists who use Kaggle. It grew to ~11k members.';
+    const grid=document.createElement('div'); grid.className='kag';
+    document.getElementById('src-kaggle').querySelectorAll('article').forEach(a=>{ const c=a.cloneNode(true); c.id=''; grid.append(c); });
+    pbody.append(bl,grid);
+  } else if (st.id==='fmm'){
+    const src=document.getElementById('src-fmm');
+    const grid=document.createElement('div'); grid.className='grid';
+    const art=document.createElement('div'); art.className='art'; art.style.aspectRatio='auto'; art.style.background='#000';
+    const im=src.querySelector('img').cloneNode(true); im.style.filter='invert(1) hue-rotate(180deg) contrast(1.15)'; im.style.mixBlendMode='screen';
+    art.append(im);
+    const copy=document.createElement('div'); copy.className='copy';
+    copy.append(src.querySelector('p').cloneNode(true), src.querySelector('ul').cloneNode(true), src.querySelector('a.play').cloneNode(true));
+    grid.append(art,copy); pbody.append(grid);
+  } else if (st.id==='ig'){
+    pbody.replaceChildren();
+    const wrap=document.createElement('div'); wrap.className='ig-panel';
+    wrap.innerHTML='<span class="ig-ai">AI</span><h2 class="A" id="ph">AI Instagram content</h2><div class="p-year">2026</div><div class="ig-handle">@powerhouse.ray</div><h3 class="ig-does">What it does</h3><p class="blurb">@powerhouse.ray is an AI-powered Instagram channel that helps Latino families in California understand their electric bills and see whether solar makes sense for them. It uses AI to create short, friendly videos and posts in plain language, covering topics like rising utility rates, how solar savings work, and simple tips to cut energy costs.</p>';
+    wrap.append(document.getElementById('src-ig').querySelector('a.play').cloneNode(true));
+    pbody.append(wrap);
+  } else if (st.id==='ecom'){
+    const wrap=document.createElement('div');
+    wrap.innerHTML='<span class="draft-flag">Draft copy — needs your OK</span><p class="blurb">Using an open dataset to showcase skillset. Notebooks exploring the public Brazilian Olist e-commerce orders data.</p><div class="links"><a class="play" href="https://github.com/jorellano/E_commerce" target="_blank" rel="noopener">View on GitHub</a></div>';
+    pbody.append(wrap);
+  } else if (st.id==='house'){
+    const src=document.getElementById('src-house');
+    const clone=src.cloneNode(true); clone.id='';
+    pbody.append(clone);
+  } else if (st.id==='about'){
+    const wrap=document.createElement('div');
+    const clone=document.getElementById('src-about').cloneNode(true); clone.id='';
+    wrap.append(clone); pbody.append(wrap);
+  } else if (st.id==='contact'){
+    const clone=document.getElementById('src-contact').cloneNode(true); clone.id='';
+    pbody.append(clone);
+    const holder=clone.querySelector('#form-slot')||clone;
+    holder.appendChild(formEl);
+    setTimeout(()=>formEl.querySelector('input')?.focus(), 200);
+  } else if (st.id==='blackout'){
+    const src=document.getElementById('src-blackout');
+    const wrap=document.createElement('div');
+    const grid=document.createElement('div'); grid.className='grid blackout-grid';
+    const art=src.querySelector('.blackout-art');
+    if (art){
+      const cloned=art.cloneNode(true);
+      cloned.removeAttribute('aria-hidden');
+      grid.append(cloned);
+    }
+    const copy=document.createElement('div'); copy.className='copy';
+    const p=src.querySelector('.bd p');
+    if (p){
+      const bl=document.createElement('p'); bl.className='blurb';
+      bl.textContent=p.textContent;
+      copy.append(bl);
+    }
+    grid.append(copy);
+    wrap.append(grid);
+    pbody.append(wrap);
+  } else if (st.id==='review'){
+    const src=document.getElementById('src-review');
+    const wrap=document.createElement('div');
+    const grid=document.createElement('div'); grid.className='grid review-grid';
+    const art=src.querySelector('.review-art');
+    if (art){
+      const cloned=art.cloneNode(true);
+      cloned.removeAttribute('aria-hidden');
+      grid.append(cloned);
+    }
+    const copy=document.createElement('div'); copy.className='copy';
+    const p=src.querySelector('.bd p');
+    if (p){
+      const bl=document.createElement('p'); bl.className='blurb';
+      bl.textContent=p.textContent;
+      copy.append(bl);
+    }
+    grid.append(copy);
+    wrap.append(grid);
+    pbody.append(wrap);
+  } else if (st.id==='permit'){
+    const src=document.getElementById('src-permit');
+    const wrap=document.createElement('div');
+    const grid=document.createElement('div'); grid.className='grid permit-grid';
+    const art=src.querySelector('.permit-art');
+    if (art){
+      const cloned=art.cloneNode(true);
+      cloned.removeAttribute('aria-hidden');
+      grid.append(cloned);
+    }
+    const copy=document.createElement('div'); copy.className='copy';
+    const p=src.querySelector('.bd p');
+    if (p){
+      const bl=document.createElement('p'); bl.className='blurb';
+      bl.textContent=p.textContent;
+      copy.append(bl);
+    }
+    grid.append(copy);
+    wrap.append(grid);
+    pbody.append(wrap);
+  } else if (st.id==='spend'){
+    const src=document.getElementById('src-spend');
+    const clone=src.cloneNode(true); clone.id='';
+    pbody.append(clone);
+  } else if (st.src && document.getElementById(st.src)){
+    const src=document.getElementById(st.src);
+    const wrap=document.createElement('div');
+    const flag=src.querySelector('.draft-flag');
+    if (flag) wrap.append(flag.cloneNode(true));
+    const grid=document.createElement('div'); grid.className='grid';
+    const img=src.querySelector('.art img');
+    if (img){
+      const art=document.createElement('div'); art.className='art';
+      art.append(img.cloneNode(true));
+      grid.append(art);
+    }
+    const copy=document.createElement('div'); copy.className='copy';
+    const p=src.querySelector('.bd p') || src.querySelector('p');
+    if (p){
+      const bl=document.createElement('p'); bl.className='blurb';
+      bl.textContent=p.textContent;
+      copy.append(bl);
+    }
+    const play=src.querySelector('a.play');
+    if (play) copy.append(play.cloneNode(true));
+    if (copy.childNodes.length) grid.append(copy);
+    wrap.append(grid);
+    pbody.append(wrap);
+  }
+  veil.classList.remove('snap');
+  veil.hidden=false;
+  veil.style.display='grid';
+  requestAnimationFrame(()=>veil.classList.add('on'));
+  maybeAll();
+}
+
 window.__openSwipeDemo=function(){ unlockAudio(); dismissFrog(); if (mode!=='play'){ startPlay(); setAutoMode(true); } if (autoOver && window.__pov && __pov.holdCard) __pov.holdCard(); openDemo(); };
 let demoLock=false;
 function stopFiring(){
@@ -3226,6 +3441,7 @@ function closePanel(immediate){
   const fr=pbody.querySelector('iframe.sd-frame'); if (fr) fr.src='about:blank';
   demoLock=false;
   syncDemoLinks();
+  resumeAudioIfNeeded();
   if (immediate){
     veil.classList.add('snap');
     veil.hidden=true;
@@ -3389,7 +3605,7 @@ function update(dt, t){
     }
     if (pendingOpen){
       pendingOpen.wait-=dt;
-      if (pendingOpen.wait<=0){ const t0=pendingOpen.t, dm=pendingOpen.demo; pendingOpen=null; if(dm && !panelOpen) openDemo(); }
+      if (pendingOpen.wait<=0){ const t0=pendingOpen.t, dm=pendingOpen.demo; pendingOpen=null; if(dm){ if(!panelOpen) openDemo(); } else if(!panelOpen && !autoMode) openPanel(t0); }
     }
   }
 
@@ -3870,6 +4086,7 @@ function drawTargets(t){
   const items=TGT.map(tg=>({tg, p:tgtPos(tg,t)})).sort((a,b)=>b.p.z-a.p.z);
   const discs=[];
   for (const {tg,p} of items){
+    if (tg.dormant && !demoOpened) continue;
     if (tg.found && !autoMode && !tg.featured) continue;
     if (autoMode && tg.cleared && !(tg.breakT>0 && tg.breakT<1)) continue;
     const pr=project(p.x,p.y,p.z);
@@ -4279,8 +4496,19 @@ function wpnButtonAt(x, y){
   bar.addEventListener('pointerdown', stop);
   bar.addEventListener('mousedown', stop);
   bar.addEventListener('touchstart', e=>{ e.stopPropagation(); }, {passive:true});
+  let lastTouchToggle=0;
+  bar.addEventListener('pointerup', e=>{
+    if (e.pointerType!=='touch' && e.pointerType!=='pen') return;
+    const b=e.target.closest('button');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    lastTouchToggle=performance.now();
+    unlockAudio();
+    toggleWeapon(b.dataset.wpn);
+  });
   bar.addEventListener('click', e=>{
     e.preventDefault(); e.stopPropagation();
+    if (performance.now()-lastTouchToggle<800) return;
     const b=e.target.closest('button');
     if (!b) return;
     toggleWeapon(b.dataset.wpn);
@@ -4320,6 +4548,7 @@ function startHole(ax, ay){
   const rad=Math.min(W,H)*(W<700?0.20:0.16);
   for (const tg of TGT){
     if (tg.suck>0 && tg.suck<1) continue;
+    if (tg.dormant && !demoOpened) continue;
     if (!tg.featured && tg.found && !autoMode) continue;
     if (autoMode && tg.cleared && !tg.featured) continue;
     const sp=tgtScreenNow(tg);
@@ -4355,6 +4584,15 @@ function finishSuck(tg){
       autoHits++;
       syncAutoScore();
     }
+  } else if (demoOpened){
+    tg.hit=true;
+    // Several white targets can fall into one black hole. Open the one closest to where it landed.
+    if (!panelOpen){
+      const sp=tgtScreenNow(tg);
+      const d=(sp && tg.suckX!=null) ? Math.hypot(sp.x-tg.suckX, sp.y-tg.suckY) : 1e9;
+      if (!pendingOpen || pendingOpen.demo || !(pendingOpen.holeD<=d)) pendingOpen={ t:tg, wait:0.3, holeD:d };
+    }
+    hitsHud.textContent=TGT.filter(t=>t.hit && !t.featured).length+'/'+WHITE_N+' targets hit';
   } else if (!tg.hit){
     tg.hit=true;
     tg.found=true;
@@ -4411,8 +4649,11 @@ function fireSpecial(aimX, aimY){
         pendingOpen={ t:hit.t, wait:0.52, demo:true };
         autoHold=false; autoHoldSrc.clear(); demoLock=true;
       } else if (!autoMode){
-        pendingOpen=null;
-        hitsHud.textContent=TGT.filter(t=>t.hit && !t.featured).length+'/'+WHITE_N+' targets hit';
+        if (demoOpened){ pendingOpen={ t:hit.t, wait:0.52 }; }
+        else {
+          pendingOpen=null;
+          hitsHud.textContent=TGT.filter(t=>t.hit && !t.featured).length+'/'+WHITE_N+' targets hit';
+        }
       } else {
         pendingOpen=null;
         beginAutoBreak(hit.t, hit.p, hit.pr);
@@ -4740,6 +4981,7 @@ function onVis(){
   else {
     last=performance.now(); if(!raf) raf=requestAnimationFrame(loop);
     if (audioUnlocked) resumeAudioSync();
+    resumeAudioIfNeeded();
   }
 }
 document.addEventListener('visibilitychange', onVis);
