@@ -2,9 +2,31 @@
   "id": "demo-five-pairs",
   "title": "SwipeDeck Demo",
   "intro_title": "Swipe Yes or No.",
-  "summary": "10 quick agent decisions. Right = Yes, Left = No.",
+  "summary": "12 quick agent decisions, including videos. Right = Yes, Left = No.",
   "owner": "assistant",
   "cards": [
+    {
+      "id": "video-swipe",
+      "label": "Video review — swiping a clip",
+      "note": "Video · A clip is swiped left with the Nope stamp, then the next video comes up.",
+      "image": "./images/11-video-swipe.gif",
+      "video": true,
+      "tags": [
+        "video",
+        "swipe"
+      ]
+    },
+    {
+      "id": "video-review",
+      "label": "Video review — clip playing",
+      "note": "Video · A review card plays a short clip before the next decision.",
+      "image": "./images/12-video-review.gif",
+      "video": true,
+      "tags": [
+        "video",
+        "review"
+      ]
+    },
     {
       "id": "outfit-white",
       "label": "Social Media Character — White Polo",

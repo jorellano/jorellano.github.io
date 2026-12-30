@@ -30,6 +30,7 @@
   .card.dragging{transition:none}
   .card-media{position:relative;flex:1;min-height:0;background:var(--soft);display:flex;align-items:center;justify-content:center;overflow:hidden}
   .card img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+  .video-badge{position:absolute;bottom:10px;left:10px;z-index:6;padding:4px 8px;border-radius:999px;background:rgba(8,10,14,.78);color:#fff;font-size:11px;font-weight:700;letter-spacing:.14em;pointer-events:none}
   .card-text-only{padding:32px 26px;text-align:left;width:100%;display:flex;flex-direction:column;justify-content:center;gap:14px}
   .card-text-only h2{margin:0;font-family:var(--serif);font-size:30px;line-height:1.15;font-weight:500;letter-spacing:-0.015em;color:var(--ink)}
   .card-text-only p{margin:0;font-size:17px;line-height:1.5;color:var(--ink2)}
@@ -90,9 +91,9 @@
   <div id="stage">
     <div id="introScreen" class="screen show">
       <h2 id="introTitle">Swipe Yes or No.</h2>
-      <p id="introSummary">10 quick agent decisions. Right = Yes, Left = No.</p>
+      <p id="introSummary">12 quick agent decisions, including videos. Right = Yes, Left = No.</p>
       <div class="actions" style="margin-top:auto">
-        <button type="button" class="btn btn-primary" id="startBtn">Start swiping (10 cards)</button>
+        <button type="button" class="btn btn-primary" id="startBtn">Start swiping (12 cards)</button>
       </div>
     </div>
 
@@ -150,7 +151,7 @@
     el.className = "card" + (isBack ? " back" : "");
     el.innerHTML =
       '<div class="badge yes">YES</div><div class="badge no">NO</div><div class="badge skip">SKIP</div>' +
-      '<div class="card-media"><img src="' + escapeHtml(card.image) + '" alt="' + escapeHtml(card.label) + '"></div>' +
+      '<div class="card-media"><img src="' + escapeHtml(card.image) + '" alt="' + escapeHtml(card.label) + '">' + (card.video ? '<span class="video-badge">VIDEO</span>' : '') + '</div>' +
       '<div id="lab"><b>' + escapeHtml(card.label) + '</b><span>' + escapeHtml(card.note || "") + '</span></div>';
     if(!isBack) attachDrag(el);
     return el;
