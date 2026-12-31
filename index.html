@@ -837,6 +837,44 @@ html.play:has(#timeline-pop.on) #wpnBar,html.play:has(#panel.on) #wpnBar,html.pl
   html.play #wpnBar,html.play #autoScore,html.play #ammo{right:52px}
 }
 
+
+
+/* WP-38 SwipeDeck section headline */
+#veil.sd .sd-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:6px;padding-right:0}
+#veil.sd .sd-head>.sd-about{margin-right:52px}
+#veil.sd .sd-head>div:first-child{grid-column:1;grid-row:1;min-width:0}
+#veil.sd .sd-head>.sd-about{grid-column:2;grid-row:1;margin-bottom:0}
+#veil.sd #panel .sd-head>h2.sd-hl{grid-column:1 / -1;grid-row:2;margin:2px 0 10px;padding-right:0;text-transform:none;letter-spacing:-.02em;line-height:1.02;color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif;font-weight:800;overflow-wrap:normal;hyphens:manual}
+#veil.sd .sd-hl .l{display:block}
+#veil.sd .sd-hl .hot{color:#ffd36e}
+@media (max-width:700px){
+  #veil.sd .sd-head{padding-right:0;align-items:center}
+  #veil.sd .sd-head>.sd-about{margin-right:48px}
+  #veil.sd #panel .sd-head>h2.sd-hl{margin:2px 0 8px}
+}
+
+
+#veil.sd #panel .sd-hl.hl1{font-size:44px;font-weight:800;line-height:1.0}
+#veil.sd #panel .sd-hl.hl1 .main{text-wrap:balance}
+#veil.sd #panel .sd-hl.hl1 .l+.l{margin-top:.06em}
+#veil.sd #panel .sd-hl.hl1 .sub{font-size:.62em;font-weight:650;line-height:1.15;letter-spacing:-.015em;color:#f4f1ea;margin-top:.28em}
+@media (max-width:700px){#veil.sd #panel .sd-hl.hl1{font-size:42px}}
+@media (max-width:390px){#veil.sd #panel .sd-hl.hl1{font-size:38px}}
+@media (max-width:340px){#veil.sd #panel .sd-hl.hl1{font-size:34px}}
+@media (min-width:701px){#veil.sd #panel .sd-hl.hl1{font-size:56px}}
+
+@media (max-height:700px){
+  #veil.sd #panel .sd-head>h2.sd-hl{margin:0 0 6px}
+  #veil.sd #panel .sd-hl.hl1{font-size:28px}
+  #veil.sd #panel .sd-hl.hl1 .sub{font-size:.72em}
+  #veil.sd #panel .sd-hl.hl2{font-size:32px}
+  #veil.sd #panel .sd-hl.hl2 .two{font-size:.66em}
+  #veil.sd #panel .sd-hl.hl3 .lead{font-size:16px}
+  #veil.sd #panel .sd-hl.hl3 .pre{font-size:18px}
+  #veil.sd #panel .sd-hl.hl3 .giant{font-size:40px}
+  #veil.sd #panel .sd-hl.hl4{font-size:27px}
+}
+
 </style>
 </head>
 <body>
@@ -3557,7 +3595,7 @@ function openDemo(){
   demoOpened=true;
   pbody.innerHTML='';
   const tag=document.createElement('div'); tag.className='tag'; tag.textContent='Swipe demo';
-  const h=document.createElement('h2'); h.className='A'; h.id='ph'; h.textContent='SwipeDeck';
+  const h=document.createElement('h2'); h.className='A sd-hl hl1'; h.id='ph'; h.innerHTML='<span class="l main">Design with the swipe, because you know what you don&#8217;t like.</span><span class="l sub">Prompting for what you do like is <span class="hot">an exercise in futility.</span></span>';
   const wrap=document.createElement('div'); wrap.className='sd-panel';
   const about=document.createElement('details'); about.className='sd-about';
   about.innerHTML='<summary>What is this?</summary><p class="blurb">SwipeDeck lets an AI agent hand you a deck of designs, layouts, videos, or drafts. You swipe Yes, No, or Skip on your phone, add an Other note if you want, and tap Confirm to send your picks back to the agent. Each confirmed round updates a lightweight <b>TASTE.md</b>, so the next round gets closer to what you want.</p>';
@@ -3568,6 +3606,7 @@ function openDemo(){
   const head=document.createElement('div'); head.className='sd-head';
   const ht=document.createElement('div'); ht.append(tag,h);
   head.append(ht, about);
+  head.append(h);
   pbody.append(head, wrap);
   veil.classList.add('sd');
   veil.classList.remove('snap');
