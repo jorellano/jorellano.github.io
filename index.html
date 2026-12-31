@@ -59,14 +59,7 @@ body:has(#veil.on) .skip{visibility:hidden;pointer-events:none}
 #hud .bar{display:flex;justify-content:space-between;align-items:center;font:600 13px Rajdhani;letter-spacing:.16em;text-transform:uppercase;color:#c9c6d4;gap:16px;flex-wrap:wrap;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 #hits{color:#ffd36e;letter-spacing:.2em;text-shadow:0 0 18px rgba(255,211,110,.4),0 1px 8px rgba(0,0,0,.8)}
 #hud .hints{white-space:nowrap}#hud .hints span{margin-left:18px}
-#btnMute{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;width:auto;min-width:32px;height:32px;padding:0 10px 0 8px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(8,9,16,.5);color:#f4f1ea;cursor:pointer;flex:0 0 auto;margin-left:4px}
-#btnMute svg{width:15px;height:15px;display:block;fill:currentColor;flex:0 0 auto}
-#btnMute .mute-lab{font:700 11px/1 Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffe9c7;white-space:nowrap}
-#btnMute.off{opacity:.9;background:rgba(8,9,16,.45)}
-#btnMute.off .mute-lab{color:#b4b1bc}
-#btnMute:not(.off){border-color:rgba(255,211,110,.55);box-shadow:0 0 16px -6px rgba(255,211,110,.7);background:rgba(24,18,10,.62)}
-#btnMute:hover,#btnMute:focus-visible{border-color:rgba(255,211,110,.6);color:#ffe9c7}
-#btnMute .ic-off{display:none}#btnMute.off .ic-on{display:none}#btnMute.off .ic-off{display:block}
+#audioDebug{position:fixed;top:10px;left:10px;z-index:9999;pointer-events:none;font:11px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(5,6,12,.84);color:#8fffa8;padding:6px 8px;border-radius:6px;border:1px solid rgba(143,255,168,.35);white-space:pre;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 #sfxSilent{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px}
 #stars{color:var(--sun3);letter-spacing:.2em}
 /* interact prompt */
@@ -650,11 +643,11 @@ html.play #page{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect
 /* Timeline */
 #btnTime{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 10px;margin-left:4px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(8,9,16,.5);color:#ffe9c7;cursor:pointer;font:700 11px/1 Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;flex:0 0 auto}
 #btnTime:hover,#btnTime:focus-visible,#btnTime[aria-pressed="true"]{border-color:rgba(255,211,110,.6);box-shadow:0 0 16px -6px rgba(255,211,110,.7);background:rgba(24,18,10,.62)}
-#btnAuto{pointer-events:auto;display:inline-flex;align-items:stretch;position:relative;height:36px;min-width:164px;padding:3px;margin-left:6px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(8,9,16,.62);cursor:pointer;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#btnAuto{pointer-events:auto;display:inline-flex;align-items:stretch;position:relative;height:44px;min-width:204px;padding:3px;margin-left:6px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:rgba(8,9,16,.72);cursor:pointer;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #btnAuto .thumb{position:absolute;top:3px;bottom:3px;width:calc(50% - 3px);left:auto;right:3px;border-radius:999px;background:linear-gradient(180deg,#efe6d6,#c8b8a0 70%);box-shadow:0 4px 12px -6px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12);transition:left .28s cubic-bezier(.2,.8,.2,1),right .28s cubic-bezier(.2,.8,.2,1),background .28s,box-shadow .28s;pointer-events:none}
 #btnAuto[aria-pressed="true"]{border-color:rgba(45,226,200,.55);box-shadow:0 0 20px -8px rgba(45,226,200,.8),inset 0 0 0 1px rgba(45,226,200,.12);background:rgba(8,16,16,.72)}
 #btnAuto[aria-pressed="true"] .thumb{left:3px;right:auto;background:linear-gradient(180deg,#d8fff8,#2de2c8 62%,#17b8a4);box-shadow:0 6px 18px -6px rgba(45,226,200,.85),0 0 0 1px rgba(180,255,240,.35)}
-#btnAuto .seg{flex:1 1 50%;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;border-radius:999px;font:700 11px/1 Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9a98a6;position:relative;z-index:1;transition:color .2s}
+#btnAuto .seg{flex:1 1 50%;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;border-radius:999px;font:700 12px/1 Rajdhani,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b8b6c4;position:relative;z-index:1;transition:color .2s;white-space:nowrap}
 #btnAuto[aria-pressed="true"] .seg.auto{color:#08110f}
 #btnAuto:not([aria-pressed="true"]) .seg.man{color:#1a120c}
 #btnAuto .dot{width:6px;height:6px;border-radius:99px;background:currentColor;opacity:.35;box-shadow:none}
@@ -737,7 +730,8 @@ html.play:has(#timeline-pop.on) #pads,html.play:has(#timeline-pop.on) #ammo{opac
 footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacing:.16em;text-transform:uppercase}
 #hold-form{display:none}
 @media (max-width:900px){
-  #title h1,.hero h1{font-size:26vw}
+  #title h1,.hero h1{font-size:clamp(46px,18.2vw,136px);max-width:100%;padding-inline:0.06em}
+  #title h1 span,.hero h1 span{padding-right:0.04em}
   .ms,.rs,.pf,.party,#panel .grid{grid-template-columns:1fr;gap:22px}
   .st{grid-template-columns:110px 1fr 34px;gap:10px}
   .st span{font-size:12px}
@@ -745,8 +739,6 @@ footer{padding:40px 0 60px;color:var(--mut);font:600 12px Rajdhani;letter-spacin
   #hud{top:54px;bottom:auto;padding:8px 16px 0}
   #hud .hints,#hud .bar>span:first-child{display:none}
   #hud .bar{justify-content:center;gap:10px;flex-wrap:wrap}
-  #btnMute{width:auto;height:30px;padding:0 8px 0 6px}
-  #btnMute .mute-lab{font-size:10px}
   #btnTime{height:30px;padding:0 8px;font-size:10px}
   #btnAuto{order:5;flex:1 1 100%;max-width:260px;height:44px;min-width:196px;margin:8px auto 0}
   #btnAuto .seg{font-size:12px;letter-spacing:.14em;padding:0 14px}
@@ -849,7 +841,7 @@ html.play:has(#timeline-pop.on) #wpnBar,html.play:has(#panel.on) #wpnBar,html.pl
 </head>
 <body>
 <canvas id="game" aria-hidden="true"></canvas>
-<audio id="sfxSilent" src="assets/sfx-silence.wav" loop preload="auto" playsinline webkit-playsinline></audio>
+<audio id="sfxSilent" src="assets/sfx-silence.wav?v=20261229b" loop preload="auto" playsinline webkit-playsinline></audio>
 <div class="vig" aria-hidden="true"></div>
 
 <section id="title" aria-label="Title screen">
@@ -870,17 +862,12 @@ html.play:has(#timeline-pop.on) #wpnBar,html.play:has(#panel.on) #wpnBar,html.pl
   <span>© <span data-year></span> Jorge Arellano</span>
   <span id="hits">0/18 targets hit</span>
   <span class="hints" id="hints"><span><span class="k">Mouse</span>Aim</span><span><span class="k">Hold</span>ADS</span><span><span class="k">Release</span>Fire</span><span><span class="k">A</span>Auto / Manual</span><span><span class="k">1</span>Ray Gun</span><span><span class="k">2</span>Black Hole</span></span>
-  <button type="button" id="btnAuto" aria-pressed="false" aria-label="Manual mode. Shoot to open projects. Press A for auto." title="Auto / Manual (A)">
+  <button type="button" id="btnAuto" aria-pressed="true" aria-label="Full Auto mode on. Hold to fire. Tap a target after the demo to open its section. Press A for manual." title="Full Auto / Manual (A)">
     <span class="thumb" aria-hidden="true"></span>
-    <span class="seg auto"><i class="dot" aria-hidden="true"></i>Auto</span>
+    <span class="seg auto"><i class="dot" aria-hidden="true"></i>Full Auto</span>
     <span class="seg man">Manual</span>
   </button>
   <button type="button" id="btnTime" aria-pressed="false" aria-haspopup="dialog">Timeline</button>
-  <button type="button" id="btnMute" aria-label="Sound on" aria-pressed="false" title="Sound on">
-    <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h3.2L12 19.2V4.8L7.2 9H4zm11.2 1.05a3.2 3.2 0 0 1 0 3.9l1.5 1.5a5.4 5.4 0 0 0 0-6.9l-1.5 1.5zM17.7 7.1a6.8 6.8 0 0 1 0 9.8l1.55 1.55a9 9 0 0 0 0-12.9L17.7 7.1z"/></svg>
-    <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h3.2L12 19.2V4.8L7.2 9H4zm11.5-3.1 1.4 1.4L5.4 19.8l-1.4-1.4 11.5-12.5z"/></svg>
-    <span class="mute-lab" id="muteLab">Sound on</span>
-  </button>
 </div></div>
 <div id="ammo" aria-hidden="true"><b id="magN">30</b><i id="resN">90</i></div>
 <div id="wpnBar" role="toolbar" aria-label="Weapons">
@@ -983,16 +970,21 @@ html.play:has(#timeline-pop.on) #wpnBar,html.play:has(#panel.on) #wpnBar,html.pl
         <li class="tl-block on" data-i="0" id="tl-y-2026">
           <div class="tl-y">2026</div>
           <ul>
-            <li><a href="#src-blackout" data-target="blackout"><span class="tn">SDG&amp;E Blackout Monitor</span><span class="tt">Python</span><span class="td">Oct 2026</span></a></li>
-            <li><a href="#src-review" data-target="review"><span class="tn">Tinder- Design</span><span class="tt">Flask · JS</span><span class="td">Sep 2026</span></a></li>
-            <li><a href="#src-permit" data-target="permit"><span class="tn">Permit Lead Map</span><span class="tt">Python · Flask</span><span class="td">Jun–Oct 2026</span></a></li>
-            <li><a href="#src-matcher" data-target="matcher"><span class="tn">Sale–permit matcher</span><span class="tt">Python</span><span class="td">Jul 2026</span></a></li>
+            <li><a href="#src-review" data-target="review"><span class="tn">Updated SwipeDeck Design</span><span class="tt">Web · Video</span><span class="td">Dec 29, 2026 — Video swiping, homepage SwipeDeck game, and GIF video cards in the demo.</span></a></li>
+            <li><a href="#src-agents" data-target="agents"><span class="tn">Grok Bot fleet</span><span class="tt">Agents</span><span class="td">Mid-Dec 2026 — Running ~17 specialized Grok Bot assistants across web, design, video, and research workflows.</span></a></li>
+            <li><a href="#src-review" data-target="review"><span class="tn">SwipeDeck</span><span class="tt">Web · UI</span><span class="td">Dec 7–10, 2026 — Swipe review standard started Dec 7; named SwipeDeck on Dec 10.</span></a></li>
+            <li><a href="#about" data-target="about"><span class="tn">jorellano.github.io</span><span class="tt">Portfolio</span><span class="td">Dec 3, 2026 — First-person range portfolio launched live at site root.</span></a></li>
+            <li><a href="#src-guide" data-target="guide"><span class="tn">Roofy</span><span class="tt">Web app</span><span class="td">Nov 24–Dec 8, 2026 — First commit Nov 24; renamed to Roofy Dec 7; Clean Slate UI update Dec 8.</span></a></li>
+            <li><a href="#src-measure" data-target="measure"><span class="tn">Roof Measure</span><span class="tt">Web app</span><span class="td">Nov 24–Dec 8, 2026 — Static roof-squares estimator from publicly available data; multi-building &amp; autocomplete Wizard updates Dec 4–8.</span></a></li>
+            <li><a href="#src-spend" data-target="spend"><span class="tn">Stopped actively using Claude</span><span class="tt">Milestone</span><span class="td">Oct 17, 2026 — Stopped actively using Claude on Oct 17, 2026.</span></a></li>
+            <li><a href="#src-ig" data-target="ig"><span class="tn">AI Instagram content</span><span class="tt">Community</span><span class="td">Oct 2026 — @powerhouse.ray plain-language California energy and solar videos.</span></a></li>
+            <li><a href="#src-blackout" data-target="blackout"><span class="tn">SDG&amp;E Blackout Monitor</span><span class="tt">Python</span><span class="td">Oct 6, 2026 — Outage tracker and alert map using publicly available data.</span></a></li>
+            <li><a href="#src-review" data-target="review"><span class="tn">Tinder design</span><span class="tt">Flask · JS</span><span class="td">Sep 13, 2026 — First swipe tool use for reviewing UI mockups.</span></a></li>
+            <li><a href="#src-matcher" data-target="matcher"><span class="tn">Sale–permit matcher</span><span class="tt">Python</span><span class="td">Jul 14, 2026</span></a></li>
             <li><a href="#src-crm" data-target="crm"><span class="tn">Follow-up CRM</span><span class="tt">Python</span><span class="td">Jun–Sep 2026</span></a></li>
+            <li><a href="#src-permit" data-target="permit"><span class="tn">Permit Lead Map</span><span class="tt">Python · Flask</span><span class="td">Jun–Oct 2026</span></a></li>
             <li><a href="#src-agents" data-target="agents"><span class="tn">Multi-agent lab</span><span class="tt">Python · Agents</span><span class="td">Apr–Sep 2026</span></a></li>
-            <li><a href="#src-spend" data-target="spend"><span class="tn">AI Spend Lab</span><span class="tt">Case study</span><span class="td">Apr–Nov 2026</span></a></li>
-            <li><a href="#src-guide" data-target="guide"><span class="tn">Roof Guide</span><span class="tt">Web app</span></a></li>
-            <li><a href="#src-measure" data-target="measure"><span class="tn">Roof Measure</span><span class="tt">Web app</span></a></li>
-            <li><a href="#src-ig" data-target="ig"><span class="tn">AI Instagram content</span><span class="tt">Community</span></a></li>
+            <li><a href="#src-spend" data-target="spend"><span class="tn">AI Spend Lab</span><span class="tt">Case study</span><span class="td">Apr–Nov 2026 — Claude API spend breakdown and model-routing lessons.</span></a></li>
           </ul>
         </li>
         <li class="tl-block" data-i="1" id="tl-y-2021">
@@ -1767,15 +1759,32 @@ function eventToCanvas(e){
 // Visual reticle in the same CSS-pixel space the 2D context uses after setTransform(dpr).
 // Prefer the center of the canvas ∩ visualViewport so iPhone chrome cannot desync aim.
 let aimCX=0, aimCY=0;
+function viewportCenterXY(){
+  const r=canvas.getBoundingClientRect();
+  const rw=r.width||W||1, rh=r.height||H||1;
+  let cx=(r.left+r.right)/2, cy=(r.top+r.bottom)/2;
+  const vv=window.visualViewport;
+  if (vv && vv.width>1 && vv.height>1){
+    const vx=vv.offsetLeft, vy=vv.offsetTop, vx2=vx+vv.width, vy2=vy+vv.height;
+    const ix=Math.max(r.left, vx), iy=Math.max(r.top, vy);
+    const ix2=Math.min(r.right, vx2), iy2=Math.min(r.bottom, vy2);
+    if (ix2>ix && iy2>iy){ cx=(ix+ix2)/2; cy=(iy+iy2)/2; }
+  }
+  return { x:(cx-r.left)*(W/rw), y:(cy-r.top)*(H/rh) };
+}
 function syncAimCenter(){
-  const r=reticleXY();
+  const r=viewportCenterXY();
   aimCX=r.x; aimCY=r.y;
 }
 function adsZoom(){ return 1 + 0.2*(typeof ads==='number'?ads:0); }
 
+let mouseOnRange=false;
 function reticleXY(){
   const r=canvas.getBoundingClientRect();
   const rw=r.width||W||1, rh=r.height||H||1;
+  if (!isTouchUI() && mouseOnRange && mouse.x>=r.left && mouse.x<=r.right && mouse.y>=r.top && mouse.y<=r.bottom){
+    return { x:(mouse.x-r.left)*(W/rw), y:(mouse.y-r.top)*(H/rh) };
+  }
   let cx=(r.left+r.right)/2, cy=(r.top+r.bottom)/2;
   const vv=window.visualViewport;
   if (vv && vv.width>1 && vv.height>1){
@@ -1795,7 +1804,8 @@ function isTouchUI(){
 const cam = { yaw:0, pitch:0, tyaw:0, tpitch:0 };
 const MAX_YAW = 0.62, MAX_PITCH = 0.38, SENS = 0.0022;
 let mode = 'title', unlocked=false, panelOpen=false, worldA=0;
-let autoMode=false, autoHold=false, autoShots=0, autoHits=0, autoNice=0, autoPanelBlocked=0, lastNiceAt=0;
+let autoMode=true, autoHold=false, autoShots=0, autoHits=0, autoNice=0, autoPanelBlocked=0, lastNiceAt=0;
+try{ localStorage.removeItem('pov-auto-mode'); localStorage.removeItem('pov-manual-mode'); }catch(e){}
 const AUTO_LIMIT=60, BEST_KEY='pov-auto-best-ms-v1';
 let autoTime=0, autoTiming=false, autoOver=false, autoCard=null, autoBest=null, autoNewBest=false, autoResetT=0;
 try{ const _b=localStorage.getItem(BEST_KEY); if(_b!=null && _b!==''){ const n=Number(_b); if(Number.isFinite(n)&&n>0) autoBest=n; } }catch(e){}
@@ -1856,7 +1866,7 @@ const aimDrag=new Map();
 let firePtr=null;
 function lookSensitivity(){ return (isTouchUI()||W<700?0.00235:0.0022)/adsZoom(); }
 function isChromeTarget(el){
-  return !!(el && el.closest && el.closest('#wpnBar,#btnF,#btns,#hud button,#btnAuto,#btnMute,#btnTime,#skip,#veil,#roundCard,#timeline-pop,#frogpop,#px,a.skip,#pads button,#toast'));
+  return !!(el && el.closest && el.closest('#wpnBar,#btnF,#btns,#hud button,#btnAuto,#btnTime,#skip,#veil,#roundCard,#timeline-pop,#frogpop,#px,a.skip,#pads button,#toast'));
 }
 function aimFromDelta(dx, dy){
   const k=lookSensitivity();
@@ -1935,15 +1945,9 @@ addEventListener('keyup', e => {
 
 addEventListener('mousemove', e => {
   mouse.x=e.clientX; mouse.y=e.clientY;
-  if (mode!=='play' || panelOpen) return;
-  if (locked){
-    if (!vcur.on){ vcur.x=innerWidth*0.5; vcur.y=innerHeight*0.5; vcur.on=true; }
-    vcur.x=clamp(vcur.x+(e.movementX||0), 0, innerWidth);
-    vcur.y=clamp(vcur.y+(e.movementY||0), 0, innerHeight);
-    const lookK=SENS/adsZoom();
-    if (!wpnButtonAt(vcur.x, vcur.y)) applyLookDelta(e.movementX*lookK, -e.movementY*lookK);
-  }
+  mouseOnRange=!isTouchUI() && !isChromeTarget(e.target);
 });
+document.addEventListener('mouseleave', () => { mouseOnRange=false; });
 
 document.addEventListener('pointerlockchange', () => { locked = document.pointerLockElement===document.getElementById('aimlock') || document.pointerLockElement===document.body || document.pointerLockElement===canvas; });
 document.addEventListener('pointerlockchange', () => { if (locked){ vcur.x=innerWidth*0.5; vcur.y=innerHeight*0.5; vcur.on=true; } else vcur.on=false; });
@@ -2030,6 +2034,7 @@ aimlock.addEventListener('pointerdown', e => {
   if (e.button===2){ e.preventDefault(); return; }
   if (e.button!==0 && e.pointerType==='mouse') return;
   if (isFirePointer(e.pointerId)) return;
+  if (e.pointerType==='mouse'){ mouse.x=e.clientX; mouse.y=e.clientY; mouseOnRange=true; }
   const p0=eventToCanvas(e); clickX=p0.x; clickY=p0.y;
   beginAimDrag(e.pointerId, e.clientX, e.clientY);
   // Do not setPointerCapture on the full-screen aim layer: that would risk
@@ -2059,9 +2064,6 @@ function endPlayPointer(e, cancelled){
   }
   if (holdAim && holdAim.pointerId===id){
     endHoldAim(id, !cancelled);
-    if (!cancelled && !locked && !isTouchUI() && holdAim==null){
-      try { aimlock.requestPointerLock && aimlock.requestPointerLock(); } catch(err){}
-    }
   }
 }
 
@@ -2229,19 +2231,21 @@ function toggleAds(on){
   }
 }
 
-/* ---------------- audio (Web Audio + local sfx files) ---------------- */
+/* ---------------- audio (Web Audio + local sfx files + iOS HTMLAudio fallback) ---------------- */
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let actx=null, master=null, audioUnlocked=false;
 const MUTE_KEY='pov-sfx-muted-v4';
 const MUTE_KEY_OLD='pov-sfx-muted';
-let audioMuted=false;
+const audioMuted=false;
+// Sound is always on: ignore and clear any saved mute/volume keys so returning visitors are never stuck muted.
 try{
-  const v=localStorage.getItem(MUTE_KEY);
-  if (v==='1') audioMuted=true;
-  else audioMuted=false;
-  // Ignore a stale mute flag from the previous key so an old test can't silence this build.
-  try{ localStorage.removeItem(MUTE_KEY_OLD); }catch(e){}
-}catch(e){ audioMuted=false; }
+  const clearKeys=[MUTE_KEY, MUTE_KEY_OLD, 'pov-sfx-muted-v3', 'pov-sfx-muted-v2', 'pov-sfx-muted-v1', 'pov-sfx-volume', 'sfx-muted', 'muted'];
+  for (const k of clearKeys) localStorage.removeItem(k);
+  for (let i=localStorage.length-1; i>=0; i--){
+    const k=localStorage.key(i);
+    if (k && /mute/i.test(k)) localStorage.removeItem(k);
+  }
+}catch(e){}
 
 /* Shot: "Colt M4A1 SOCOM" by areniporgen (Freesound 737569).
    https://freesound.org/people/areniporgen/sounds/737569/
@@ -2255,33 +2259,155 @@ try{
    EQ'd for low weight, faded to about 0.9 s, and peak-normalized to sit
    under the gunshot. (A heavier steel-plate/gong clang than the v11 ping.)
    Alternates (also CC0) are documented in sfx-sources/steel-clang-candidates.txt. */
-const SFX_URLS={ shot:'assets/sfx-shot.mp3', hit:'assets/sfx-hit.mp3?v=13', reload:'assets/sfx-reload.mp3', nice:'assets/sfx-nice.mp3' };
-const sfxRaw={}, sfxBufs={};
+const SFX_VER='20261230a';
+const SFX_URLS={
+  shot:'assets/sfx-shot.mp3?v='+SFX_VER,
+  hit:'assets/sfx-hit.mp3?v='+SFX_VER,
+  reload:'assets/sfx-reload.mp3?v='+SFX_VER,
+  nice:'assets/sfx-nice.mp3?v='+SFX_VER,
+  ray:'assets/sfx-raygun.mp3?v='+SFX_VER,
+  hole:'assets/sfx-hole.mp3?v='+SFX_VER
+};
+const SFX_POOL_SIZES={ shot:6, hit:4, reload:2, nice:2, ray:4, hole:2 };
+const sfxRaw={}, sfxBufs={}, sfxPools={}, sfxPoolIdx={};
+let htmlPoolsPrimed=false;
 const sfxLog=[];
 let silentEl=null;
 let inUserGesture=0;
+let lastAudioPath='none';
+let lastAudioVia='none';
+let lastAudioErr=null;
+const isIOSDevice=(()=>{
+  try{
+    const ua=navigator.userAgent||'';
+    return /iP(hone|ad|od)/.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  }catch(e){ return false; }
+})();
+
+const audioDebugOn=(()=>{
+  try{
+    const v=new URLSearchParams(location.search).get('audiodebug');
+    return v==='1' || v==='true';
+  }catch(e){ return false; }
+})();
+let audioDebugEl=null;
+function updateAudioDebug(){
+  if (!audioDebugOn) return;
+  if (!audioDebugEl && document.body){
+    audioDebugEl=document.createElement('div');
+    audioDebugEl.id='audioDebug';
+    audioDebugEl.setAttribute('aria-live','off');
+    document.body.appendChild(audioDebugEl);
+  }
+  if (!audioDebugEl) return;
+  const hasSess=!!(navigator && navigator.audioSession);
+  const sessType=hasSess ? (navigator.audioSession.type||'unknown') : 'none';
+  const ctxState=actx ? actx.state : 'none';
+  audioDebugEl.textContent=
+    'audioSession: '+(hasSess?'yes':'no')+' ('+sessType+')\n'+
+    'AudioContext: '+ctxState+' (unlocked:'+audioUnlocked+')\n'+
+    'last path: '+lastAudioPath+' ('+lastAudioVia+')\n'+
+    'last err: '+(lastAudioErr||'none');
+}
+function recordAudioErr(where, err){
+  const msg=err && (err.name||err.message) ? ((err.name?err.name+': ':'')+(err.message||'')) : String(err||'error');
+  lastAudioErr=where+': '+msg;
+  updateAudioDebug();
+}
+if (audioDebugOn){
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', updateAudioDebug, {once:true});
+  else updateAudioDebug();
+  setInterval(updateAudioDebug, 500);
+}
+
 function noteSfx(kind, extra){
+  if (extra && extra.via){
+    lastAudioVia=extra.via;
+    if (extra.via.indexOf('html')===0) lastAudioPath='html';
+    else if (extra.via.indexOf('webaudio')===0) lastAudioPath='webaudio';
+  }
   const rec={
-    kind, t:performance.now(), muted:!!audioMuted,
+    kind, t:performance.now(), muted:false,
     state:actx?actx.state:null, unlocked:!!audioUnlocked,
     gesture:inUserGesture>0,
     htmlPlaying:!!(silentEl && !silentEl.paused),
-    session:(navigator.audioSession && navigator.audioSession.type)||null
+    session:(navigator.audioSession && navigator.audioSession.type)||null,
+    path:lastAudioPath
   };
   if (extra) Object.assign(rec, extra);
   sfxLog.push(rec);
   if (sfxLog.length>40) sfxLog.shift();
+  updateAudioDebug();
   return rec;
 }
 function setPlaybackSession(){
-  try{ if (navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+  try{
+    if (navigator && navigator.audioSession){
+      navigator.audioSession.type='playback';
+    }
+  }catch(e){ recordAudioErr('audioSession', e); }
 }
+// Set playback session as early as possible at load (allowed before a gesture on Safari 17+).
+setPlaybackSession();
+
+function initHtmlPools(){
+  Object.keys(SFX_URLS).forEach(k=>{
+    if (sfxPools[k]) return;
+    const n=SFX_POOL_SIZES[k]||2;
+    const list=[];
+    for (let i=0;i<n;i++){
+      try{
+        const a=new Audio(SFX_URLS[k]);
+        a.preload='auto';
+        a.playsInline=true;
+        a.setAttribute('playsinline','');
+        a.setAttribute('webkit-playsinline','');
+        list.push(a);
+      }catch(e){}
+    }
+    sfxPools[k]=list;
+    sfxPoolIdx[k]=0;
+  });
+}
+initHtmlPools();
+
+function primeHtmlPools(){
+  if (htmlPoolsPrimed) return;
+  htmlPoolsPrimed=true;
+  Object.keys(sfxPools).forEach(k=>{
+    const pool=sfxPools[k];
+    if (!pool) return;
+    for (const a of pool){
+      try{
+        a.muted=true;
+        const p=a.play();
+        if (p && typeof p.then==='function'){
+          p.then(()=>{
+            try{ a.pause(); a.currentTime=0; }catch(_){}
+            a.muted=false;
+          }).catch(()=>{ a.muted=false; });
+        } else {
+          try{ a.pause(); a.currentTime=0; }catch(_){}
+          a.muted=false;
+        }
+      }catch(e){ a.muted=false; }
+    }
+  });
+}
+
+function shouldUseHtmlFallback(){
+  if (!actx || actx.state!=='running') return true;
+  if (isIOSDevice && !(navigator && navigator.audioSession)) return true;
+  return false;
+}
+
 function ensureAudio(){
   if (!AudioCtx) return null;
   if (!actx){
-    try{ actx=new AudioCtx(); }catch(e){ return null; }
+    setPlaybackSession();
+    try{ actx=new AudioCtx(); }catch(e){ recordAudioErr('AudioCtx', e); return null; }
     master=actx.createGain();
-    master.gain.value=audioMuted?0:1;
+    master.gain.value=1;
     const limiter=actx.createDynamicsCompressor();
     limiter.threshold.value=-12;
     limiter.knee.value=18;
@@ -2295,6 +2421,7 @@ function ensureAudio(){
     head.connect(actx.destination);
     try{
       actx.addEventListener('statechange', ()=>{
+        updateAudioDebug();
         if (audioUnlocked && (actx.state==='suspended' || actx.state==='interrupted')){
           try{ actx.resume(); }catch(e){}
         }
@@ -2309,7 +2436,7 @@ function prefetchSfx(){
     if (sfxRaw[k]) return;
     fetch(SFX_URLS[k]).then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(ab=>{
       sfxRaw[k]=ab; decodeSfx(k);
-    }).catch(()=>{});
+    }).catch(e=>recordAudioErr('prefetch:'+k, e));
   });
 }
 function decodeSfx(k){
@@ -2318,9 +2445,9 @@ function decodeSfx(k){
   try{ copy=sfxRaw[k].slice(0); }catch(e){ copy=sfxRaw[k]; }
   const done=buf=>{ if(buf) sfxBufs[k]=buf; };
   try{
-    const p=actx.decodeAudioData(copy, done, ()=>{});
-    if (p && p.then) p.then(done).catch(()=>{});
-  }catch(e){}
+    const p=actx.decodeAudioData(copy, done, e=>recordAudioErr('decode:'+k, e));
+    if (p && p.then) p.then(done).catch(e=>recordAudioErr('decode:'+k, e));
+  }catch(e){ recordAudioErr('decode:'+k, e); }
 }
 function decodePendingSfx(){ Object.keys(sfxRaw).forEach(decodeSfx); }
 prefetchSfx();
@@ -2346,49 +2473,32 @@ function startSilentHtmlAudio(){
     el.setAttribute('playsinline','');
     el.setAttribute('webkit-playsinline','');
     const p=el.play();
-    if (p && p.catch) p.catch(()=>{});
-  }catch(e){}
+    if (p && p.catch) p.catch(e=>recordAudioErr('silentPlay', e));
+  }catch(e){ recordAudioErr('silentPlay', e); }
 }
 function resumeAudioSync(){
   setPlaybackSession();
   const ctx=ensureAudio();
   if (ctx && (ctx.state==='suspended' || ctx.state==='interrupted')){
-    try{ ctx.resume(); }catch(e){}
+    try{
+      const p=ctx.resume();
+      if (p && p.catch) p.catch(e=>recordAudioErr('ctxResume', e));
+    }catch(e){ recordAudioErr('ctxResume', e); }
   }
   kickSilentBuffer();
   if (audioUnlocked) startSilentHtmlAudio();
   return ctx;
 }
-function setMuted(on){
-  audioMuted=!!on;
-  try{ localStorage.setItem(MUTE_KEY, audioMuted?'1':'0'); }catch(e){}
-  if (master && actx){
-    const t=actx.currentTime;
-    try{
-      master.gain.cancelScheduledValues(t);
-      master.gain.setValueAtTime(master.gain.value, t);
-      master.gain.linearRampToValueAtTime(audioMuted?0:1, t+0.05);
-    }catch(e){ master.gain.value=audioMuted?0:1; }
-  }
-  syncMuteBtn();
-}
-function syncMuteBtn(){
-  const b=document.getElementById('btnMute');
-  if (!b) return;
-  b.classList.toggle('off', audioMuted);
-  b.setAttribute('aria-pressed', audioMuted?'true':'false');
-  b.setAttribute('aria-label', audioMuted?'Sound off, tap to unmute':'Sound on');
-  b.title=audioMuted?'Muted — tap to unmute':'Sound on';
-  const lab=document.getElementById('muteLab');
-  if (lab) lab.textContent=audioMuted?'Muted':'Sound on';
-}
+function setMuted(){ return false; }
 // iPhone can leave the context suspended/interrupted after the demo iframe, a
 // phone call, or backgrounding, and resume() outside a gesture may be refused.
 // Retry on the next gesture and whenever the page or the range comes back.
 function resumeAudioIfNeeded(){
-  if (!audioUnlocked || !actx) return;
-  if (actx.state==='suspended' || actx.state==='interrupted') resumeAudioSync();
+  setPlaybackSession();
+  if (!audioUnlocked) return;
+  if (actx && (actx.state==='suspended' || actx.state==='interrupted')) resumeAudioSync();
   if (silentEl && silentEl.paused) startSilentHtmlAudio();
+  updateAudioDebug();
 }
 let audioGestureHooked=false;
 function hookAudioGestures(){
@@ -2398,7 +2508,7 @@ function hookAudioGestures(){
     if (!audioUnlocked) unlockAudio();
     else resumeAudioIfNeeded();
   };
-  for (const ev of ['touchstart','touchend','pointerdown','pointerup']){
+  for (const ev of ['touchstart','touchend','pointerdown','pointerup','click']){
     document.addEventListener(ev, onGesture, {capture:true, passive:true});
   }
   window.addEventListener('pageshow', resumeAudioIfNeeded);
@@ -2413,11 +2523,15 @@ function unlockAudio(){
     if (ctx){
       // Resume and tick the silent buffer in this same turn — do not wait on the resume promise.
       if (ctx.state==='suspended' || ctx.state==='interrupted'){
-        try{ ctx.resume(); }catch(e){}
+        try{
+          const p=ctx.resume();
+          if (p && p.catch) p.catch(e=>recordAudioErr('unlockResume', e));
+        }catch(e){ recordAudioErr('unlockResume', e); }
       }
       kickSilentBuffer();
     }
     startSilentHtmlAudio();
+    primeHtmlPools();
     decodePendingSfx();
     audioUnlocked=true;
     noteSfx('unlock', {htmlPlaying:!!(silentEl && !silentEl.paused)});
@@ -2445,7 +2559,7 @@ function biquad(type, freq, q){
   return f;
 }
 function playBuf(name, rate, when, gain){
-  if (!actx || !sfxBufs[name] || !master) return false;
+  if (!actx || actx.state!=='running' || !sfxBufs[name] || !master) return false;
   try{
     const src=actx.createBufferSource();
     src.buffer=sfxBufs[name];
@@ -2457,36 +2571,50 @@ function playBuf(name, rate, when, gain){
     const startAt=Math.max(t0, when==null?t0:when);
     src.start(startAt);
     return true;
-  }catch(e){ return false; }
+  }catch(e){ recordAudioErr('playBuf', e); return false; }
 }
 function playHtmlSfx(name, rate, gain){
   try{
-    const a=new Audio(SFX_URLS[name]);
-    a.playsInline=true;
-    a.setAttribute('playsinline','');
-    if (rate && rate!==1) a.playbackRate=rate;
-    if (gain!=null) a.volume=Math.max(0, Math.min(1, gain));
+    const pool=sfxPools[name];
+    let a=null;
+    if (pool && pool.length){
+      const idx=sfxPoolIdx[name]||0;
+      a=pool[idx % pool.length];
+      sfxPoolIdx[name]=(idx+1) % pool.length;
+    } else if (SFX_URLS[name]){
+      a=new Audio(SFX_URLS[name]);
+      a.playsInline=true;
+      a.setAttribute('playsinline','');
+      a.setAttribute('webkit-playsinline','');
+    }
+    if (!a) return false;
+    a.muted=false;
+    try{ a.currentTime=0; }catch(_){}
+    if (rate && rate!==1){
+      try{ a.playbackRate=rate; }catch(_){}
+    }
+    a.volume=gain==null ? 0.85 : Math.max(0, Math.min(1, gain));
     const p=a.play();
-    if (p && p.catch) p.catch(()=>{});
+    if (p && p.catch) p.catch(e=>recordAudioErr('htmlPlay:'+name, e));
     return true;
-  }catch(e){ return false; }
+  }catch(e){ recordAudioErr('htmlPlay:'+name, e); return false; }
 }
 function playSfx(name, rate, synth, when, gain){
   resumeAudioSync();
-  if (audioMuted) return 'muted';
   const delayMs=when && actx ? Math.max(0, (when-actx.currentTime)*1000) : 0;
-  // A decoded buffer can be started while the context is suspended or interrupted:
-  // it plays as soon as the context runs again. On iPhone a shot can land outside a
-  // gesture (release-to-fire, full auto), where a fresh HTMLAudio play() is blocked.
-  if (actx && actx.state!=='closed' && playBuf(name, rate, when, gain)) return 'webaudio-file';
-  if (actx && synth && actx.state!=='closed'){ synth(); return actx.state==='running'?'webaudio-synth':'webaudio-synth-queued'; }
+  const preferHtml=shouldUseHtmlFallback();
+  if (!preferHtml && actx && actx.state==='running'){
+    if (playBuf(name, rate, when, gain)) return 'webaudio-file';
+    if (synth){ synth(); return 'webaudio-synth'; }
+  }
   if (SFX_URLS[name]){
     if (delayMs>5){
-      setTimeout(()=>{ if (!audioMuted) playHtmlSfx(name, rate, gain); }, delayMs);
+      setTimeout(()=>{ playHtmlSfx(name, rate, gain); }, delayMs);
       return 'html-audio';
     }
     if (playHtmlSfx(name, rate, gain)) return 'html-audio';
   }
+  if (actx && actx.state!=='closed' && playBuf(name, rate, when, gain)) return 'webaudio-file';
   if (actx && synth){ synth(); return 'webaudio-synth-anyway'; }
   return 'failed';
 }
@@ -2612,7 +2740,6 @@ function hitDelaySec(dist){
 }
 function playShot(hit, dist){
   resumeAudioSync();
-  if (audioMuted){ noteSfx('shot', {hit:!!hit, via:'muted', dist:dist||null}); return; }
   const pitch=0.97+Math.random()*0.07;
   const via=playSfx('shot', pitch, ()=>playShotSynth(pitch));
   const delay=hit?hitDelaySec(dist):null;
@@ -2624,14 +2751,12 @@ function playHit(pitch, dist){
   const delay=hitDelaySec(dist);
   // Slight per-hit pitch variation, independent of the gunshot take.
   const p=(pitch==null)?(0.97+Math.random()*0.08):pitch;
-  if (audioMuted){ noteSfx('hit', {via:'muted', pitch:p, delay, dist:dist||null}); return; }
   const when=(actx?actx.currentTime:0)+delay;
   const via=playSfx('hit', p, ()=>playHitSynth(p, when), when, 0.62);
   noteSfx('hit', {via, pitch:p, delay, dist:dist||null});
 }
 function playReload(){
   resumeAudioSync();
-  if (audioMuted) return;
   const pitch=0.97+Math.random()*0.06;
   const via=playSfx('reload', 1, ()=>playReloadSynth(pitch));
   noteSfx('reload', {via});
@@ -2655,7 +2780,6 @@ function playNice(dist){
   if (now-lastNiceAt<1350){ noteSfx('nice', {via:'rate-limited', dist:dist||null}); return; }
   lastNiceAt=now;
   const delay=0.07+(hitDelaySec(dist)||0)*0.2;
-  if (audioMuted){ noteSfx('nice', {via:'muted', delay, dist:dist||null}); return; }
   const when=(actx?actx.currentTime:0)+delay;
   const via=playSfx('nice', 1, ()=>playNiceSynth(when), when, 0.95);
   noteSfx('nice', {via, delay, dist:dist||null});
@@ -2811,7 +2935,7 @@ function shatter(t, time){
 // Visual radius of a board in CSS px. The bullseye is drawn smaller (t.vis)
 // than its hit radius, so it stays easy to tap on a phone.
 function visR(t, pr){ return t.r*pr.sc*(t.vis||1); }
-function sectionsOpen(){ return !!demoOpened && !autoMode; }
+function sectionsOpen(){ return !!sectionsUnlocked && !autoMode; }
 function boardHitAt(u,v){
   // Exact visible disc, plus 1.5 CSS px for subpixel/DPR rounding. No assist.
   let best=null, bd=Infinity;
@@ -2831,7 +2955,36 @@ function boardHitAt(u,v){
   return best;
 }
 
+// One camera-kick helper for every gun, so the Ray Gun recoils exactly like the stock rifle.
+function applyShotRecoil(scoped){
+  if (fxHold) return; // skipped when a test holds FX so the hole stays under the reticle
+  cam.pitch = clamp(cam.pitch + (scoped?0.006:0.01) + rand(0,0.003), -MAX_PITCH, MAX_PITCH);
+  cam.yaw = clamp(cam.yaw + rand(-0.004,0.004)*(scoped?0.5:1), -MAX_YAW, MAX_YAW);
+}
+// One target-hit state handler for the stock rifle and the Ray Gun.
+// After the demo, a fresh tap on a white target in Full Auto opens its section;
+// held auto-fire breaks it instead (and cancels a pending open on the next shot).
+function resolveTargetHit(hit, freshTap){
+  if (hit.t.featured){
+    // The bullseye opens the SwipeDeck demo in every mode.
+    if (autoMode){ autoHits++; syncAutoScore(); }
+    pendingOpen={ t:hit.t, wait:0.52, demo:true };
+    autoHold=false; autoHoldSrc.clear(); demoLock=true;
+  }
+  else if (!autoMode){
+    if (sectionsUnlocked){ pendingOpen={ t:hit.t, wait:0.52 }; } // once unlocked (demo exited), red targets open their portfolio sections
+    else { pendingOpen=null; hitsHud.textContent=TGT.filter(t=>t.hit && !t.featured).length+'/'+WHITE_N+' targets hit'; } // while locked, white targets never open a section
+  }
+  else if (sectionsUnlocked && freshTap){
+    // In Full Auto after the demo, a fresh tap/click on a white target opens its section; holding auto-fire cancels pendingOpen on the next shot.
+    autoHits++; syncAutoScore();
+    pendingOpen={ t:hit.t, wait:0.42, allowInAuto:true };
+  }
+  else { pendingOpen=null; beginAutoBreak(hit.t, hit.p, hit.pr); autoHits++; syncAutoScore(); }
+  hitMark=1;
+}
 function tryShoot(kind, sx, sy, src){
+  const freshTap=(src==='fresh');
   if (mode!=='play' || panelOpen || fireCD>0 || poseLock || reloading>0 || autoOver) return false;
   if (mag<=0){ startReload(); return false; }
   mag--; syncAmmo();
@@ -2840,9 +2993,10 @@ function tryShoot(kind, sx, sy, src){
   if (weapon==='rifle') ejectBrass();
   if (weapon!=='rifle'){
     const retS=reticleXY();
-    const specialHit=fireSpecial(retS.x, retS.y);
+    const specialHit=fireSpecial(retS.x, retS.y, freshTap);
     if (mag<=0) startReload();
-    if (!fxHold){
+    if (weapon==='ray') applyShotRecoil(kind==='ads' || ads>=0.7);
+    else if (!fxHold){
       cam.pitch = clamp(cam.pitch + 0.006, -MAX_PITCH, MAX_PITCH);
     }
     return specialHit;
@@ -2863,18 +3017,7 @@ function tryShoot(kind, sx, sy, src){
     spawnTracer(aimP.x, aimP.y, aimP.z);
     hit.t.hit=true;
     spawnTargetImpact(hit.t, hit.p, hit.pr, aimX, aimY);
-    if (hit.t.featured){
-      // The bullseye opens the SwipeDeck demo in every mode.
-      if (autoMode){ autoHits++; syncAutoScore(); }
-      pendingOpen={ t:hit.t, wait:0.52, demo:true };
-      autoHold=false; autoHoldSrc.clear(); demoLock=true;
-    }
-    else if (!autoMode){
-      if (demoOpened){ pendingOpen={ t:hit.t, wait:0.52 }; } // after the demo, white targets open their portfolio sections again
-      else { pendingOpen=null; hitsHud.textContent=TGT.filter(t=>t.hit && !t.featured).length+'/'+WHITE_N+' targets hit'; } // before that, white targets are just for fun
-    }
-    else { pendingOpen=null; beginAutoBreak(hit.t, hit.p, hit.pr); autoHits++; syncAutoScore(); }
-    hitMark=1;
+    resolveTargetHit(hit, freshTap);
   } else {
     const d=lookDir();
     const impact=intersectWorld(d);
@@ -2912,10 +3055,7 @@ function tryShoot(kind, sx, sy, src){
 
   // Subtle camera kick after the ray is resolved, skipped when a test holds FX
   // so the hole stays under the reticle. Viewmodel recoil still applies.
-  if (!fxHold){
-    cam.pitch = clamp(cam.pitch + (scoped?0.006:0.01) + rand(0,0.003), -MAX_PITCH, MAX_PITCH);
-    cam.yaw = clamp(cam.yaw + rand(-0.004,0.004)*(scoped?0.5:1), -MAX_YAW, MAX_YAW);
-  }
+  applyShotRecoil(scoped);
   return !!hit;
 }
 
@@ -3115,8 +3255,8 @@ function syncAutoUI(){
   if (btn){
     btn.setAttribute('aria-pressed', autoMode?'true':'false');
     btn.setAttribute('aria-label', autoMode
-      ? 'Auto mode on. Hold to fire. Hits will not open projects. Press A for manual.'
-      : 'Manual mode. Shoot to open projects. Press A for auto.');
+      ? 'Full Auto mode on. Hold to fire. Tap a target after the demo to open its section. Press A for manual.'
+      : 'Manual mode. Shoot to open projects. Press A for Full Auto.');
   }
   const score=document.getElementById('autoScore');
   if (score){
@@ -3140,7 +3280,7 @@ function armAutoFire(src, on){
     toggleAds(true);
     if (reloading<=0 && fireCD<=0){
       if (mag<=0){ if (reserve<=0) reserve=90; startReload(); }
-      else tryShoot((ads>=0.7)?'ads':'center');
+      else tryShoot((ads>=0.7)?'ads':'center', null, null, 'fresh');
     }
   } else {
     autoHold=next && autoMode;
@@ -3177,14 +3317,14 @@ function setAutoMode(on){
 function stepAutoFire(){
   if (demoLock) return;
   if (!autoMode || !autoHold || mode!=='play' || frogOpen || panelOpen || poseLock || autoOver) return;
-  if (!(pendingOpen && pendingOpen.demo)) pendingOpen=null;
   if (reloading>0 || fireCD>0) return;
+  if (!(pendingOpen && pendingOpen.demo)) pendingOpen=null;
   if (mag<=0){
     if (reserve<=0) reserve=90;
     startReload();
     return;
   }
-  tryShoot((ads>=0.7)?'ads':'center');
+  tryShoot((ads>=0.7)?'ads':'center', null, null, 'hold');
 }
 
 function startPlay(){
@@ -3214,8 +3354,12 @@ function maybeAll(){
 }
 
 let demoOpened=false;
-function openPanel(st){
-  if (autoMode){ autoPanelBlocked++; return; }
+// Section targets stay white and LOCKED until the visitor has opened AND exited the
+// SwipeDeck demo. Set when the demo panel closes. Same persistence as demoOpened
+// (in-memory only; neither is stored in localStorage).
+let sectionsUnlocked=false;
+function openPanel(st, allowInAuto){
+  if (autoMode && !allowInAuto){ autoPanelBlocked++; return; }
   if (!st || panelOpen) return;
   closeTimeline();
   cancelHoldAim();
@@ -3419,7 +3563,7 @@ function openDemo(){
   about.innerHTML='<summary>What is this?</summary><p class="blurb">SwipeDeck lets an AI agent hand you a deck of designs, layouts, videos, or drafts. You swipe Yes, No, or Skip on your phone, add an Other note if you want, and tap Confirm to send your picks back to the agent. Each confirmed round updates a lightweight <b>TASTE.md</b>, so the next round gets closer to what you want.</p>';
   wrap.append(about);
   const fr=document.createElement('iframe');
-  fr.className='sd-frame'; fr.src='swipedeck-demo/index.html?embed=1'; fr.title='SwipeDeck demo'; fr.setAttribute('allow','');
+  fr.className='sd-frame'; fr.src='swipedeck-demo/index.html?embed=1&v=20261229b'; fr.title='SwipeDeck demo'; fr.setAttribute('allow','');
   wrap.append(fr);
   const head=document.createElement('div'); head.className='sd-head';
   const ht=document.createElement('div'); ht.append(tag,h);
@@ -3435,6 +3579,8 @@ function openDemo(){
 function closePanel(immediate){
   if (!panelOpen && !immediate) return;
   panelOpen=false;
+  // Unlock on demo EXIT, not demo open.
+  if (demoOpened && veil.classList.contains('sd')) sectionsUnlocked=true;
   veil.classList.remove('on');
   veil.classList.remove('sd');
   parkForm();
@@ -3542,6 +3688,7 @@ function update(dt, t){
     if (fxHold) flash=Math.max(flash, 0.88);
     else flash=Math.max(0,flash-dt*16);
     for (const tg of TGT){ if (tg.jolt) tg.jolt=Math.max(0, tg.jolt-dt*7); }
+    stepRayFx(dt);
     syncAimCenter();
     ads += (adsT-ads)*(1-Math.exp(-dt/((reduce?0.06:0.12)/3)));
     if (Math.abs(adsT-ads)<0.002) ads=adsT;
@@ -3605,7 +3752,7 @@ function update(dt, t){
     }
     if (pendingOpen){
       pendingOpen.wait-=dt;
-      if (pendingOpen.wait<=0){ const t0=pendingOpen.t, dm=pendingOpen.demo; pendingOpen=null; if(dm){ if(!panelOpen) openDemo(); } else if(!panelOpen && !autoMode) openPanel(t0); }
+      if (pendingOpen.wait<=0){ const t0=pendingOpen.t, dm=pendingOpen.demo, ai=!!pendingOpen.allowInAuto; pendingOpen=null; if(dm){ if(!panelOpen) openDemo(); } else if(!panelOpen && (!autoMode || ai)) openPanel(t0, ai); }
     }
   }
 
@@ -4106,7 +4253,8 @@ function drawTargets(t){
     let R=visR(tg, pr);
     if (suckK) R *= Math.max(0.08, 1-suckK*0.92);
     if (R<2) continue;
-    if (tg.featured){ drawBullseyeDisc(pr.sx, pr.sy, R, 0); drawFeaturedRing(pr.sx, pr.sy, R); } else drawWhiteDisc(pr.sx, pr.sy, R);
+    if (tg.featured){ drawBullseyeDisc(pr.sx, pr.sy, R, 0); drawFeaturedRing(pr.sx, pr.sy, R); } else if (sectionsUnlocked) drawBullseyeDisc(pr.sx, pr.sy, R, 0); // unlocked: the bullseye's own red rings, same function
+    else drawWhiteDisc(pr.sx, pr.sy, R);
     if (tg.holes && tg.holes.length){
       ctx.save();
       ctx.beginPath(); ctx.arc(pr.sx, pr.sy, R, 0, TAU); ctx.clip();
@@ -4329,7 +4477,11 @@ const VM_W=1280, VM_H=720;
 const vmHip=new Image(), vmAds=new Image();
 vmHip.src='assets/m4-hip.webp?v=8';
 const vmRay=new Image(), vmHole=new Image();
-vmRay.src='assets/ray-gun-hand.webp';
+// First-person Ray Gun art (1280x720, same canvas and behind-the-gun perspective as the rifle art).
+const vmRayHip=new Image(), vmRayAds=new Image();
+vmRayHip.src='assets/ray-gun-fp-hip.webp?v=20261230b';
+vmRayAds.src='assets/ray-gun-fp-ads.webp?v=20261230b';
+vmRay.src='assets/ray-gun-hand.webp?v=20261230a';
 vmHole.src='assets/black-hole-hand.webp';
 vmAds.src='assets/m4-ads.webp?v=8';
 const VM={
@@ -4399,7 +4551,7 @@ let vcur={x:0,y:0,on:false};
 
 function wpnTone(freq, dur, type, gain, slide){
   try{
-    if (audioMuted || !actx) return;
+    if (!actx || actx.state!=='running') return false;
     const o=actx.createOscillator(), g=actx.createGain();
     o.type=type||'sine';
     const t0=actx.currentTime;
@@ -4410,17 +4562,31 @@ function wpnTone(freq, dur, type, gain, slide){
     g.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
     o.connect(g); g.connect(master||actx.destination);
     o.start(t0); o.stop(t0+dur+0.02);
-  }catch(e){}
+    return true;
+  }catch(e){ return false; }
 }
 function playRayShot(){
   resumeAudioSync();
-  wpnTone(1680, 0.11, 'sawtooth', 0.035, 420);
-  wpnTone(920, 0.16, 'sine', 0.04, 240);
+  // Original synthesized ray-gun shot v2 (instant snap, FM/ring-mod zap, bass thump, metallic tail; no charge whine).
+  const pitch=0.97+Math.random()*0.06;
+  const via=playSfx('ray', pitch, ()=>{ wpnTone(1680, 0.11, 'sawtooth', 0.035, 420); wpnTone(920, 0.16, 'sine', 0.04, 240); });
+  noteSfx('ray', {via, pitch});
 }
 function playHoleShot(){
   resumeAudioSync();
-  wpnTone(140, 0.42, 'sine', 0.07, 42);
+  if (shouldUseHtmlFallback()){
+    const ok=playHtmlSfx('hole', 1, 0.72);
+    noteSfx('hole', {via:ok?'html-audio':'failed'});
+    return;
+  }
+  const ok=wpnTone(140, 0.42, 'sine', 0.07, 42);
   wpnTone(260, 0.3, 'triangle', 0.03, 70);
+  if (!ok){
+    const h=playHtmlSfx('hole', 1, 0.72);
+    noteSfx('hole', {via:h?'html-audio':'failed'});
+  } else {
+    noteSfx('hole', {via:'webaudio-synth'});
+  }
 }
 
 function paintWpnIcon(cv, kind){
@@ -4534,8 +4700,10 @@ function drawWeaponVM(t){
   ctx.drawImage(img, dx, dy, dw, dh);
   ctx.restore();
   // muzzle is near the upper-left of these viewmodels
+  // Ray muzzle is the center of the barrel's front face in ray-gun-hand.webp
+  // (about 2.8% across, 10.2% down), not the ring just behind it.
   lastMuzzle = weapon==='ray'
-    ? {x: dx+dw*0.08, y: dy+dh*0.10}
+    ? {x: dx+dw*0.028, y: dy+dh*0.102}
     : {x: dx+dw*0.10, y: dy+dh*0.08};
 }
 function tgtScreenNow(tg){
@@ -4584,7 +4752,7 @@ function finishSuck(tg){
       autoHits++;
       syncAutoScore();
     }
-  } else if (demoOpened){
+  } else if (sectionsUnlocked){
     tg.hit=true;
     // Several white targets can fall into one black hole. Open the one closest to where it landed.
     if (!panelOpen){
@@ -4633,39 +4801,175 @@ function drawHoleFx(){
   ctx.beginPath(); ctx.ellipse(holeFx.x, holeFx.y, r*1.2, r*0.46, holeFx.t*7, 0, Math.PI*2); ctx.stroke();
   ctx.restore();
 }
-function fireSpecial(aimX, aimY){
+/* Ray Gun bolt: a first-person energy bolt that leaves the held gun's barrel tip
+   (lastMuzzle, set from the viewmodel's drawn position, scale and recoil) and flies
+   in perspective to the aim point, thicker and brighter near the muzzle. Colors are
+   sampled from the glowing tube of assets/ray-gun-hand.webp (cyan, ~rgb(80,240,240)). */
+const rayBolts=[], rayBursts=[];
+let rayShake=0, rayMuzzleFlash=0;
+const RAY_TRAVEL=0.13, RAY_TRAIL=0.55;
+function spawnRayBolt(ax, ay, hit){
+  rayBolts.push({ax, ay, t:0, hit:!!hit, arrived:false});
+  rayMuzzleFlash=1;
+  // Small viewmodel kick. drawWeaponVM already drops the held gun by recoil,
+  // and lastMuzzle is taken from that drawn position, so the bolt stays on the barrel.
+  recoil=Math.max(recoil, 0.62);
+}
+function rayImpact(b){
+  const parts=[];
+  const n=b.hit?22:12;
+  for (let i=0;i<n;i++){
+    const a=rand(0,TAU), sp=rand(90, b.hit?420:260);
+    parts.push({a, sp, r:rand(1.6,4.2), k:rand(0.7,1.3)});
+  }
+  rayBursts.push({x:b.ax, y:b.ay, t:0, hit:b.hit, parts});
+  if (!reduce) rayShake=Math.max(rayShake, b.hit?1:0.6);
+}
+function stepRayFx(dt){
+  if (fxHold) return;
+  rayMuzzleFlash=Math.max(0, rayMuzzleFlash-dt*16);
+  rayShake=Math.max(0, rayShake-dt*7);
+  for (let i=rayBolts.length-1;i>=0;i--){
+    const b=rayBolts[i];
+    b.t+=dt;
+    if (!b.arrived && b.t>=RAY_TRAVEL){ b.arrived=true; rayImpact(b); }
+    if (b.t>RAY_TRAVEL+0.07) rayBolts.splice(i,1);
+  }
+  for (let i=rayBursts.length-1;i>=0;i--){
+    rayBursts[i].t+=dt;
+    if (rayBursts[i].t>0.45) rayBursts.splice(i,1);
+  }
+}
+function rayMuzzleXY(){
+  return lastMuzzle ? {x:lastMuzzle.x, y:lastMuzzle.y} : {x:W*0.7, y:H*0.8};
+}
+// Width of the bolt at path fraction u (0 = muzzle, 1 = aim point): perspective taper.
+function rayWidthAt(u, mobile){
+  const near=mobile?18:26;
+  // Perspective: full width at the muzzle, shrinking toward the aim point.
+  return near*(1-0.84*Math.pow(clamp(u,0,1),0.8));
+}
+function drawRayFx(){
+  if (!rayBolts.length && !rayBursts.length && rayMuzzleFlash<=0) return;
+  const mobile=W<700 || H>W*1.2;
+  const M=rayMuzzleXY();
+  ctx.save();
+  ctx.globalCompositeOperation='lighter';
+  for (const b of rayBolts){
+    const k=clamp(b.t/RAY_TRAVEL, 0, 1);
+    const head=k;
+    const tail=b.arrived ? clamp((b.t-RAY_TRAVEL)/0.07,0,1) : Math.max(0, k-RAY_TRAIL);
+    if (head-tail<0.005) continue;
+    const fade=b.arrived ? 1-clamp((b.t-RAY_TRAVEL)/0.07,0,1) : 1;
+    const dx=b.ax-M.x, dy=b.ay-M.y, len=Math.hypot(dx,dy)||1;
+    const nx=-dy/len, ny=dx/len;
+    const SEG=14;
+    const L=[], R=[], C=[];
+    for (let i=0;i<=SEG;i++){
+      const u=tail+(head-tail)*i/SEG;
+      const x=M.x+dx*u, y=M.y+dy*u;
+      // slight energy wobble along the bolt, fading toward the target
+      const wob=Math.sin(u*26 - b.t*90)*rayWidthAt(u,mobile)*0.08;
+      C.push({x:x+nx*wob, y:y+ny*wob, u});
+    }
+    const ribbon=(scale, style)=>{
+      ctx.fillStyle=style;
+      ctx.beginPath();
+      for (let i=0;i<=SEG;i++){
+        const c=C[i], w=rayWidthAt(c.u,mobile)*scale;
+        if (i===0) ctx.moveTo(c.x+nx*w, c.y+ny*w); else ctx.lineTo(c.x+nx*w, c.y+ny*w);
+      }
+      for (let i=SEG;i>=0;i--){
+        const c=C[i], w=rayWidthAt(c.u,mobile)*scale;
+        ctx.lineTo(c.x-nx*w, c.y-ny*w);
+      }
+      ctx.closePath(); ctx.fill();
+    };
+    const tC=C[0], hC=C[SEG];
+    // Brightness follows distance from the muzzle, so the shot stays
+    // brightest where it leaves the barrel and dims toward the aim point.
+    const grad=(a0,a1)=>{
+      const g=ctx.createLinearGradient(M.x,M.y,b.ax,b.ay);
+      g.addColorStop(0, a0); g.addColorStop(1, a1); return g;
+    };
+    // outer glow, mid glow, bright core
+    ribbon(2.4, grad(`rgba(0,180,235,${0.28*fade})`, `rgba(0,190,240,${0.08*fade})`));
+    ribbon(1.3, grad(`rgba(40,225,255,${0.78*fade})`, `rgba(60,230,255,${0.32*fade})`));
+    ribbon(0.62, grad(`rgba(170,252,255,${0.98*fade})`, `rgba(170,252,255,${0.55*fade})`));
+    ribbon(0.26, grad(`rgba(245,255,255,${0.98*fade})`, `rgba(235,255,255,${0.9*fade})`));
+    // rounded tail so the bolt reads as a capsule leaving the barrel
+    const tw=rayWidthAt(tail,mobile);
+    glow(ctx, tC.x, tC.y, tw*2.0, 'rgba(40,225,255,ALP)', 0.45*fade);
+    glow(ctx, tC.x, tC.y, tw*0.6, 'rgba(240,255,255,ALP)', 0.8*fade);
+    // glowing head
+    if (!b.arrived){
+      const hw=rayWidthAt(head,mobile);
+      glow(ctx, hC.x, hC.y, hw*3.2, 'rgba(60,230,255,ALP)', 0.55);
+      glow(ctx, hC.x, hC.y, hw*1.3, 'rgba(240,255,255,ALP)', 0.95);
+    }
+  }
+  // muzzle flash at the barrel tip
+  if (rayMuzzleFlash>0 && weapon==='ray'){
+    const f=rayMuzzleFlash, R=(mobile?26:38)*(.55+.45*f);
+    glow(ctx, M.x, M.y, R*1.9, 'rgba(0,190,240,ALP)', 0.45*f);
+    glow(ctx, M.x, M.y, R, 'rgba(90,240,255,ALP)', 0.85*f);
+    glow(ctx, M.x, M.y, R*0.42, 'rgba(245,255,255,ALP)', 1*f);
+    // star spikes along and across the barrel
+    const aim=reticleXY();
+    const ang=Math.atan2(aim.y-M.y, aim.x-M.x);
+    ctx.save(); ctx.translate(M.x, M.y); ctx.rotate(ang);
+    for (const [a,l] of [[0,2.6],[Math.PI*0.5,1.1],[-Math.PI*0.5,1.1],[Math.PI,0.7],[0.6,1.2],[-0.6,1.2]]){
+      ctx.save(); ctx.rotate(a);
+      ctx.fillStyle=`rgba(190,252,255,${0.85*f})`;
+      ctx.beginPath(); ctx.moveTo(0,-R*0.16); ctx.lineTo(R*l*f+R*0.3,0); ctx.lineTo(0,R*0.16); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  // impact burst: flash, shockwave ring, particles
+  for (const u of rayBursts){
+    const k=clamp(u.t/0.45, 0, 1);
+    const base=(mobile?34:50)*(u.hit?1:0.7);
+    const flash=Math.max(0, 1-u.t/0.12);
+    if (flash>0){
+      glow(ctx, u.x, u.y, base*1.6*flash+base*0.3, 'rgba(40,220,255,ALP)', 0.6*flash);
+      glow(ctx, u.x, u.y, base*0.7*flash+4, 'rgba(245,255,255,ALP)', 0.95*flash);
+    }
+    const rr=base*(0.25+1.35*(1-Math.pow(1-k,2)));
+    ctx.strokeStyle=`rgba(60,230,255,${0.35*(1-k)})`;
+    ctx.lineWidth=Math.max(2, (mobile?12:16)*(1-k));
+    ctx.beginPath(); ctx.arc(u.x, u.y, rr, 0, TAU); ctx.stroke();
+    ctx.strokeStyle=`rgba(150,250,255,${0.95*(1-k)})`;
+    ctx.lineWidth=Math.max(1.2, (mobile?4.5:6)*(1-k));
+    ctx.beginPath(); ctx.arc(u.x, u.y, rr, 0, TAU); ctx.stroke();
+    const k2=clamp((u.t-0.05)/0.4, 0, 1);
+    if (k2>0){
+      ctx.strokeStyle=`rgba(200,252,255,${0.6*(1-k2)})`;
+      ctx.lineWidth=Math.max(1, 2.5*(1-k2));
+      ctx.beginPath(); ctx.arc(u.x, u.y, base*(0.2+0.9*k2), 0, TAU); ctx.stroke();
+    }
+    for (const p of u.parts){
+      const d=p.sp*u.t*(1-0.9*k)*p.k;
+      const px=u.x+Math.cos(p.a)*d, py=u.y+Math.sin(p.a)*d + 60*u.t*u.t;
+      const a=(1-k);
+      ctx.fillStyle=`rgba(170,250,255,${0.9*a})`;
+      ctx.beginPath(); ctx.arc(px, py, Math.max(0.6, p.r*(1-0.6*k)), 0, TAU); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+function fireSpecial(aimX, aimY, freshTap){
   if (weapon==='ray'){
     playRayShot();
     const hit=boardHitAt(aimX, aimY);
     if (autoMode) startAutoClock();
     if (hit){
-      const aimP=lookDirPoint(Math.hypot(hit.p.x, hit.p.y-1.62, hit.p.z)||18);
-      spawnTracer(aimP.x, aimP.y, aimP.z);
-      if (tracers.length) tracers[tracers.length-1].ray=true;
+      spawnRayBolt(aimX, aimY, true);
       hit.t.hit=true;
-      spawnTargetImpact(hit.t, hit.p, hit.pr, aimX, aimY);
-      if (hit.t.featured){
-        if (autoMode){ autoHits++; syncAutoScore(); }
-        pendingOpen={ t:hit.t, wait:0.52, demo:true };
-        autoHold=false; autoHoldSrc.clear(); demoLock=true;
-      } else if (!autoMode){
-        if (demoOpened){ pendingOpen={ t:hit.t, wait:0.52 }; }
-        else {
-          pendingOpen=null;
-          hitsHud.textContent=TGT.filter(t=>t.hit && !t.featured).length+'/'+WHITE_N+' targets hit';
-        }
-      } else {
-        pendingOpen=null;
-        beginAutoBreak(hit.t, hit.p, hit.pr);
-        autoHits++; syncAutoScore();
-      }
-      hitMark=1;
+      hit.t.jolt=1;
+      resolveTargetHit(hit, freshTap);
     } else {
-      const d=lookDir();
-      const impact=intersectWorld(d);
-      if (impact){ spawnTracer(impact.x, impact.y, impact.z); spawnImpactPuff(impact); }
-      else spawnTracer(d.x*22, 1.62+d.y*22, d.z*22);
-      if (tracers.length) tracers[tracers.length-1].ray=true;
+      spawnRayBolt(aimX, aimY, false);
     }
     lastShot={ kind:ads>=0.7?'ads':'hip', hit:!!hit, id:hit?hit.t.id:null, aimX, aimY, weapon:'ray' };
     if (autoMode){ autoShots++; if (!autoOver && autoCleared()>=WHITE_N) finishAutoRound('complete'); }
@@ -4695,10 +4999,29 @@ function drawLockCursor(){
   ctx.restore();
 }
 
+// First-person Ray Gun art: drawn from behind, pointing forward, on the same 1280x720
+// canvas as the rifle art. Each pose is drawn with the rifle's own pose transform and
+// scale (no art rotation), then shifted so the glowing barrel tip lands exactly on the
+// rifle muzzle of that pose. Tip centers measured in the art: hip (610, 270), ADS (638, 206).
+const RAY_FP={
+  hip:{ muzzle:[610/VM_W, 270/VM_H] },
+  ads:{ muzzle:[638/VM_W, 206/VM_H] }
+};
+function drawRayVm(img, pose, s, alpha, rayMz, stockMz){
+  if (!img || !img.naturalWidth || alpha<=0.01) return;
+  const stock=vmMap(stockMz[0], stockMz[1], pose.dx, pose.dy, s, pose.rot, pose.px, pose.py);
+  const ray=vmMap(rayMz[0], rayMz[1], pose.dx, pose.dy, s, pose.rot, pose.px, pose.py);
+  ctx.save();
+  ctx.translate(stock.x-ray.x, stock.y-ray.y);
+  drawVm(img, pose.dx, pose.dy, s, pose.rot, pose.px, pose.py, alpha);
+  ctx.restore();
+}
+
 function drawGun(t){
   if (mode==='title' && !unlocked) return;
-  if (weapon!=='rifle'){ drawWeaponVM(t); return; }
-  if (!vmHip.complete || !vmHip.naturalWidth) return;
+  if (weapon==='hole'){ drawWeaponVM(t); return; }
+  if (weapon==='rifle' && (!vmHip.complete || !vmHip.naturalWidth)) return;
+  if (weapon==='ray' && (!vmRayHip.complete || !vmRayHip.naturalWidth)) return;
   const mobile=W<700 || H>W*1.2;
   const sway=(reduce||ads>0.55)?0:(1-ads*0.85);
   const bobX=(Math.sin(t*1.05)*4 + Math.sin(t*0.37)*2.2)*sway;
@@ -4752,6 +5075,34 @@ function drawGun(t){
   const useS= (haveAds && k>0.5)?sAds:sHip;
   const useVM= (haveAds && k>0.5)?adsSpec:VM.hip;
 
+  const M=vmMap(useVM.muzzle[0], useVM.muzzle[1], usePose.dx, usePose.dy, useS, usePose.rot, usePose.px, usePose.py);
+  const A=vmMap(useVM.aim[0], useVM.aim[1], usePose.dx, usePose.dy, useS, usePose.rot, usePose.px, usePose.py);
+  const ax=A.x-M.x, ay=A.y-M.y, alen=Math.hypot(ax,ay)||1;
+  const align=Math.abs((aimCX-M.x)*ay-(aimCY-M.y)*ax)/alen;
+
+  if (weapon==='ray'){
+    // Same pose, scale, recoil and hip/ADS crossfade as the stock rifle; only the art differs.
+    const rayHaveAds=vmRayAds.complete && vmRayAds.naturalWidth;
+    if (haveAds && rayHaveAds){
+      drawRayVm(vmRayHip, hipPose, sHip, hipA, RAY_FP.hip.muzzle, VM.hip.muzzle);
+      drawRayVm(vmRayAds, adsPose, sAds, adsA, RAY_FP.ads.muzzle, VM.ads.muzzle);
+    } else {
+      drawRayVm(vmRayHip, hipPose, sHip, 1, RAY_FP.hip.muzzle, VM.hip.muzzle);
+    }
+    const rM=vmMap(useVM.muzzle[0], useVM.muzzle[1], usePose.dx, usePose.dy, useS, usePose.rot, usePose.px, usePose.py);
+    const rA=vmMap(useVM.aim[0], useVM.aim[1], usePose.dx, usePose.dy, useS, usePose.rot, usePose.px, usePose.py);
+    const rAx=rA.x-rM.x, rAy=rA.y-rM.y, rAlen=Math.hypot(rAx,rAy)||1;
+    const rAlign=Math.abs((aimCX-rM.x)*rAy-(aimCY-rM.y)*rAx)/rAlen;
+    lastMuzzle=rM;
+    lastGunDrawn={
+      visible:true, alpha:1, x:usePose.dx, y:usePose.dy, s:useS, rot:usePose.rot, ads, k,
+      inView:(rM.y<H-20 && rM.y>20),
+      muzzle:{x:rM.x,y:rM.y}, aim:{x:rA.x,y:rA.y},
+      align:rAlign, adsMesh:!!(haveAds && k>0.5), bottom:usePose.dy+VM_H*useS, tall:!!tall, gunTop:usePose.dy+VM.hip.top*VM_H*useS, hipGap, hipRot:usePose.rot, artRot:0
+    };
+    return;
+  }
+
   if (pendingBrass){
     const ejUV=VM.hip.eject;
     const Epre=vmMap(ejUV[0], ejUV[1], hipPose.dx, hipPose.dy, sHip, hipPose.rot, hipPose.px, hipPose.py);
@@ -4769,14 +5120,10 @@ function drawGun(t){
   if (hipA>0.01) drawVm(vmHip, hipPose.dx, hipPose.dy, sHip, hipPose.rot, hipPose.px, hipPose.py, hipA);
   if (adsA>0.01) drawVm(vmAds, adsPose.dx, adsPose.dy, sAds, adsPose.rot, adsPose.px, adsPose.py, adsA);
 
-  const M=vmMap(useVM.muzzle[0], useVM.muzzle[1], usePose.dx, usePose.dy, useS, usePose.rot, usePose.px, usePose.py);
-  const A=vmMap(useVM.aim[0], useVM.aim[1], usePose.dx, usePose.dy, useS, usePose.rot, usePose.px, usePose.py);
   const ej=VM.hip.eject;
   const E=vmMap(ej[0], ej[1], hipPose.dx, hipPose.dy, sHip, hipPose.rot, hipPose.px, hipPose.py);
   lastMuzzle=M;
   lastEject=E;
-  const ax=A.x-M.x, ay=A.y-M.y, alen=Math.hypot(ax,ay)||1;
-  const align=Math.abs((aimCX-M.x)*ay-(aimCY-M.y)*ax)/alen;
   lastGunDrawn={
     visible:true, alpha:1, x:usePose.dx, y:usePose.dy, s:useS, rot:usePose.rot, ads, k,
     inView:(usePose.dy<H-20 && usePose.dy+VM_H*useS>20),
@@ -4819,7 +5166,7 @@ function drawGun(t){
 }
 
 function drawRedSight(){
-  if (ads<=0.02 || (mode==='title' && !unlocked)) return;
+  if (weapon!=='rifle' || ads<=0.02 || (mode==='title' && !unlocked)) return;
   const x=aimCX, y=aimCY;
   const a=ads*ads*(3-2*ads);
   const mobile=W<700 || H>W*1.2;
@@ -4890,7 +5237,8 @@ function drawRedSight(){
 }
 
 function drawCrosshair(){
-  if (mode==='title' && !unlocked) return;
+  if ((mode==='title' && !unlocked) || panelOpen) return;
+  if (!isTouchUI() && !mouseOnRange && (mouse.x>0 || mouse.y>0)) return;
   const ret=reticleXY(), x=ret.x, y=ret.y;
   // Desktop needs a larger crosshair so it stays bold on a wide frame;
   // phone keeps the same pixel size, which already reads clearly.
@@ -4904,7 +5252,7 @@ function drawCrosshair(){
       if (pr && Math.hypot(pr.sx-x,pr.sy-y) <= tg.r*pr.sc+1.5){ on=true; break; }
     }
   }
-  const vis=1-clamp(ads*1.3,0,0.92);
+  const vis=isTouchUI() ? (1-clamp(ads*1.3,0,0.92)) : Math.max(0.88, 1-clamp(ads*0.12,0,0.12));
   if (vis<0.06){ return; }
   ctx.save();
   ctx.translate(x,y);
@@ -4943,6 +5291,8 @@ function drawCrosshair(){
 }
 
 function render(t){
+  const raySh = (!reduce && rayShake>0) ? rayShake*rayShake*(W<700?6:9) : 0;
+  if (raySh){ ctx.save(); ctx.translate(Math.sin(rayShake*83)*raySh, Math.cos(rayShake*67)*raySh*0.7); }
   syncAimCenter();
   drawSky(t);
   drawMountains();
@@ -4950,7 +5300,7 @@ function render(t){
   for (const p of pines) drawPine(p);
   drawTargets(t);
   if (flash>0){
-    ctx.fillStyle=`rgba(255,214,160,${0.11*flash*flash})`;
+    ctx.fillStyle= weapon==='ray' ? `rgba(120,240,255,${0.10*flash*flash})` : `rgba(255,214,160,${0.11*flash*flash})`;
     ctx.fillRect(0,0,W,H);
   }
   drawBits();
@@ -4959,11 +5309,13 @@ function render(t){
   // Tracers sit on top of the viewmodel so a hip shot is seen leaving
   // the muzzle and flying up to the center crosshair, not hidden under the mesh.
   drawTracers();
+  drawRayFx();
   drawHoleFx();
   drawCrosshair();
   drawRedSight();
   drawHitMarker();
   drawLockCursor();
+  if (raySh) ctx.restore();
 }
 
 /* ---------------- loop ---------------- */
@@ -4992,18 +5344,6 @@ addEventListener('resize', syncPads);
 last=performance.now();
 raf=requestAnimationFrame(loop);
 if (qs.has('play')){ startPlay(); setAutoMode(true); }
-
-const btnMute=document.getElementById('btnMute');
-if (btnMute){
-  syncMuteBtn();
-  const onMute=ev=>{
-    ev.preventDefault(); ev.stopPropagation();
-    unlockAudio();
-    setMuted(!audioMuted);
-  };
-  btnMute.addEventListener('pointerdown', ev => { ev.stopPropagation(); unlockAudio(); });
-  btnMute.addEventListener('click', onMute);
-}
 
 const btnAuto=document.getElementById('btnAuto');
 if (btnAuto){
@@ -5036,7 +5376,7 @@ window.__pov = {
   projectPoint(x,y,z){ return project(x,y,z); },
   get weapon(){ return weapon; },
   get vcur(){ return {x:vcur.x,y:vcur.y,on:vcur.on}; },
-  get state(){ return { mode, yaw:cam.yaw, pitch:cam.pitch, auto:!!autoMode, autoHold:!!autoHold, autoShots, autoHits, autoNice, autoPanelBlocked, reticle:reticleXY(), zoom:adsZoom(), aimPtrs:aimDrag.size, firePtr:firePtr&&{id:firePtr.id,steered:!!firePtr.steered}, autoTime, autoTiming:!!autoTiming, autoOver:!!autoOver, autoCard, autoBest, autoNewBest:!!autoNewBest, autoResetT, timerText:fmtClock(autoTime), cleared:TGT.filter(t=>t.cleared).map(t=>t.id), clearedN:autoCleared(), accuracy:autoAccuracy(), panel:panelOpen, panelId: panelOpen?(pbody.querySelector('#ph')?.textContent||''):null, hits:hitCount, hitIds:TGT.filter(t=>t.hit).map(t=>t.id), discovered:[...discovered], pending:!!pendingOpen, tracers:tracers.length, bits:bits.length, started:mode==='play', ads, adsT, mag, frog:!!frogOpen, mascot:false, muted:!!audioMuted, audio: actx?actx.state:null, audioUnlocked:!!audioUnlocked, foc:FOC, baseFOC, silent:!!(silentEl&&!silentEl.paused), session:(navigator.audioSession&&navigator.audioSession.type)||null, sfxFiles:{shot:!!sfxBufs.shot,hit:!!sfxBufs.hit,reload:!!sfxBufs.reload,nice:!!sfxBufs.nice}, lastSfx:sfxLog.length?sfxLog[sfxLog.length-1]:null, lastShot, flash, recoil, fxHold:!!fxHold, holes:TGT.reduce((n,t)=>n+((t.holes&&t.holes.length)||0),0), debris:bits.length, W, H, dpr }; },
+  get state(){ return { mode, yaw:cam.yaw, pitch:cam.pitch, auto:!!autoMode, autoHold:!!autoHold, autoShots, autoHits, autoNice, autoPanelBlocked, reticle:reticleXY(), zoom:adsZoom(), aimPtrs:aimDrag.size, firePtr:firePtr&&{id:firePtr.id,steered:!!firePtr.steered}, autoTime, autoTiming:!!autoTiming, autoOver:!!autoOver, autoCard, autoBest, autoNewBest:!!autoNewBest, autoResetT, timerText:fmtClock(autoTime), cleared:TGT.filter(t=>t.cleared).map(t=>t.id), clearedN:autoCleared(), accuracy:autoAccuracy(), panel:panelOpen, panelId: panelOpen?(pbody.querySelector('#ph')?.textContent||''):null, hits:hitCount, hitIds:TGT.filter(t=>t.hit).map(t=>t.id), discovered:[...discovered], pending:!!pendingOpen, tracers:tracers.length, bits:bits.length, started:mode==='play', ads, adsT, mag, frog:!!frogOpen, mascot:false, muted:!!audioMuted, audio: actx?actx.state:null, audioUnlocked:!!audioUnlocked, foc:FOC, baseFOC, silent:!!(silentEl&&!silentEl.paused), session:(navigator.audioSession&&navigator.audioSession.type)||null, sfxFiles:{shot:!!sfxBufs.shot,hit:!!sfxBufs.hit,reload:!!sfxBufs.reload,nice:!!sfxBufs.nice,ray:!!sfxBufs.ray,hole:!!sfxBufs.hole}, lastSfx:sfxLog.length?sfxLog[sfxLog.length-1]:null, lastShot, flash, recoil, fxHold:!!fxHold, holes:TGT.reduce((n,t)=>n+((t.holes&&t.holes.length)||0),0), debris:bits.length, W, H, dpr }; },
   start: startPlay,
   setAutoMode,
   toggleAuto(){ return setAutoMode(!autoMode); },

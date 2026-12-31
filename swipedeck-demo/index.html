@@ -6,352 +6,400 @@
 <title>SwipeDeck — Live Interactive Demo</title>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <style>
-  :root{
-    --bg:#ffffff; --surface:#ffffff; --subtle:#f4f4f3; --soft:#fafafa;
-    --ink:#111111; --ink2:#5f5f5f; --ink3:#8f8f8f;
-    --line:#e5e5e5; --line2:#eeeeee; --line3:#cfcfcf;
-    --yes:#157a3c; --no:#b42318; --skip:#9a6700;
-    --yes-bg:#eef6f0; --no-bg:#fbeeed; --skip-bg:#fbf4e6;
-    --sans:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
-  #app{display:flex;flex-direction:column;height:100dvh;max-width:520px;margin:0 auto;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);background:var(--bg)}
-  header{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 12px;gap:12px;min-height:50px;border-bottom:1px solid var(--line)}
-  header .brand{display:flex;align-items:center;gap:8px;min-width:0}
-  header .brand-logo{display:block;height:26px;width:26px;flex-shrink:0}
-  header h1{margin:0;font-size:15px;font-weight:600;letter-spacing:-0.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  header .count{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);flex-shrink:0;font-variant-numeric:tabular-nums}
-  header .count.summary{color:var(--ink)}
-  #stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-top:12px}
-  .card{position:absolute;inset:0;margin:auto;width:100%;max-width:440px;height:100%;max-height:760px;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(17,17,17,.04),0 10px 28px rgba(17,17,17,.06);display:flex;flex-direction:column;touch-action:none;user-select:none;transition:transform .2s ease,opacity .2s ease}
-  .card.back{transform:scale(.96) translateY(10px);opacity:.6;pointer-events:none;background:var(--soft)}
-  .card.dragging{transition:none}
-  .card-media{position:relative;flex:1;min-height:0;background:var(--soft);display:flex;align-items:center;justify-content:center;overflow:hidden}
-  .card img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
-  .video-badge{position:absolute;bottom:10px;left:10px;z-index:6;padding:4px 8px;border-radius:999px;background:rgba(8,10,14,.78);color:#fff;font-size:11px;font-weight:700;letter-spacing:.14em;pointer-events:none}
-  .card-text-only{padding:32px 26px;text-align:left;width:100%;display:flex;flex-direction:column;justify-content:center;gap:14px}
-  .card-text-only h2{margin:0;font-family:var(--serif);font-size:30px;line-height:1.15;font-weight:500;letter-spacing:-0.015em;color:var(--ink)}
-  .card-text-only p{margin:0;font-size:17px;line-height:1.5;color:var(--ink2)}
-  .badge{position:absolute;top:18px;padding:6px 12px;border-radius:6px;font-size:14px;font-weight:700;letter-spacing:.14em;border:1.5px solid;background:rgba(255,255,255,.94);opacity:0;pointer-events:none;z-index:10}
-  .badge.yes{left:18px;color:var(--yes);border-color:var(--yes);transform:rotate(-8deg)}
-  .badge.no{right:18px;color:var(--no);border-color:var(--no);transform:rotate(8deg)}
-  .badge.skip{left:50%;transform:translateX(-50%);color:var(--skip);border-color:var(--skip)}
-  #lab{padding:14px 18px 16px;background:var(--surface);border-top:1px solid var(--line);color:var(--ink)}
-  #lab b{display:block;font-family:var(--serif);font-size:21px;line-height:1.2;font-weight:500;letter-spacing:-0.01em;margin-bottom:4px;color:var(--ink)}
-  #lab span{display:block;font-size:14.5px;line-height:1.4;color:var(--ink2)}
-  #controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px;padding:14px 8px 18px}
-  #controls.hidden{display:none}
-  .kbd-hint{display:none;width:100%;text-align:center;font-size:12px;letter-spacing:.04em;color:var(--ink3);margin-top:-4px}
-  @media (min-width:768px){ #controls:not(.hidden) .kbd-hint{display:block} }
-  .round{width:62px;height:62px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:22px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(17,17,17,.05);transition:transform .12s ease,background .12s ease}
-  .round:active{transform:scale(.94)}
-  .round.small{width:46px;height:46px;font-size:17px;background:var(--subtle);color:var(--ink2);border-color:var(--line)}
-  .btn-no{color:var(--no);border:1.5px solid var(--no);background:var(--surface)}
-  .btn-skip{color:var(--skip);border:1.5px solid var(--skip);background:var(--surface);width:54px;height:54px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-  .btn-yes{color:var(--yes);border:1.5px solid var(--yes);background:var(--surface)}
-  .screen{position:absolute;inset:0;background:var(--bg);z-index:30;display:none;flex-direction:column;padding:22px 2px 16px;overflow-y:auto;gap:14px}
-  .screen.show{display:flex}
-  .screen h2{margin:0 0 4px;font-family:var(--serif);font-size:32px;line-height:1.1;font-weight:500;letter-spacing:-0.02em;color:var(--ink)}
-  .screen p{margin:0;font-size:16px;line-height:1.55;color:var(--ink2)}
-  .group{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-  .group h3{margin:0 0 8px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--ink3)}
-  .group ul{margin:0;padding-left:18px;font-size:16px;line-height:1.55;color:var(--ink)}
-  .group.yes h3{color:var(--yes)}
-  .group.no h3{color:var(--no)}
-  .group.skip h3{color:var(--skip)}
-  textarea{width:100%;min-height:84px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:12px;font:inherit;font-size:16px;resize:vertical}
-  textarea::placeholder{color:var(--ink3)}
-  textarea:focus{outline:none;border-color:var(--ink);background:var(--surface)}
-  .actions{display:flex;flex-direction:column;gap:10px;margin-top:4px}
-  .btn{width:100%;min-height:52px;border-radius:999px;border:1px solid transparent;font-size:16px;font-weight:600;letter-spacing:-0.005em;cursor:pointer;padding:12px 18px;transition:transform .12s ease}
-  .btn:active{transform:scale(.985)}
-  .btn-primary{background:var(--ink);color:#ffffff}
-  .btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line3)}
-  .status{font-size:14px;color:var(--ink2);text-align:center;min-height:22px}
-  .target-progress{display:none;margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:13.5px;line-height:1.5;text-align:center;letter-spacing:.01em}
-  .target-progress.show{display:block}
-  .status.ok{color:var(--yes);font-weight:600}
-  .status.err{color:var(--no);font-weight:600}
-  .pill-btn{border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer}
-  .demo-banner{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);text-align:center;padding:10px 0 0}
-  .demo-banner a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-  .payload-preview{margin:8px 0 0;padding:12px;border-radius:12px;background:#f4f4f3;border:1px solid #e5e5e5;color:#111111;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.45;white-space:pre-wrap;word-break:break-word;overflow-x:auto}
-  /* Embedded in the homepage overlay: trim chrome so the card media gets the room. */
-  html.embed .demo-banner{display:none}
-  html.embed #app{max-width:none;padding-left:10px;padding-right:10px}
-  html.embed header{padding:8px 2px 8px;min-height:0}
-  html.embed #stage{margin-top:8px}
-  html.embed .card{max-width:none;max-height:none}
-  html.embed #lab{padding:8px 14px 10px}
-  html.embed #lab b{font-size:18px;margin-bottom:2px}
-  html.embed #lab span{font-size:13.5px;line-height:1.35}
-  html.embed #controls{padding:8px 8px 10px;gap:16px}
-  html.embed .round{width:56px;height:56px}
-  html.embed .round.small{width:44px;height:44px}
-  html.embed .btn-skip{width:50px;height:50px}
-  html.embed .kbd-hint{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0b0c10;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-font-smoothing:antialiased}
+#bg{position:fixed;inset:-40px;background-size:cover;background-position:center;filter:blur(46px) saturate(1.4) brightness(.45);transition:background-image .4s;transform:scale(1.1);pointer-events:none}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px 4px;gap:12px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand-logo{display:block;width:22px;height:22px;flex:0 0 auto;border-radius:6px}
+.title{font-size:15px;font-weight:600;letter-spacing:.2px;opacity:.94;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.count{font-size:13px;opacity:.75;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.bar{height:3px;margin:0 16px 4px;background:rgba(255,255,255,.16);border-radius:3px;overflow:hidden;flex:0 0 auto}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#34d399,#60a5fa);transition:width .3s}
+.tagline{flex:0 0 auto;margin:0;padding:2px 16px 2px;text-align:center;font-size:13px;font-weight:500;letter-spacing:.02em;color:rgba(255,255,255,.74)}
+#lab{flex:0 0 auto;text-align:center;padding:2px 16px 4px;min-height:38px}
+#lab b{display:block;font-size:16px;letter-spacing:-.1px;line-height:1.2}
+#lab span{display:block;font-size:12.5px;opacity:.74;line-height:1.3;margin-top:2px}
+#stage{flex:1 1 auto;min-height:0;position:relative;margin:4px 0}
+.card{position:absolute;top:0;bottom:0;left:50%;aspect-ratio:720/1560;max-width:calc(100vw - 20px);height:100%;transform:translateX(-50%);border-radius:26px;overflow:hidden;background:#15171d;box-shadow:0 20px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.1);touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;display:flex;align-items:center;justify-content:center}
+.card img{width:100%;height:100%;object-fit:contain;background:#0e1016;display:block;pointer-events:none;-webkit-user-drag:none}
+.card.back{pointer-events:none}
+.video-badge{position:absolute;top:14px;left:14px;z-index:6;padding:4px 9px;border-radius:999px;background:rgba(8,10,14,.78);color:#fff;font-size:11px;font-weight:700;letter-spacing:.14em;pointer-events:none;border:1px solid rgba(255,255,255,.18)}
+.stamp{position:absolute;top:34px;padding:6px 16px;border:4px solid;border-radius:12px;font-weight:800;font-size:32px;letter-spacing:2px;opacity:0;pointer-events:none;background:rgba(0,0,0,.3);z-index:10}
+.stamp.yes{left:20px;color:#34d399;border-color:#34d399;transform:rotate(-14deg)}
+.stamp.no{right:20px;color:#f87171;border-color:#f87171;transform:rotate(14deg)}
+.swipe-hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:12;padding:7px 15px;border-radius:999px;background:rgba(11,12,16,.82);color:#fff;font-size:12.5px;font-weight:600;letter-spacing:.06em;white-space:nowrap;pointer-events:none;border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .45s ease,transform .45s ease}
+.swipe-hint.hide{opacity:0;transform:translateX(-50%) translateY(6px)}
+#controls{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 14px 14px}
+button,.btn{font:inherit;color:#fff;border:0;cursor:pointer}
+.round{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 2px currentColor;transition:transform .12s,background .12s}
+.round:active{transform:scale(.92)}
+.round svg{width:28px;height:28px}
+#no{color:#f87171}#no:active{background:rgba(248,113,113,.2)}
+#yes{color:#34d399}#yes:active{background:rgba(52,211,153,.2)}
+#undo{width:44px;height:44px;color:#cbd5e1}
+#undo svg{width:20px;height:20px}
+#undo:disabled{opacity:.3;cursor:default}
+#skip,#otherBtn{min-height:44px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;background:rgba(255,255,255,.1);color:#e2e8f0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);transition:transform .12s,background .12s}
+#skip:active,#otherBtn:active{transform:scale(.95);background:rgba(255,255,255,.18)}
+#otherBtn.has-note{color:#34d399;box-shadow:inset 0 0 0 1px rgba(52,211,153,.55);background:rgba(52,211,153,.14)}
+#pill{position:fixed;right:14px;top:calc(env(safe-area-inset-top) + 46px);z-index:30;display:none;align-items:center;gap:6px;padding:8px 15px;min-height:38px;border-radius:999px;font-size:14px;font-weight:700;color:#06210f;background:linear-gradient(135deg,#34d399,#60a5fa);box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .12s}
+#pill.show{display:inline-flex}
+/* While the Other sheet is open, hide the Confirm pill so it never covers the card title. */
+body:has(#otherSheet.open) #pill.show{display:none}
+#pill:active{transform:scale(.95)}
+#pill.sent{background:#34d399}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);transform:translateX(-50%);z-index:35;display:none;padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:600;background:rgba(20,22,28,.94);box-shadow:0 6px 20px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);white-space:nowrap}
+#toast.show{display:block}
+#summary{position:absolute;inset:0;overflow:auto;padding:8px 18px 24px;display:none}
+#summary h1{font-size:24px;margin:4px 0 4px;letter-spacing:-.3px}
+#summary p.sub{margin:0 0 14px;opacity:.72;font-size:13.5px}
+.liked-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media (min-width:640px){.liked-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+.liked-item{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.liked-thumb{aspect-ratio:4/3;background:#0e1016;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.liked-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.liked-title{padding:8px 9px;font-size:12.5px;font-weight:600;line-height:1.3;color:#f8fafc;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.liked-empty{padding:18px 14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;margin-bottom:14px}
+.liked-empty p{margin:0;font-size:15px;opacity:.82}
+.liked-empty button{min-height:44px;padding:10px 22px;border-radius:999px;font-size:15px;font-weight:700;color:#06210f;background:linear-gradient(135deg,#34d399,#60a5fa)}
+.group{margin:12px 0}
+.group h2{font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;margin:0 0 7px;opacity:.68}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{padding:6px 11px;border-radius:999px;font-size:13px;background:rgba(255,255,255,.1)}
+.chip.y{background:rgba(52,211,153,.18);box-shadow:inset 0 0 0 1px rgba(52,211,153,.5)}
+.chip.n{background:rgba(248,113,113,.12);box-shadow:inset 0 0 0 1px rgba(248,113,113,.35);opacity:.85}
+.none{opacity:.5;font-size:13px}
+.onote{margin:12px 0 0;padding:12px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.onote label{display:block;font-size:12.5px;font-weight:600;letter-spacing:.2px;margin:0 0 6px;opacity:.85}
+.onote textarea,.sheet textarea{display:block;width:100%;min-height:76px;font:inherit;font-size:15px;line-height:1.35;color:#fff;background:#0b0c10;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 12px;resize:none;outline:none;-webkit-appearance:none}
+.onote textarea:focus,.sheet textarea:focus{border-color:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.2)}
+.send{display:block;width:100%;border:0;font:inherit;text-align:center;margin-top:16px;padding:15px 18px;border-radius:16px;font-size:17px;font-weight:700;color:#06210f;background:linear-gradient(135deg,#34d399,#60a5fa);box-shadow:0 10px 26px rgba(52,211,153,.22)}
+.send:active{transform:scale(.985)}
+.send.sent{background:#34d399;color:#06210f}
+.row{display:flex;gap:10px;margin-top:10px}
+.row button{flex:1;padding:12px;border-radius:14px;font-size:14px;font-weight:600;background:rgba(255,255,255,.1)}
+.fine{margin-top:12px;font-size:12px;opacity:.58;line-height:1.45}
+.payload-preview{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#090a0e;border:1px solid rgba(255,255,255,.12);color:#cbd5e1;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.4;white-space:pre-wrap;word-break:break-word;overflow-x:auto}
+#otherSheet{position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#otherSheet.open{display:flex}
+.sheet{width:100%;max-width:540px;background:#15171d;border-radius:24px 24px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom) + 16px);box-shadow:0 -10px 40px rgba(0,0,0,.55);animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
+.sheet h2{margin:2px 0 4px;font-size:20px;letter-spacing:-.2px}
+.sheet p{margin:0 0 10px;font-size:13.5px;opacity:.72}
+.sheet .srow{display:flex;gap:10px;margin-top:12px}
+.sheet .srow button{min-height:48px;border-radius:14px;font-size:16px;font-weight:700}
+#otherSkip{flex:0 0 38%;background:rgba(255,255,255,.1)}
+#otherSave{flex:1;color:#06210f;background:linear-gradient(135deg,#34d399,#60a5fa)}
+#msg{text-align:center;padding:40px 24px;display:none;position:absolute;inset:0;place-content:center;font-size:16px;opacity:.8}
+html.embed header{padding:8px 14px 4px}
+html.embed .tagline{padding:1px 14px 2px;font-size:12.5px}
+html.embed #lab{padding:1px 14px 3px;min-height:34px}
+html.embed #controls{padding:8px 10px 10px;gap:12px}
+html.embed .round{width:58px;height:58px}
+html.embed #undo{width:42px;height:42px}
+@media (prefers-reduced-motion:reduce){.bar>i,#bg,.swipe-hint{transition:none}.sheet{animation:none}}
 </style>
 </head>
 <body>
 <script>if(new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embed');</script>
+<div id="bg"></div>
 <div id="app">
-  <div class="demo-banner">Static browser demo — zero backend required</div>
   <header>
-    <div class="brand"><img class="brand-logo" src="./logo.svg" alt="SwipeDeck logo" width="26" height="26"><h1 id="deckTitle">SwipeDeck Demo</h1></div>
-    <span class="count" id="counter">0 / 10</span>
+    <div class="brand"><img class="brand-logo" src="./logo.svg" alt="SwipeDeck logo" width="22" height="22"><div class="title" id="title">SwipeDeck Demo</div></div>
+    <div class="count" id="count">1 / 12</div>
   </header>
-
+  <div class="bar"><i id="prog"></i></div>
+  <p class="tagline" id="tagline">Design with a swipe.</p>
+  <div id="lab"><b id="lb"></b><span id="ln"></span></div>
   <div id="stage">
-    <div id="introScreen" class="screen show">
-      <h2 id="introTitle">Swipe Yes or No.</h2>
-      <p id="introSummary">12 quick agent decisions, including videos. Right = Yes, Left = No.</p>
-      <div class="actions" style="margin-top:auto">
-        <button type="button" class="btn btn-primary" id="startBtn">Start swiping (12 cards)</button>
-      </div>
-    </div>
-
-    <div id="summaryScreen" class="screen">
-      <h2>Your Picks (Static Demo)</h2>
-      <p class="target-progress" id="targetProgress" aria-live="polite"></p>
-      <div class="group yes"><h3>Yes (<span id="yesCount">0</span>)</h3><ul id="yesList"></ul></div>
-      <div class="group no"><h3>No (<span id="noCount">0</span>)</h3><ul id="noList"></ul></div>
-      <div class="group skip"><h3>Skipped (<span id="skipCount">0</span>)</h3><ul id="skipList"></ul></div>
-      <div class="group">
-        <h3>Other note (optional)</h3>
-        <textarea id="otherInput" placeholder="Add a custom note or alternative idea..."></textarea>
-      </div>
-      <div class="actions">
-        <button type="button" class="btn btn-primary" id="confirmBtn">Confirm &amp; send to agent</button>
-        <button type="button" class="btn btn-secondary" id="copyBtn">Copy picks JSON</button>
-        <button type="button" class="btn btn-secondary" id="restartBtn">Swipe again</button>
-      </div>
-      <div class="status" id="confirmStatus" aria-live="polite">In a live SwipeDeck install, tapping Confirm sends a signed webhook back to your AI agent.</div>
-      <pre class="payload-preview" id="payloadPreview" hidden></pre>
-    </div>
+    <div id="summary"></div>
+    <div id="msg"></div>
   </div>
-
   <div id="controls">
-    <button type="button" class="round small" id="undoBtn" aria-label="Undo">&#8630;</button>
-    <button type="button" class="round btn-no" id="noBtn" aria-label="No">&#10005;</button>
-    <button type="button" class="round btn-skip" id="skipBtn" aria-label="Skip">Skip</button>
-    <button type="button" class="round btn-yes" id="yesBtn" aria-label="Yes">&#10003;</button>
-    <div class="kbd-hint" aria-hidden="true">&#8592; No &#183; &#8594; Yes &#183; &#8595; Skip &#183; Z Undo</div>
+    <button type="button" class="round" id="undo" aria-label="Undo" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button type="button" class="round" id="no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button type="button" id="skip" aria-label="Skip this card">Skip</button>
+    <button type="button" id="otherBtn" aria-label="Other: write your own answer">Other</button>
+    <button type="button" class="round" id="yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
   </div>
 </div>
-
+<button id="pill" type="button">Confirm</button>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="otherSheet" role="dialog" aria-modal="true" aria-labelledby="otherTitle">
+  <div class="sheet">
+    <h2 id="otherTitle">Other: your own answer</h2>
+    <p>Write it in your own words. Saved locally with your picks in this static demo.</p>
+    <textarea id="otherInput" rows="3" maxlength="2000" placeholder="Type your idea or feedback..." aria-label="Your own answer" enterkeyhint="done"></textarea>
+    <div class="srow"><button type="button" id="otherSkip">Cancel</button><button type="button" id="otherSave">Save note</button></div>
+  </div>
+</div>
 <script>
 (function(){
   "use strict";
-  const stage = document.getElementById("stage");
-  const titleEl = document.getElementById("deckTitle");
-  const counterEl = document.getElementById("counter");
-  const introScreen = document.getElementById("introScreen");
-  const summaryScreen = document.getElementById("summaryScreen");
-  const otherInput = document.getElementById("otherInput");
-  const confirmStatus = document.getElementById("confirmStatus");
+  const $ = id => document.getElementById(id);
+  const stage = $("stage"), summary = $("summary"), msg = $("msg"), sheet = $("otherSheet"), otherInput = $("otherInput");
+  let deck = null, decisions = [], otherText = "", confirmed = false, busy = false;
+  let hintDismissed = false, hintTimer = null;
 
-  let deck = null, index = 0, history = [], picks = { yes: [], no: [], skip: [] };
-
-  function escapeHtml(s){
+  function esc(s){
     return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   }
-  function updateCounter(){
-    if(!deck) return;
-    counterEl.textContent = Math.min(index + 1, deck.cards.length) + " / " + deck.cards.length;
+  function showToast(text){
+    const t = $("toast");
+    t.textContent = text;
+    t.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => t.classList.remove("show"), 2200);
   }
-  function buildCard(card, isBack){
-    const el = document.createElement("div");
-    el.className = "card" + (isBack ? " back" : "");
-    el.innerHTML =
-      '<div class="badge yes">YES</div><div class="badge no">NO</div><div class="badge skip">SKIP</div>' +
-      '<div class="card-media"><img src="' + escapeHtml(card.image) + '" alt="' + escapeHtml(card.label) + '">' + (card.video ? '<span class="video-badge">VIDEO</span>' : '') + '</div>' +
-      '<div id="lab"><b>' + escapeHtml(card.label) + '</b><span>' + escapeHtml(card.note || "") + '</span></div>';
-    if(!isBack) attachDrag(el);
-    return el;
+  function dismissHint(){
+    if (hintDismissed) return;
+    hintDismissed = true;
+    if (hintTimer){ clearTimeout(hintTimer); hintTimer = null; }
+    const h = $("swipeHint");
+    if (h) h.classList.add("hide");
   }
-  function render(){
-    Array.from(stage.querySelectorAll(".card")).forEach(n => n.remove());
-    if(!deck) return;
-    updateCounter();
-    if(index >= deck.cards.length){ showSummary(); return; }
-    summaryScreen.classList.remove("show");
-    leaveSummary();
-    if(index + 1 < deck.cards.length) stage.appendChild(buildCard(deck.cards[index + 1], true));
-    stage.appendChild(buildCard(deck.cards[index], false));
+  function setOther(v){
+    otherText = String(v || "").slice(0, 2000);
+    $("otherBtn").classList.toggle("has-note", otherText.trim().length > 0);
   }
-  function decide(choice){
-    if(!deck || index >= deck.cards.length) return;
-    const card = deck.cards[index];
-    history.push({ index, id: card.id, choice });
-    picks[choice].push(card.id);
-    index += 1;
-    render();
-  }
-  function undo(){
-    if(!history.length) return;
-    const last = history.pop();
-    picks[last.choice] = picks[last.choice].filter(id => id !== last.id);
-    index = last.index;
-    summaryScreen.classList.remove("show");
-    leaveSummary();
-    render();
-  }
-  function attachDrag(el){
-    let startX = 0, startY = 0, dx = 0, dy = 0, active = false;
-    const yb = el.querySelector(".badge.yes"), nb = el.querySelector(".badge.no"), sb = el.querySelector(".badge.skip");
-    el.addEventListener("pointerdown", e => { active = true; startX = e.clientX; startY = e.clientY; dx = 0; dy = 0; el.classList.add("dragging"); try{ el.setPointerCapture(e.pointerId); }catch(_){} });
-    el.addEventListener("pointermove", e => {
-      if(!active) return;
-      dx = e.clientX - startX; dy = e.clientY - startY;
-      el.style.transform = "translate(" + dx + "px," + dy + "px) rotate(" + (dx * 0.05) + "deg)";
-      yb.style.opacity = Math.max(0, Math.min(1, dx / 90));
-      nb.style.opacity = Math.max(0, Math.min(1, -dx / 90));
-      sb.style.opacity = Math.max(0, Math.min(1, dy / 90));
-    });
-    function finish(){
-      if(!active) return; active = false; el.classList.remove("dragging");
-      if(dx > 90){ decide("yes"); return; }
-      if(dx < -90){ decide("no"); return; }
-      if(dy > 110){ decide("skip"); return; }
-      el.style.transform = ""; yb.style.opacity = 0; nb.style.opacity = 0; sb.style.opacity = 0;
-    }
-    el.addEventListener("pointerup", finish);
-    el.addEventListener("pointercancel", finish);
-  }
-  function labelFor(id){ const c = deck.cards.find(x => x.id === id); return c ? c.label + " (" + id + ")" : id; }
-  function fillList(ulId, countId, ids){
-    document.getElementById(countId).textContent = String(ids.length);
-    document.getElementById(ulId).innerHTML = ids.length ? ids.map(id => "<li>" + escapeHtml(labelFor(id)) + "</li>").join("") : '<li style="color:var(--ink3)">None</li>';
-  }
-
-  function updateTargetProgress(){
-    const el = document.getElementById("targetProgress");
-    if(!el || !deck) return;
-    const target = deck.target_approvals;
-    if(!Number.isInteger(target) || target < 1){
-      el.classList.remove("show");
-      el.textContent = "";
+  function updatePill(){
+    const p = $("pill");
+    const onSummary = summary.style.display === "block";
+    if (!deck || onSummary || (decisions.length === 0 && !otherText.trim())){
+      p.classList.remove("show");
       return;
     }
-    const locked = Array.isArray(deck.locked_ids) ? deck.locked_ids.filter(x => typeof x === "string") : [];
-    const approved = new Set(locked.concat(picks.yes)).size;
-    if(approved >= target){
-      el.textContent = approved + " of " + target + " target reached — confirm to lock in";
-    } else {
-      const rem = target - approved;
-      el.textContent = approved + " of " + target + " approved — confirm to keep picks and generate " + rem + " more";
+    p.classList.add("show");
+    p.classList.toggle("sent", confirmed);
+    p.textContent = confirmed ? "Confirmed" : "Confirm";
+  }
+
+  function makeCard(c, isTop){
+    const el = document.createElement("div");
+    el.className = "card" + (isTop ? "" : " back");
+    const showHint = isTop && !hintDismissed && decisions.length === 0;
+    el.innerHTML =
+      '<img src="' + esc(c.image) + '" alt="' + esc(c.label) + '">' +
+      (c.video ? '<span class="video-badge">VIDEO</span>' : '') +
+      '<div class="stamp yes">YES</div><div class="stamp no">NO</div>' +
+      (showHint ? '<div class="swipe-hint" id="swipeHint" aria-hidden="true">&#8592; No &#183; Yes &#8594;</div>' : '');
+    if (showHint && !hintTimer) hintTimer = setTimeout(dismissHint, 4000);
+    if (!isTop){
+      el.style.transform = "translateX(-50%) scale(.94) translateY(10px)";
+      el.style.opacity = ".55";
+      return el;
     }
-    el.classList.add("show");
-  }
-  function showSummary(){
-    fillList("yesList", "yesCount", picks.yes);
-    fillList("noList", "noCount", picks.no);
-    fillList("skipList", "skipCount", picks.skip);
-    updateTargetProgress();
-    summaryScreen.classList.add("show");
-    document.getElementById("controls").classList.add("hidden");
-    counterEl.textContent = "Summary";
-    counterEl.classList.add("summary");
+    let sx = 0, sy = 0, dx = 0, dy = 0, drag = false;
+    const syEl = el.querySelector(".stamp.yes"), snEl = el.querySelector(".stamp.no");
+    el.addEventListener("pointerdown", e => {
+      if (busy) return;
+      dismissHint();
+      drag = true; sx = e.clientX; sy = e.clientY; dx = 0; dy = 0;
+      el.style.transition = "none";
+      try{ el.setPointerCapture(e.pointerId); }catch(_){}
+    });
+    el.addEventListener("pointermove", e => {
+      if (!drag) return;
+      dx = e.clientX - sx; dy = e.clientY - sy;
+      el.style.transform = "translateX(calc(-50% + " + dx + "px)) translateY(" + (dy * 0.35) + "px) rotate(" + (dx * 0.045) + "deg)";
+      syEl.style.opacity = Math.max(0, Math.min(1, dx / 90));
+      snEl.style.opacity = Math.max(0, Math.min(1, -dx / 90));
+    });
+    function endDrag(){
+      if (!drag) return;
+      drag = false;
+      if (dx > 90){ decide("yes", el); return; }
+      if (dx < -90){ decide("no", el); return; }
+      el.style.transition = "transform .22s ease";
+      el.style.transform = "translateX(-50%)";
+      syEl.style.opacity = 0; snEl.style.opacity = 0;
+    }
+    el.addEventListener("pointerup", endDrag);
+    el.addEventListener("pointercancel", endDrag);
+    return el;
   }
 
-  function syncControls(){
-    const introVisible = introScreen.classList.contains("show");
-    const summaryVisible = summaryScreen.classList.contains("show");
-    document.getElementById("controls").classList.toggle("hidden", introVisible || summaryVisible);
+  function render(){
+    if (!deck) return;
+    const n = deck.cards.length, i = decisions.length;
+    $("count").textContent = i >= n ? "Results" : (Math.min(i + 1, n) + " / " + n);
+    $("prog").style.width = (Math.min(i, n) / n * 100) + "%";
+    $("undo").disabled = i === 0;
+    stage.querySelectorAll(".card").forEach(e => e.remove());
+    if (i >= n){
+      showSummary();
+      return;
+    }
+    summary.style.display = "none";
+    $("lab").style.display = "";
+    $("controls").style.display = "flex";
+    const cur = deck.cards[i];
+    $("lb").textContent = cur.label || "";
+    $("ln").textContent = cur.note || "";
+    $("bg").style.backgroundImage = 'url("' + cur.image + '")';
+    if (i + 1 < n) stage.appendChild(makeCard(deck.cards[i + 1], false));
+    stage.appendChild(makeCard(cur, true));
+    updatePill();
   }
 
-  function leaveSummary(){
-    if(summaryScreen.classList.contains("show")) return;
-    document.getElementById("controls").classList.remove("hidden");
-    counterEl.classList.remove("summary");
-    updateCounter();
+  function decide(val, cardEl){
+    if (!deck || busy || decisions.length >= deck.cards.length) return;
+    dismissHint();
+    confirmed = false;
+    const cur = deck.cards[decisions.length];
+    const el = cardEl || stage.querySelector(".card:not(.back)");
+    if (el && (val === "yes" || val === "no")){
+      busy = true;
+      el.style.transition = "transform .22s ease, opacity .22s ease";
+      const dir = val === "yes" ? 1 : -1;
+      el.style.transform = "translateX(calc(-50% + " + (dir * 420) + "px)) rotate(" + (dir * 18) + "deg)";
+      el.style.opacity = "0";
+      setTimeout(() => {
+        decisions.push({ id: cur.id, v: val });
+        busy = false;
+        render();
+      }, 190);
+      return;
+    }
+    decisions.push({ id: cur.id, v: val });
+    render();
   }
 
-  const confirmBtn = document.getElementById("confirmBtn");
-  const payloadPreview = document.getElementById("payloadPreview");
+  function undo(){
+    if (!decisions.length || busy) return;
+    confirmed = false;
+    decisions.pop();
+    render();
+  }
+
+  function restartDeck(){
+    decisions = [];
+    confirmed = false;
+    setOther("");
+    $("bg").style.backgroundImage = "";
+    render();
+  }
+
   function buildPayload(){
+    const yes = decisions.filter(d => d.v === "yes").map(d => d.id);
+    const no = decisions.filter(d => d.v === "no").map(d => d.id);
+    const skip = decisions.filter(d => d.v === "skip").map(d => d.id);
     return JSON.stringify({
-      deck_id: deck.id,
-      yes: picks.yes,
-      no: picks.no,
-      skip: picks.skip,
-      other_text: otherInput.value.trim(),
+      deck_id: deck ? deck.id : "demo",
+      yes, no, skip,
+      other_text: otherText.trim(),
       confirmed_at: new Date().toISOString()
     }, null, 2);
   }
-  confirmBtn.addEventListener("click", () => {
-    const payload = buildPayload();
-    confirmStatus.className = "status ok";
-    confirmStatus.textContent = "Confirmed — in a live install, this sends your signed picks webhook to your AI agent.";
-    payloadPreview.textContent = payload;
-    payloadPreview.hidden = false;
-    confirmBtn.textContent = "Confirmed";
-    confirmBtn.disabled = true;
-  });
-  otherInput.addEventListener("input", () => {
-    if(confirmBtn.disabled){
-      confirmBtn.disabled = false;
-      confirmBtn.textContent = "Confirm & send to agent";
+
+  function showSummary(){
+    stage.querySelectorAll(".card").forEach(e => e.remove());
+    $("lab").style.display = "none";
+    $("controls").style.display = "none";
+    summary.style.display = "block";
+    $("count").textContent = "Results";
+    updatePill();
+
+    const yesIds = decisions.filter(d => d.v === "yes").map(d => d.id);
+    const noIds = decisions.filter(d => d.v === "no").map(d => d.id);
+    const skipIds = decisions.filter(d => d.v === "skip").map(d => d.id);
+    const byId = id => deck.cards.find(c => c.id === id);
+
+    let likedHtml = "";
+    if (!yesIds.length){
+      likedHtml = '<div class="liked-empty"><p>Nothing caught your eye this round.</p><button type="button" id="tryAgainBtn">Try again</button></div>';
+    } else {
+      likedHtml = '<div class="liked-grid">' + yesIds.map(id => {
+        const c = byId(id);
+        if (!c) return "";
+        return '<div class="liked-item"><div class="liked-thumb"><img src="' + esc(c.image) + '" alt="' + esc(c.label) + '"></div><div class="liked-title">' + esc(c.label) + '</div></div>';
+      }).join("") + '</div>';
     }
-  });
-  document.getElementById("copyBtn").addEventListener("click", async () => {
-    const payload = buildPayload();
-    try{
-      await navigator.clipboard.writeText(payload);
-      confirmStatus.className = "status ok";
-      confirmStatus.textContent = "Copied structured picks JSON to clipboard.";
-    }catch(_){
-      payloadPreview.textContent = payload;
-      payloadPreview.hidden = false;
-    }
-  });
-  document.getElementById("restartBtn").addEventListener("click", () => {
-    index = 0; history = []; picks = { yes: [], no: [], skip: [] }; otherInput.value = "";
-    confirmBtn.disabled = false;
-    confirmBtn.textContent = "Confirm & send to agent";
-    confirmStatus.className = "status";
-    confirmStatus.textContent = "In a live SwipeDeck install, tapping Confirm sends a signed webhook back to your AI agent.";
-    payloadPreview.textContent = "";
-    payloadPreview.hidden = true;
-    summaryScreen.classList.remove("show");
-    leaveSummary();
-    render();
-  });
-  document.getElementById("startBtn").addEventListener("click", () => { introScreen.classList.remove("show");
-    syncControls(); render(); });
-  document.getElementById("yesBtn").addEventListener("click", () => decide("yes"));
-  document.getElementById("noBtn").addEventListener("click", () => decide("no"));
-  document.getElementById("skipBtn").addEventListener("click", () => decide("skip"));
-  document.getElementById("undoBtn").addEventListener("click", undo);
-  window.addEventListener("keydown", e => {
-    if(document.activeElement === otherInput) return;
-    if(e.key === "ArrowRight") decide("yes");
-    else if(e.key === "ArrowLeft") decide("no");
-    else if(e.key === "ArrowDown" || e.key.toLowerCase() === "s") decide("skip");
-    else if(e.key === "Backspace" || e.key.toLowerCase() === "z") undo();
+
+    const chips = (ids, cls) => ids.length
+      ? '<div class="chips">' + ids.map(id => { const c = byId(id); return '<span class="chip ' + cls + '">' + esc(c ? c.label : id) + '</span>'; }).join("") + '</div>'
+      : '<div class="none">None</div>';
+
+    summary.innerHTML =
+      '<h1>Here&#8217;s what you liked</h1>' +
+      '<p class="sub">' + yesIds.length + ' Yes · ' + noIds.length + ' No · ' + skipIds.length + ' Skipped</p>' +
+      likedHtml +
+      '<div class="onote"><label for="onoteIn">Other note (optional)</label><textarea id="onoteIn" rows="2" maxlength="2000" placeholder="Add your own note or idea...">' + esc(otherText) + '</textarea></div>' +
+      '<button type="button" class="send' + (confirmed ? ' sent' : '') + '" id="confirmBtn">' + (confirmed ? 'Confirmed (saved locally)' : 'Confirm picks') + '</button>' +
+      '<div class="row"><button type="button" id="undo2">Undo</button><button type="button" id="resetBtn">Swipe again</button></div>' +
+      '<div class="group"><h2>No (' + noIds.length + ')</h2>' + chips(noIds, "n") + '</div>' +
+      (skipIds.length ? '<div class="group"><h2>Skipped (' + skipIds.length + ')</h2>' + chips(skipIds, "") + '</div>' : '') +
+      '<div class="fine" id="confirmStatus">Static browser demo: picks stay in your browser with no network calls.</div>';
+
+
+    const tryBtn = $("tryAgainBtn");
+    if (tryBtn) tryBtn.onclick = restartDeck;
+    const ta = $("onoteIn");
+    if (ta) ta.addEventListener("input", () => { setOther(ta.value); confirmed = false; $("confirmBtn").classList.remove("sent"); $("confirmBtn").textContent = "Confirm picks"; });
+    $("confirmBtn").onclick = () => {
+      if (ta) setOther(ta.value.trim());
+      confirmed = true;
+      $("confirmBtn").classList.add("sent");
+      $("confirmBtn").textContent = "Confirmed (saved locally)";
+      $("confirmStatus").textContent = "Confirmed locally.";
+      showToast("Picks confirmed locally");
+    };
+    $("undo2").onclick = undo;
+    $("resetBtn").onclick = restartDeck;
+  }
+
+  function openOther(){
+    dismissHint();
+    otherInput.value = otherText;
+    sheet.classList.add("open");
+    setTimeout(() => otherInput.focus(), 60);
+  }
+  function closeOther(){ sheet.classList.remove("open"); }
+
+  $("yes").onclick = () => decide("yes");
+  $("no").onclick = () => decide("no");
+  $("skip").onclick = () => decide("skip");
+  $("undo").onclick = undo;
+  $("otherBtn").onclick = openOther;
+  $("otherSkip").onclick = closeOther;
+  $("otherSave").onclick = () => {
+    setOther(otherInput.value.trim());
+    closeOther();
+    updatePill();
+    showToast(otherText ? "Other note saved" : "Note cleared");
+  };
+  sheet.addEventListener("click", e => { if (e.target === sheet) closeOther(); });
+  $("pill").onclick = () => {
+    confirmed = true;
+    showSummary();
+    showToast("Picks confirmed locally");
+  };
+
+  document.addEventListener("keydown", e => {
+    if (!deck) return;
+    const t = e.target;
+    if (t && (t.tagName === "TEXTAREA" || t.tagName === "INPUT")) return;
+    if (sheet.classList.contains("open")){ if (e.key === "Escape") closeOther(); return; }
+    if (e.key === "ArrowRight") decide("yes");
+    else if (e.key === "ArrowLeft") decide("no");
+    else if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") decide("skip");
+    else if (e.key === "Backspace" || e.key === "z" || e.key === "Z") undo();
   });
 
-  syncControls();
+  // Load local static demo deck (same-origin JSON file, zero external calls)
   fetch("./demo-deck.json")
     .then(r => r.json())
     .then(data => {
       deck = data;
-      titleEl.textContent = deck.title;
-      if (deck.intro_title) {
-        const h = introScreen.querySelector("#introTitle");
-        if (h) h.textContent = deck.intro_title;
-      }
-      if (deck.summary) {
-        const p = introScreen.querySelector("p");
-        if (p) p.textContent = deck.summary;
-      }
-      const sb = document.getElementById("startBtn");
-      if (sb && Array.isArray(deck.cards)) {
-        sb.textContent = "Start swiping (" + deck.cards.length + " cards)";
-      }
-      updateCounter();
+      $("title").textContent = deck.title || "SwipeDeck Demo";
+      render();
+    })
+    .catch(() => {
+      msg.style.display = "grid";
+      msg.textContent = "Could not load demo cards.";
+      $("controls").style.display = "none";
     });
 })();
 </script>
